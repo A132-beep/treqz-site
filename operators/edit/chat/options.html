@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chat layout options | Treqz</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..700&display=swap" rel="stylesheet">
+<style>
+  /* four layout ideas for the chat way, side by side: static mocks, not working pages */
+  :root{--dk:#03342a;--md:#0d5c47;--lt:#e5fcc9;--soft:#f1fbe6;--ink:#101828;--mut:#475467;--line:#e4e7ec}
+  *{box-sizing:border-box}body{margin:0;font:14px/1.45 'Google Sans Flex',system-ui,sans-serif;color:var(--ink);background:#f4f6f5;padding:28px 24px 60px}
+  h1{margin:0 0 4px;font-size:26px;letter-spacing:-.02em}.lead{margin:0 0 24px;color:var(--mut)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(520px,1fr));gap:28px}
+  .opt h2{margin:0;font-size:18px}.opt .why{margin:4px 0 12px;color:var(--mut);font-size:14px}
+  .tag{display:inline-block;font-size:12px;font-weight:600;background:var(--dk);color:#fff;border-radius:99px;padding:2px 10px;margin-right:6px;vertical-align:2px}
+  .scr{height:430px;border-radius:16px;overflow:hidden;position:relative;box-shadow:0 10px 30px #03342a26;background:linear-gradient(150deg,var(--dk),#075040 40%,#3f9a70 72%,var(--lt))}
+  .bar{display:flex;justify-content:space-between;align-items:center;color:#fff;padding:12px 16px;font-weight:700;font-size:13px}.bar i{display:block;width:90px;height:3px;border-radius:9px;background:#ffffff40;position:relative}.bar i::after{content:'';position:absolute;inset:0 45% 0 0;background:var(--lt);border-radius:9px}
+  .card{background:#fff;border-radius:14px;box-shadow:0 8px 24px #02261d33}
+  .q{font-weight:600;font-size:15px;letter-spacing:-.01em}.s{color:var(--mut);font-size:12px}
+  .orb{width:22px;height:22px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,#fff,var(--lt) 30%,#4fae7a 70%,var(--dk))}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chip{border:1px solid #d0d5dd;border-radius:99px;padding:4px 10px;font-size:12px;background:#fff}.chip.on{background:var(--dk);border-color:var(--dk);color:#fff}
+  .inp{border:1px solid #d0d5dd;border-radius:8px;padding:7px 10px;color:#98a2b3;font-size:13px;margin-top:8px;background:#fff}
+  .btn{display:inline-block;background:var(--dk);color:#fff;border-radius:8px;padding:6px 14px;font-weight:600;font-size:12px}.btn.l{background:#fff;color:var(--dk);border:1px solid #d0d5dd}
+  .done{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;font-size:12px;color:var(--mut)}.done b{color:var(--ink);font-weight:600}.done::before{content:'✓';color:#3f9a70;font-weight:700;margin-right:6px}
+  .phone{background:#fff;border:6px solid #0a1f19;border-radius:22px;overflow:hidden}
+  .ph-img{height:70px;background:linear-gradient(#9cc5d8,#e8f0ee 60%,#7c9a7e)}.ph-b{padding:8px 10px}.ph-b h4{margin:0 0 4px;font-size:13px}.ln{height:6px;border-radius:4px;background:#eaecf0;margin:5px 0}.ln.g{background:var(--lt)}
+  .slot{border:1.5px dashed #9fd3a8;background:var(--soft);border-radius:8px;padding:6px 8px;margin:6px 0;font-size:11px;color:var(--md);font-weight:600}.slot.f{border-style:solid;border-color:#e4e7ec;background:#fff;color:var(--ink);font-weight:500}
+  ul.pros{margin:10px 0 0;padding-left:18px;color:var(--mut);font-size:13px}ul.pros li{margin:2px 0}
+</style></head><body>
+<h1>Chat layout options</h1>
+<p class="lead">Four ways to lay out the chat way. Each one works the A2UI way: the question comes as a card, you answer inside the card, and at the end you get the finished page.</p>
+<div class="grid">
+
+  <section class="opt"><h2><span class="tag">A</span>Card stream</h2><p class="why">Like A2UI's travel app: every question is a card in the chat. Answered cards fold into one line.</p>
+    <div class="scr"><div class="bar">treqz <i></i></div>
+      <div style="width:78%;margin:4px auto 0;display:grid;gap:8px">
+        <div class="card done"><span><b>Company</b> · Steps Himalaya</span><span>Edit</span></div>
+        <div class="card done"><span><b>Trek</b> · Kedarkantha, 5 days</span><span>Edit</span></div>
+        <div class="card done"><span><b>Dates</b> · 20–24 Dec, 10–14 Jan</span><span>Edit</span></div>
+        <div class="card" style="padding:14px"><div style="display:flex;gap:8px;align-items:center"><span class="orb"></span><span class="q">What do you charge per person?</span></div>
+          <div class="inp">₹ 9000</div><div class="chips"><span class="chip">💬 Ask me for the price</span></div><div style="text-align:right;margin-top:10px"><span class="btn">Next →</span></div></div>
+        <div class="card" style="padding:10px 14px;opacity:.55"><span class="s">Next: What is included?</span></div>
+      </div></div>
+    <ul class="pros"><li>Closest to A2UI. Answers stay visible and easy to change.</li><li>Works the same on phone and desktop.</li></ul></section>
+
+  <section class="opt"><h2><span class="tag">B</span>Cards + live page</h2><p class="why">Cards on the left. The real trek page builds up on the right as you answer.</p>
+    <div class="scr"><div class="bar">treqz <i></i></div>
+      <div style="display:grid;grid-template-columns:1.1fr .9fr;gap:14px;padding:0 16px">
+        <div style="display:grid;gap:8px;align-content:start">
+          <div class="card done"><span><b>Trek</b> · Kedarkantha</span><span>Edit</span></div>
+          <div class="card done"><span><b>Dates</b> · 20–24 Dec</span><span>Edit</span></div>
+          <div class="card" style="padding:14px"><div style="display:flex;gap:8px;align-items:center"><span class="orb"></span><span class="q">What is included?</span></div><div class="s">Tap everything you give.</div>
+            <div class="chips"><span class="chip on">🏕️ Stay</span><span class="chip on">🍲 Meals</span><span class="chip on">🧭 Guide</span><span class="chip">🎫 Permits</span><span class="chip">⛺ Tents</span><span class="chip">🚐 Transport</span></div><div style="text-align:right;margin-top:10px"><span class="btn">Next →</span></div></div>
+        </div>
+        <div class="phone" style="height:360px"><div class="ph-img"></div><div class="ph-b"><h4>Kedarkantha Trek</h4><div class="s">by Steps Himalaya</div><div class="ln" style="width:80%"></div><div class="ln g" style="width:60%"></div><div class="ln" style="width:90%"></div><div class="slot f">✓ Stay · Meals · Guide</div><div class="slot">Price comes next…</div><div class="ln" style="width:70%"></div></div></div>
+      </div></div>
+    <ul class="pros"><li>You see the result grow with every answer.</li><li>On a phone the page becomes a "Preview" button.</li></ul></section>
+
+  <section class="opt"><h2><span class="tag">C</span>One card, centre stage</h2><p class="why">Only one big card on screen. Answered cards stack behind it like a deck.</p>
+    <div class="scr"><div class="bar">treqz <span style="font-weight:500;opacity:.8">4 of 9</span></div>
+      <div style="position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);width:66%">
+        <div class="card" style="position:absolute;inset:-18px 24px auto;height:40px;opacity:.35"></div>
+        <div class="card" style="position:absolute;inset:-9px 12px auto;height:40px;opacity:.6"></div>
+        <div class="card" style="padding:22px;position:relative"><div class="orb" style="width:34px;height:34px;margin-bottom:10px"></div><div class="q" style="font-size:20px">When does your next group start?</div><div class="s">5 days are counted for you.</div>
+          <div class="inp">dd-mm-yyyy</div><div class="chips"><span class="chip on">20–24 Dec 2026 ✕</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px"><span class="s" style="text-decoration:underline">← Back</span><span class="btn">Next →</span></div></div>
+      </div></div>
+    <ul class="pros"><li>The calmest: one thing to do at a time.</li><li>Best for people who don't like forms.</li></ul></section>
+
+  <section class="opt"><h2><span class="tag">D</span>Page first, fill the gaps</h2><p class="why">Start from the finished page with empty slots. Tap a slot and its card opens.</p>
+    <div class="scr"><div class="bar">treqz <span style="font-weight:500;opacity:.8">3 gaps left</span></div>
+      <div style="display:grid;grid-template-columns:.9fr 1.1fr;gap:14px;padding:0 16px;align-items:start">
+        <div class="phone" style="height:360px"><div class="ph-img"></div><div class="ph-b"><h4>Kedarkantha Trek</h4><div class="slot f">✓ by Steps Himalaya</div><div class="slot f">✓ 20–24 Dec · 10–14 Jan</div><div class="slot" style="outline:2px solid var(--md)">＋ Your price</div><div class="slot">＋ What's included</div><div class="slot">＋ Pickup</div></div></div>
+        <div class="card" style="padding:14px;margin-top:40px"><div style="display:flex;gap:8px;align-items:center"><span class="orb"></span><span class="q">Your price</span></div>
+          <div class="inp">₹ per person</div><div class="chips"><span class="chip">💬 Ask me for the price</span></div><div style="text-align:right;margin-top:10px"><span class="btn l">Skip</span> <span class="btn">Add to page</span></div></div>
+      </div></div>
+    <ul class="pros"><li>The output is always on screen; nothing hidden.</li><li>Fill gaps in any order.</li></ul></section>
+
+</div>
+</body></html>

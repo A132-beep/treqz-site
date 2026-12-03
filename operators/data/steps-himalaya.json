@@ -1,0 +1,29 @@
+{
+  "slug": "steps-himalaya",
+  "name": "Steps Himalaya",
+  "city": "Uttarkashi",
+  "region": "Uttarakhand",
+  "about": "",
+  "registered": "Listed on the Uttarakhand Tourist Care portal",
+  "contact": {"person": "Dinesh Singh", "phone": "918279642323", "address": "Mando Road, Seri, Uttarkashi"},
+  "sample": true,
+  "packages": [
+    {
+      "trek": "kedarkantha",
+      "title": "Kedarkantha Winter Trek",
+      "from": "Sankri",
+      "price": null,
+      "dates": [],
+      "included": [],
+      "excluded": [],
+      "cancellation": "",
+      "highlights": [
+        "Sunrise from the 3,810 m summit, with Swargarohini, Black Peak, Bandarpoonch and Ranglana to the east",
+        "Juda ka Talab, a forest lake that usually freezes solid from December",
+        "Base Camp at 3,413 m on the snowline, the Milky Way on clear nights",
+        "Sankri's carved wooden houses at the start and end",
+        "A different trail down, through meadows to Hargaon"
+      ]
+    }
+  ]
+}

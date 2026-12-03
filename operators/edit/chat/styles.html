@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chat style options | Treqz</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..700&display=swap" rel="stylesheet">
+<style>
+  /* three styles people already know, no gradient: static mocks to choose from */
+  :root{--dk:#03342a;--md:#0d5c47;--lt:#e5fcc9;--soft:#f1fbe6;--ink:#101828;--mut:#667085;--line:#eaecf0}
+  *{box-sizing:border-box}body{margin:0;font:14px/1.45 'Google Sans Flex',system-ui,sans-serif;color:var(--ink);background:#fff;padding:28px 24px 60px}
+  h1{margin:0 0 4px;font-size:26px;letter-spacing:-.02em}.lead{margin:0 0 28px;color:var(--mut)}
+  .opt{margin:0 0 40px}.opt h2{margin:0;font-size:18px}.why{margin:4px 0 12px;color:var(--mut)}
+  .tag{display:inline-block;font-size:12px;font-weight:600;background:var(--dk);color:#fff;border-radius:99px;padding:2px 10px;margin-right:6px;vertical-align:2px}
+  .scr{height:440px;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:grid;box-shadow:0 1px 3px #1018280f}
+  .phone{background:#fff;border:6px solid #101828;border-radius:24px;overflow:hidden;height:380px;align-self:center}
+  .ph-img{height:84px;background:linear-gradient(#9cc5d8,#e8f0ee 60%,#7c9a7e)}.ph-b{padding:10px}.ph-b h4{margin:0 0 2px;font-size:14px}.ln{height:6px;border-radius:4px;background:#eaecf0;margin:6px 0}
+  .s{color:var(--mut);font-size:12px}.chip{display:inline-block;border:1px solid #d0d5dd;border-radius:99px;padding:5px 11px;font-size:12px;margin:3px 2px 0 0;background:#fff}.chip.on{background:var(--dk);color:#fff;border-color:var(--dk)}
+  .btn{display:inline-block;background:var(--dk);color:#fff;border-radius:8px;padding:8px 16px;font-weight:600;font-size:13px}
+  .inp{border:1px solid #d0d5dd;border-radius:8px;padding:9px 12px;color:#98a2b3;background:#fff}
+  ul.pros{margin:10px 0 0;padding-left:18px;color:var(--mut);font-size:13px}
+
+  /* A: WhatsApp-like chat */
+  .wa{grid-template-columns:1fr 300px;background:#efeae2}
+  .wa .chat{display:grid;grid-template-rows:auto 1fr auto;min-height:0}
+  .wa .hd{background:var(--dk);color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:center}.wa .av{width:30px;height:30px;border-radius:50%;background:var(--lt);color:var(--dk);display:grid;place-items:center;font-weight:700}
+  .wa .msgs{padding:14px 18px;display:flex;flex-direction:column;gap:6px;justify-content:flex-end}
+  .b{max-width:70%;padding:7px 10px;border-radius:8px;font-size:13px;box-shadow:0 1px 1px #0000001a}.b.in{background:#fff;align-self:flex-start;border-top-left-radius:0}.b.out{background:#d9fdd3;align-self:flex-end;border-top-right-radius:0}
+  .b small{display:block;text-align:right;font-size:10px;color:var(--mut)}
+  .wa .bot{background:#f0f2f5;padding:8px 12px;display:flex;gap:8px;align-items:center}.wa .bot .inp{flex:1;border-radius:99px;border:0}.wa .send{width:34px;height:34px;border-radius:50%;background:var(--md);color:#fff;display:grid;place-items:center}
+  .wa .side{background:#fff;border-left:1px solid var(--line);display:grid;place-items:center;padding:14px}
+
+  /* B: step list + one question + preview (Stripe / Shopify onboarding) */
+  .st{grid-template-columns:200px 1fr 300px;background:#fff}
+  .st nav{background:#f9fafb;border-right:1px solid var(--line);padding:18px 14px}.st nav b{display:block;margin-bottom:12px}
+  .st nav li{list-style:none;display:flex;gap:8px;align-items:center;padding:7px 8px;border-radius:8px;font-size:13px;color:var(--mut)}.st nav li i{width:18px;height:18px;border-radius:50%;border:1.5px solid #d0d5dd;font-style:normal;font-size:10px;display:grid;place-items:center;flex:none}
+  .st nav li.ok{color:var(--ink)}.st nav li.ok i{background:var(--md);border-color:var(--md);color:#fff}.st nav li.now{background:var(--soft);color:var(--dk);font-weight:600}.st nav li.now i{border-color:var(--md)}
+  .st main{padding:40px 36px;display:grid;align-content:center;gap:12px}.st main .q{font-size:22px;font-weight:600;letter-spacing:-.02em}
+  .st .side{background:#f9fafb;border-left:1px solid var(--line);display:grid;place-items:center;padding:14px}
+
+  /* C: one question, full page, Typeform-like */
+  .tf{grid-template-rows:auto 1fr auto;background:#fbfaf7}
+  .tf .top{display:flex;justify-content:space-between;padding:14px 20px;font-weight:700}.tf .pg{height:3px;background:var(--line)}.tf .pg i{display:block;height:100%;width:55%;background:var(--md)}
+  .tf main{display:grid;align-content:center;justify-items:start;width:min(520px,90%);margin:0 auto;gap:12px}
+  .tf .n{color:var(--md);font-weight:700;font-size:13px}.tf .q{font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+  .tf .big{font-size:22px;border:0;border-bottom:2px solid var(--md);border-radius:0;width:100%;padding:6px 0;background:none}
+  .tf .foot{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-top:1px solid var(--line);background:#fff}
+</style></head><body>
+<h1>Chat page: three familiar styles</h1>
+<p class="lead">No gradient. Each style copies something operators already use, so they know what to do without being told.</p>
+
+<section class="opt"><h2><span class="tag">A</span>Like WhatsApp</h2><p class="why">Operators chat with clients on WhatsApp all day. Same bubbles, same green, tap a reply chip or type.</p>
+  <div class="scr wa">
+    <div class="chat"><div class="hd"><span class="av">T</span><span><b>Treqz</b><br><span style="font-size:11px;opacity:.8">helps you make your trek page</span></span></div>
+      <div class="msgs">
+        <div class="b in">Which trek do you run?<small>10:02</small></div><div class="b out">Kedarkantha<small>10:02 ✓✓</small></div>
+        <div class="b in">Got it: 5 days, up to 3,810 m. When does your next group start?<small>10:02</small></div><div class="b out">20–24 Dec 2026<small>10:03 ✓✓</small></div>
+        <div class="b in">What do you charge per person?<small>10:03</small></div>
+        <div style="align-self:flex-start"><span class="chip">₹ Type a price</span><span class="chip">💬 Ask me for the price</span></div>
+      </div>
+      <div class="bot"><span class="inp">Type a message</span><span class="send">➤</span></div></div>
+    <div class="side"><div class="phone" style="width:240px"><div class="ph-img"></div><div class="ph-b"><h4>Kedarkantha Trek</h4><div class="s">by Himalaya Treks</div><div class="ln" style="width:80%"></div><div class="ln" style="width:60%"></div><div class="ln" style="width:90%"></div></div></div></div>
+  </div>
+  <ul class="pros"><li>Zero learning: it looks like the app they open 50 times a day.</li><li>Answers stay as bubbles; tap one to change it.</li></ul></section>
+
+<section class="opt"><h2><span class="tag">B</span>Step list (like Stripe or Shopify setup)</h2><p class="why">Clean white screen. Steps on the left with ticks, one question in the middle, the live page on the right.</p>
+  <div class="scr st">
+    <nav><b>treqz</b><ul style="margin:0;padding:0"><li class="ok"><i>✓</i>Company</li><li class="ok"><i>✓</i>Trek</li><li class="ok"><i>✓</i>Dates</li><li class="now"><i>4</i>Price</li><li><i>5</i>What's included</li><li><i>6</i>Pickup</li><li><i>7</i>Notes</li></ul></nav>
+    <main><span class="s">Step 4 of 7</span><span class="q">What do you charge per person?</span><span class="inp">₹ 9000</span><span><span class="chip">💬 Ask me for the price</span></span><span style="display:flex;gap:10px;align-items:center;margin-top:8px"><span class="btn">Continue</span><span class="s" style="text-decoration:underline">Back</span></span></main>
+    <div class="side"><div class="phone" style="width:240px"><div class="ph-img"></div><div class="ph-b"><h4>Kedarkantha Trek</h4><div class="s">by Himalaya Treks</div><div class="ln" style="width:80%"></div><div class="ln" style="width:60%"></div><div class="ln" style="width:90%"></div></div></div></div>
+  </div>
+  <ul class="pros"><li>Always clear where you are and how much is left.</li><li>Jump back to any step from the list.</li></ul></section>
+
+<section class="opt"><h2><span class="tag">C</span>One question per screen (like Typeform)</h2><p class="why">Off-white page, one big question, big input, Enter to go on. The page is shown once at the end.</p>
+  <div class="scr tf">
+    <div><div class="top">treqz <span class="s">4 / 9</span></div><div class="pg"><i></i></div></div>
+    <main><span class="n">4 →</span><span class="q">What do you charge per person?</span><span class="big" style="color:#98a2b3">₹ Type your price…</span><span><span class="chip">💬 Ask me for the price</span></span><span class="s">press <b>Enter ↵</b></span></main>
+    <div class="foot"><span class="s">← Back</span><span class="btn">OK →</span></div>
+  </div>
+  <ul class="pros"><li>The simplest screen: nothing to read but the question.</li><li>Best on phones; the finished page is a reveal at the end.</li></ul></section>
+</body></html>

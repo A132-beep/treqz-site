@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review pages | Treqz for operators</title>
+<script src="/veil.js"></script>
+<link rel="canonical" href="https://treqz.com/operators/review/">
+<meta name="description" content="Treqz's review desk for operator pages.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..700&display=optional" rel="stylesheet">
+<style>
+  /* Treqz's review desk: the operator pages waiting for a decision. Everything here needs the admin key; without it the API refuses. */
+  :root{--dk:#03342a;--md:#0d5c47;--soft:#f1fbe6;--ink:#101828;--g700:#344054;--mut:#667085;--line:#eaecf0;--g50:#f9fafb;--g100:#f2f4f7;--g300:#d0d5dd;--red:#b42318;--redbg:#fef3f2;--amber:#b54708;--amberbg:#fffaeb}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.5 'Google Sans Flex',system-ui,sans-serif;color:var(--ink);background:var(--g50)}
+  button,input,textarea{font:inherit}
+  [hidden]{display:none!important}
+  header{display:flex;align-items:center;gap:12px;padding:14px 24px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+  header img{height:18px}header b{font-size:15px}header .sp{flex:1}
+  header button{border:0;background:none;color:var(--g700);font-size:14px;cursor:pointer;text-decoration:underline}
+  .gate{max-width:380px;margin:12vh auto;padding:28px;background:#fff;border:1px solid var(--line);border-radius:16px;display:grid;gap:12px}
+  .gate h1{margin:0;font-size:24px}.gate p{margin:0;color:var(--mut)}
+  input,textarea{width:100%;border:1px solid var(--g300);border-radius:10px;padding:11px 13px;background:#fff;color:var(--ink);outline:0}
+  input:focus,textarea:focus{border-color:var(--md);box-shadow:0 0 0 4px #0d5c471f}
+  .go{border:0;border-radius:10px;padding:11px 18px;background:var(--dk);color:#fff;font-weight:600;cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1),background .15s}
+  .go:hover{background:var(--md)}.go:active{transform:scale(.97)}.go:disabled{opacity:.5;cursor:default}
+  .go.red{background:#fff;color:var(--red);border:1px solid #fecdca}.go.red:hover{background:var(--redbg)}
+  .err{margin:0;color:var(--red);font-size:14px}
+  .desk{display:grid;grid-template-columns:320px minmax(0,1fr);min-height:calc(100dvh - 53px)}
+  aside{border-right:1px solid var(--line);background:#fff;padding:16px;overflow:auto}
+  aside h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:8px 4px 10px}
+  .q{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:6px}
+  .q button{width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px;cursor:pointer;display:grid;gap:2px;transition:border-color .15s,background .15s}
+  .q button:hover{background:var(--g50)}.q button.on{border-color:var(--md);background:var(--soft)}
+  .q b{font-size:15px}.q small{color:var(--mut);font-size:13px}
+  .tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--g100);color:var(--g700);margin-right:4px}
+  .tag.new{background:#eff8ff;color:#175cd3}.tag.chg{background:var(--amberbg);color:var(--amber)}.tag.ok{background:var(--soft);color:var(--md)}.tag.no{background:var(--redbg);color:var(--red)}
+  .empty{color:var(--mut);font-size:14px;margin:4px}
+  .pub{margin:6px 0 0;padding:12px;border-radius:12px;background:var(--amberbg);color:#7a2e0e;font-size:13px}.pub code{display:block;margin:6px 0;padding:8px;border-radius:8px;background:#fff;font-size:12.5px;word-break:break-all}
+  .pub button{border:0;background:none;color:var(--amber);font-weight:600;cursor:pointer;padding:0}
+  main{padding:24px;overflow:auto}
+  .detail{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;align-items:start}
+  .detail h1{margin:0 0 6px;font-size:28px;line-height:1.15}
+  .facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:16px 0}
+  .facts div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}.facts dt{font-size:12px;color:var(--mut)}.facts dd{margin:2px 0 0;font-size:14px;word-break:break-word}
+  .facts a{color:var(--md)}
+  section.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
+  section.box h3{margin:0 0 8px;font-size:15px}
+  .changes li,.trips li{margin:4px 0;font-size:14px}.changes,.trips{margin:0;padding-left:18px}
+  .decide{display:flex;gap:10px;flex-wrap:wrap}
+  .back{display:grid;gap:10px;margin-top:12px}.back .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{border:1px solid var(--g300);background:#fff;border-radius:99px;padding:6px 12px;font-size:13px;cursor:pointer}.chip:hover{background:var(--g100)}
+  .pv{position:sticky;top:77px}
+  .pvt{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 10px}.pvt button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;font-size:13px;cursor:pointer;color:var(--g700)}.pvt button.on{background:var(--dk);color:#fff;border-color:var(--dk)}
+  .phone{width:360px;height:min(720px,calc(100dvh - 160px));border:8px solid #101828;border-radius:34px;overflow:hidden;background:#fff}
+  .phone iframe{width:100%;height:100%;border:0;display:block}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#101828;color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;z-index:9}
+  @media (max-width:1100px){.detail{grid-template-columns:1fr}.pv{position:static}.phone{width:100%;max-width:380px}}
+  @media (max-width:760px){.desk{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}
+</style>
+<link media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/operators/boardui.css">   <!-- BoardUI look, loaded last -->
+<link rel="icon" href="/favicon.ico?v=d7a48e7d" sizes="32x32"><link rel="icon" href="/favicon.svg?v=d7a48e7d" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=d7a48e7d"><meta property="og:type" content="website"><meta property="og:site_name" content="Treqz"><meta property="og:url" content="https://treqz.com/operators/review/"><meta property="og:title" content="Review pages | Treqz for operators"><meta property="og:description" content="Treqz&#x27;s review desk for operator pages."><meta property="og:image" content="https://treqz.com/img/photo/hero/goechala.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@Treqzapp"><meta name="twitter:title" content="Review pages | Treqz for operators"><meta name="twitter:description" content="Treqz&#x27;s review desk for operator pages."><meta name="twitter:image" content="https://treqz.com/img/photo/hero/goechala.webp">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}addEventListener('load',()=>setTimeout(()=>document.head.append(Object.assign(document.createElement('script'),{src:'https://www.googletagmanager.com/gtag/js?id=G-GDJGTQJ4XM'}))));gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('config','G-GDJGTQJ4XM');</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "046eb4d3531d4d408edc25291cf3fca8"}'></script>
+<script>addEventListener('load',()=>setTimeout(()=>{!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);posthog.init('phc_mT4g42xF9JsvJqmKaqswd5xcAPQddPopuPCyQmYR4XHE',{api_host:'https://us.i.posthog.com',persistence:'memory',disable_session_recording:true,person_profiles:'identified_only'})}))</script>
+</head>
+<body>
+<header><img src="/img/logo-green.svg" alt="Treqz" width="84" height="18"><b>Review pages</b><span class="sp"></span><button type="button" id="out" hidden>Lock</button></header>
+
+<form class="gate" id="gate" hidden>
+  <h1>Review desk</h1>
+  <p>Operator pages waiting for a decision. Enter the admin key to open it.</p>
+  <input id="key" type="password" autocomplete="current-password" placeholder="Admin key" aria-label="Admin key">
+  <p class="err" id="gerr" hidden></p>
+  <button class="go" type="submit">Open</button>
+</form>
+
+<div class="desk" id="desk" hidden>
+  <aside>
+    <h2>Waiting</h2><ul class="q" id="queue"></ul>
+    <h2>Last 14 days</h2><ul class="q" id="recent"></ul>
+    <div class="pub" id="pub" hidden></div>
+  </aside>
+  <main id="main"><p class="empty">Pick a page on the left.</p></main>
+</div>
+
+<script src="/operators/api.js"></script>
+<script>
+// The review desk: lists drafts waiting (GET ?list=review), shows each as the real page in the operator preview, and approves or sends back
+// (POST ?approve= / ?reject=). The admin key stays in this tab only. Operator text is always shown as text, never as HTML.
+const API = window.TQ_API, $ = (q) => document.querySelector(q);
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+if (!API) document.querySelector('form').replaceChildren(el('h1', '', 'Review desk'), el('p', '', 'No operator server is switched on, so new pages arrive by email at hello@treqz.com with the page file attached. Save the file, then from the site folder run: py tools/publish_operators.py --add <file> --push'));
+let key = '', data = { pending: [], recent: [] }, cur = null, view = 'co';
+try { key = sessionStorage.getItem('tq-admin') || ''; } catch {}
+const call = (method, q, body) => fetch(API + q, { method, headers: { 'x-admin-key': key, 'Content-Type': 'application/json' }, body: body && JSON.stringify(body) }).then(async (r) => ({ ok: r.ok, code: r.status, d: await r.json().catch(() => ({})) }));
+const toast = (t) => { const n = el('p', 'toast', t); document.body.append(n); setTimeout(() => n.remove(), 2400); };
+const ago = (t) => { const m = Math.round((Date.now() - t) / 6e4); return m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' days ago'; };
+const CUR = { INR: '₹', NPR: 'रू', USD: '$', EUR: '€', GBP: '£' };
+const money = (n, c = 'INR') => (c === 'INR' ? '₹' + Number(n).toLocaleString('en-IN') : (CUR[c] || c + ' ') + Number(n).toLocaleString('en-US'));
+let TREKS = {};   // the atlas, for trip names and days
+fetch('/treks.json').then((r) => r.json()).then((t) => { TREKS = Object.fromEntries(t.map((x) => [x.id, x])); if (cur) open(cur); }).catch(() => {});
+const tname = (k) => k.title || k.custom?.name || (TREKS[k.trek] ? TREKS[k.trek].name + ' Trek' : k.trek);
+const days = (p) => (p.custom ? Math.max(p.custom.days, p.plan?.length || 0) : p.plan?.length || TREKS[p.trek]?.days || 0);
+const n = (k, one) => k + ' ' + one + (k === 1 ? '' : 's');
+
+// what changed against the live version, in words a reviewer reads in a glance
+const FIELDS = { name: 'Company name', city: 'Town', country: 'Country', registered: 'Registration', about: 'About', logo: 'Logo', look: 'Colour and cover', links: 'Links', since: 'Since', languages: 'Languages', gallery: 'Photos', video: 'Video', faqs: 'Questions', team: 'Team', contact: 'Contact details' };
+const PKF = { price: 'price', currency: 'currency', dates: 'dates', included: 'included', excluded: 'not included', cancellation: 'cancellation', pickup: 'pickup', drop: 'drop', plan: 'day plan', photos: 'photos', options: 'price options', addons: 'add-ons', know: 'notes', group: 'group size', minAge: 'age', fitness: 'fitness', custom: 'trip details', full: 'sold out', hidden: 'hidden' };
+function changes(p, live) {
+  if (!live) return ['New page'];
+  const out = [], same = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+  for (const [k, l] of Object.entries(FIELDS)) if (!same(p[k], live[k])) out.push(l);
+  const was = Object.fromEntries((live.packages || []).map((x) => [x.trek, x]));
+  for (const x of p.packages) {
+    const w = was[x.trek]; if (!w) { out.push('New trip: ' + tname(x)); continue; }
+    const f = Object.entries(PKF).filter(([k]) => !same(x[k], w[k])).map(([, l]) => l); if (f.length) out.push(`${tname(x)}: ${f.join(', ')}`);
+    delete was[x.trek];
+  }
+  Object.values(was).forEach((x) => out.push('Removed trip: ' + tname(x)));
+  return out.length ? out : ['Nothing a reader would notice'];
+}
+
+function gate(msg) { $('#desk').hidden = true; $('#out').hidden = true; $('#gate').hidden = false; $('#gerr').hidden = !msg; $('#gerr').textContent = msg || ''; $('#key').focus(); }
+$('#gate').onsubmit = (e) => { e.preventDefault(); key = $('#key').value.trim(); try { sessionStorage.setItem('tq-admin', key); } catch {} load(); };
+$('#out').onclick = () => { key = ''; try { sessionStorage.removeItem('tq-admin'); } catch {} gate(); };
+
+async function load() {
+  if (!key) return gate();
+  const r = await call('GET', '?list=review').catch(() => null);
+  if (!r) return gate('Could not reach the operator server.');
+  if (r.code === 401) return gate('That key is not right.');
+  data = r.d; $('#gate').hidden = true; $('#desk').hidden = false; $('#out').hidden = false;
+  drawLists();
+  const next = data.pending.find((x) => x.slug === cur?.slug) || data.pending[0];
+  next ? open(next) : ($('#main').replaceChildren(el('p', 'empty', 'Nothing waiting. Nice.')), (cur = null));
+}
+function drawLists() {
+  $('#queue').replaceChildren(...(data.pending.length ? data.pending.map((x) => {
+    const p = x.draft.profile, b = el('button'), li = el('li'); b.type = 'button'; if (cur?.slug === x.slug) b.className = 'on';
+    const t = el('span'); t.append(el('span', 'tag ' + (x.live ? 'chg' : 'new'), x.live ? 'Change' : 'New'), ...(x.draft.by?.verified ? [] : [el('span', 'tag', 'Email not verified')]));
+    b.append(el('b', '', p.name), el('small', '', [p.city, n(p.packages.length, 'trip'), ago(x.draft.at)].filter(Boolean).join(' · ')), t);
+    b.onclick = () => open(x); li.append(b); return li;
+  }) : [el('li', 'empty', 'No pages waiting.')]));
+  $('#recent').replaceChildren(...(data.recent.length ? data.recent.slice(0, 12).map((x) => { const li = el('li'), b = el('button'); b.type = 'button'; b.disabled = true;
+    b.append(el('b', '', x.name), el('small', '', (x.status === 'approved' ? 'Approved ' : 'Sent back ') + ago(x.at) + (x.reason ? ' · ' + x.reason : ''))); li.append(b); return li; }) : [el('li', 'empty', 'Nothing decided yet.')]));
+  const ap = data.recent.filter((x) => x.status === 'approved').length, pub = $('#pub');
+  pub.hidden = !ap; if (ap) { const c = el('code', '', 'py tools/publish_operators.py --push'), cp = el('button', '', 'Copy'); cp.type = 'button'; cp.onclick = () => navigator.clipboard?.writeText(c.textContent).then(() => toast('Copied'), () => {});
+    pub.replaceChildren(el('b', '', `${ap} approved lately.`), ' Approved pages go live when the site is published. From the site folder, run:', c, cp); }
+}
+
+function open(x) {
+  cur = x; view = 'co'; drawLists();
+  const d = x.draft, p = d.profile, c = p.contact || {};
+  const head = el('div'); head.append(el('span', 'tag ' + (x.live ? 'chg' : 'new'), x.live ? 'Change to a live page' : 'New page'), el('h1', '', p.name));
+  const wa = el('a', '', '+' + c.phone); wa.href = 'https://wa.me/' + c.phone; wa.target = '_blank'; wa.rel = 'noopener';
+  const facts = el('dl', 'facts');
+  [['Email', (d.by?.email || '—') + (d.by?.verified ? ' (Google, verified)' : ' (email account, not verified)')], ['WhatsApp', wa], ['Town', [p.city, p.country].filter(Boolean).join(', ') || '—'],
+   ['Registration', p.registered || 'Not given'], ['Own photos ticked', p.ownPhotos ? 'Yes' : 'No photos or not ticked'], ['Sent', new Date(d.at).toLocaleString() + ' (' + ago(d.at) + ')']].forEach(([k, v]) => {
+    const w = el('div'), dd = el('dd'); dd.append(v); w.append(el('dt', '', k), dd); facts.append(w); });
+  const ch = el('section', 'box'), ul = el('ul', 'changes'); changes(p, x.live).forEach((t) => ul.append(el('li', '', t))); ch.append(el('h3', '', x.live ? 'What changed' : 'What this is'), ul);
+  const tr = el('section', 'box'), tl = el('ul', 'trips');
+  p.packages.forEach((k) => tl.append(el('li', '', [tname(k), k.custom ? `own trip, ${k.custom.place || 'place not given'} · ${n(days(k), 'day')}` : `Treqz atlas · ${n(days(k), 'day')}`, k.price ? money(k.price, k.currency) : 'Ask for price', k.dates?.length ? n(k.dates.length, 'date') : 'no dates', k.hidden ? 'hidden' : ''].filter(Boolean).join(' · '))));
+  tr.append(el('h3', '', 'Trips'), tl);
+  if (p.about) { const ab = el('section', 'box'); ab.append(el('h3', '', 'About'), el('p', '', p.about)); tr.after(ab); }
+  // decide: approve, or send back with what to fix
+  const dec = el('section', 'box'), row = el('div', 'decide'), ok = el('button', 'go', 'Approve'), no = el('button', 'go red', 'Send back');
+  ok.type = no.type = 'button'; row.append(ok, no);
+  const back = el('div', 'back'), chips = el('div', 'chips'), why = el('textarea'), send = el('button', 'go red', 'Send back with this note'), err = el('p', 'err');
+  back.hidden = true; err.hidden = true; why.rows = 3; why.maxLength = 600; why.placeholder = 'What should they fix? They will see this exactly.'; why.setAttribute('aria-label', 'What should they fix');
+  ['Please add your tourism registration.', 'Some photos look copied from the internet. Please use your own.', 'The WhatsApp number does not work. Please check it.', 'Please add your price or dates.', 'This does not look like a trip company. Please tell us more in About.']
+    .forEach((t) => { const b = el('button', 'chip', t); b.type = 'button'; b.onclick = () => { why.value = why.value ? why.value + ' ' + t : t; why.focus(); }; chips.append(b); });
+  back.append(chips, why, err, send);
+  no.onclick = () => { back.hidden = !back.hidden; if (!back.hidden) why.focus(); };
+  ok.onclick = async () => { ok.disabled = true; const r = await call('POST', '?approve=' + encodeURIComponent(x.slug), { nonce: x.draft.nonce }); if (!r.ok) { ok.disabled = false; return toast(r.d.error || 'Could not approve.'); } toast('Approved: ' + p.name); load(); };
+  send.onclick = async () => {
+    const reason = why.value.trim(); if (reason.length < 3) { err.textContent = 'Write what they should fix.'; err.hidden = false; return why.focus(); }
+    send.disabled = true; const r = await call('POST', '?reject=' + encodeURIComponent(x.slug), { reason });
+    if (!r.ok) { send.disabled = false; err.textContent = r.d.error || 'Could not send it back.'; err.hidden = false; return; }
+    toast('Sent back: ' + p.name); load();
+  };
+  dec.append(el('h3', '', 'Decision'), row, back);
+  // the page exactly as clients will see it, through the editor's own live preview
+  const pv = el('div', 'pv'), tabs = el('div', 'pvt'), frame = el('div', 'phone'), fr = el('iframe'); fr.title = 'Page preview'; frame.append(fr);
+  const vis = p.packages.filter((k) => !k.hidden);
+  const drawTabs = () => tabs.replaceChildren(...[['co', 'Company page'], ...vis.map((k) => [k.trek, tname(k)])].map(([v, t]) => { const b = el('button', v === view ? 'on' : '', t); b.type = 'button'; b.onclick = () => { view = v; show(); }; return b; }));
+  const msg = () => { const k = view === 'co' ? vis[0] || p.packages[0] : p.packages.find((y) => y.trek === view);
+    return { type: 'tq-preview', name: p.name, registered: p.registered || '', logo: p.logo || '', phone: c.phone, person: c.person || '', address: c.address || '', city: p.city || '', about: p.about || '',
+      look: p.look, links: p.links, blocks: p.blocks, since: p.since, languages: p.languages, gallery: p.gallery, video: p.video, faqs: p.faqs, team: p.team, cover: p.look?.cover, pkg: k,
+      treks: vis.length, cards: vis.map((y) => ({ trek: y.trek, title: y.title, price: y.price, currency: y.currency, custom: y.custom || null, full: !!y.full, photo: (y.photos || [])[0] || '' })), final: true }; };
+  const show = () => { drawTabs(); const k = view === 'co' ? null : p.packages.find((y) => y.trek === view);
+    fr.onload = () => fr.contentWindow.postMessage(msg(), location.origin);
+    fr.src = (k ? (k.trek.startsWith('x-') ? '/operators/preview/custom/' : `/operators/preview/${k.trek}/`) : '/operators/preview/company/') + '?v=' + Date.now(); };
+  pv.append(tabs, frame);
+  const left = el('div'); left.append(head, facts, dec, ch, tr);
+  const wrap = el('div', 'detail'); wrap.append(left, pv);
+  $('#main').replaceChildren(wrap); show();
+}
+addEventListener('message', (e) => {   // taps inside the preview: a trek card opens that trip, back returns to the company page
+  if (e.origin !== location.origin || e.data?.type !== 'tq-nav' || !cur) return;
+  view = e.data.to === 'trek' && cur.draft.profile.packages.some((k) => k.trek === e.data.trek) ? e.data.trek : 'co';
+  $('.pvt button.on')?.classList.remove('on'); [...document.querySelectorAll('.pvt button')].find((b) => b.textContent === (view === 'co' ? 'Company page' : tname(cur.draft.profile.packages.find((k) => k.trek === view))))?.click();
+});
+load();
+</script>
+</body></html>

@@ -15,7 +15,7 @@
     ['Run', '/run/', [['How it works', '/run/#how'], ['Run clubs', '/run-clubs/'], ['Early access', '/run/#join']]],
     ['Crew', '/crew/', [['Register your crew', '/crew/#join'], ['Brands', '/crew/#brands']]],
     ['Blog', '/blog/', [['Running', '/blog/running/'], ['Trekking', '/blog/trek-guides/'], ['All posts', '/blog/']]],
-    ['Free tools', '/free-tools/', [['5 km plan', '/free-tools/5k-running-plan/'], ['Pace calculator', '/free-tools/running-pace-calculator/'], ['Trek finder', '/free-tools/trek-finder/'], ['Club names', '/free-tools/run-club-name-generator/']]],
+    ['Free tools', '/free-tools/', [['5 km plan', '/free-tools/5k-running-plan/'], ['Pace calculator', '/free-tools/running-pace-calculator/'], ['Trek finder', '/free-tools/trek-finder/'], ['Club names', '/free-tools/run-club-name-generator/'], ['Itinerary builder', '/itinerary-builder/']]],
     ['Contact', '/#contact', []],
   ];
   const cur = home || p.startsWith('/privacy/') ? -1 : p.startsWith('/run') ? 1 : p.startsWith('/crew/') ? 2 : p.startsWith('/blog/') ? 3 : p.startsWith('/free-tools') ? 4 : 0;   // the trek hub also holds the guides and month pages

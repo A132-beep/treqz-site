@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Itinerary builder | Treqz for operators</title>
+<script src="/veil.js"></script>
+<link rel="canonical" href="https://treqz.com/operators/edit/">
+<meta name="description" content="Build a free itinerary page for every trip you run, anywhere in the world. Share one link; clients reach you directly. No commission.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..700&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/operators/operator.css">
+<style>
+  /* the operator sign-in page: one full-screen photo, one card. Signing in opens the editor (/operators/edit/chat/). */
+  .msg{padding:12px 16px;border-radius:8px;background:var(--soft);margin:0 0 18px;font-size:15px}.msg.bad{background:#fef3f2;color:#b42318;border:1px solid #fecdca}.msg.ok{background:var(--acc2);color:var(--acc)}
+  #gbtn{min-height:44px;margin:24px 0 0}#gbtn iframe{color-scheme:light}
+  /* login: one sharp full-screen photo, one floating card, one action */
+  .login{position:relative;min-height:100svh;display:grid;grid-template-columns:1fr minmax(0,460px);align-items:center;gap:48px;padding:32px clamp(20px,5vw,72px);color:#fff;overflow:hidden;isolation:isolate}
+  .login[hidden]{display:none}
+  .login section{border:0}
+  .login>img.bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;animation:fade 18s infinite backwards,drift 40s ease-in-out infinite alternate}
+  .login>img.bg:nth-of-type(2){z-index:-3;animation-delay:6s,0s}.login>img.bg:nth-of-type(3){z-index:-4;animation-delay:12s,0s}   /* the first photo sits on top and shows at once; each fades out to reveal the next */
+  @keyframes fade{0%{opacity:1}28%{opacity:1}34%{opacity:0}94%{opacity:0}100%{opacity:1}}
+  .login::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#010f0cb3 0%,#010f0c59 45%,#010f0c26 70%,#010f0c4d 100%),linear-gradient(180deg,#0000 55%,#010f0cb3 100%)}
+  @keyframes drift{to{transform:scale(1.08) translate(-1%,-1%)}}
+  @media(prefers-reduced-motion:reduce){.login>img.bg{animation:none}}
+  .login .lg{position:absolute;top:32px;left:clamp(20px,5vw,72px)}.login .lg img{height:22px;width:auto;display:block}
+  .pitch{align-self:end;padding-bottom:24px;max-width:560px}
+  .pitch .kick{color:var(--acc2);opacity:.9}
+  .pitch h1{font-size:clamp(44px,6.4vw,92px);line-height:.95;letter-spacing:-.045em;font-weight:700;margin:0 0 22px}
+  .pitch p{font-size:clamp(16px,1.3vw,19px);line-height:1.5;color:#ffffffcc;margin:0;max-width:44ch}
+  .kick{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin:0 0 14px}
+  .card{background:#fff;color:var(--ink);border-radius:28px;padding:44px 40px 36px;box-shadow:0 30px 80px #0006,0 0 0 1px #ffffff40 inset}
+  .card .kick{color:var(--acc)}
+  .card h2{font-size:30px;line-height:1.1;letter-spacing:-.025em;margin:0 0 12px;font-weight:700}
+  .card .sub{color:var(--mute);margin:0;font-size:16px;line-height:1.5}
+  .card .fine{font-size:12.5px;color:var(--mute);margin:0;line-height:1.55}
+  .card .fine a{color:var(--mute)}
+  .card .msg{margin:16px 0 0}
+  .seg{display:grid;grid-template-columns:1fr 1fr;background:#0000000d;border-radius:99px;padding:4px;margin:0 0 26px}
+  .seg button{border:0;background:none;padding:9px 0;border-radius:99px;font:600 14px 'Google Sans Flex',system-ui,sans-serif;color:var(--mute);cursor:pointer}
+  .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px #0002}
+  .or{display:flex;align-items:center;gap:12px;margin:18px 0;font-size:12px;color:var(--mute)}.or::before,.or::after{content:'';flex:1;height:1px;background:#0000001a}
+  #af{display:grid;gap:12px}
+  #af label{display:block;font-size:13px;color:var(--mute)}
+  #af input,#af select{display:block;width:100%;margin-top:5px;padding:12px 14px;border:1px solid #0000001f;border-radius:12px;background:#fff;font:400 16px 'Google Sans Flex',system-ui,sans-serif;color:var(--ink)}
+  #af input:focus,#af select:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
+  #af .up{display:none}#af.signup .up{display:block}
+  #af .btn{margin-top:4px;padding:13px}
+  .card .fine{margin-top:18px}
+  .login .cr{position:absolute;right:clamp(20px,5vw,72px);bottom:14px;font-size:11px;color:#fff9}
+  @media(max-width:900px){
+    .login{grid-template-columns:1fr;align-items:end;gap:28px;padding:96px 16px 40px}
+    .login .lg{top:24px;left:16px}
+    .pitch{padding:0}.pitch h1{font-size:46px}
+    .card{padding:32px 24px 28px;border-radius:24px}
+    .login .cr{bottom:8px}
+  }
+</style>
+<link media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/operators/boardui.css">   <!-- BoardUI look, loaded last -->
+<link rel="icon" href="/favicon.ico?v=d7a48e7d" sizes="32x32"><link rel="icon" href="/favicon.svg?v=d7a48e7d" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=d7a48e7d"><meta property="og:type" content="website"><meta property="og:site_name" content="Treqz"><meta property="og:url" content="https://treqz.com/operators/edit/"><meta property="og:title" content="Itinerary builder | Treqz for operators"><meta property="og:description" content="Build a free itinerary page for every trip you run, anywhere in the world. Share one link; clients reach you directly. No commission."><meta property="og:image" content="https://treqz.com/img/photo/hero/goechala.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@Treqzapp"><meta name="twitter:title" content="Itinerary builder | Treqz for operators"><meta name="twitter:description" content="Build a free itinerary page for every trip you run, anywhere in the world. Share one link; clients reach you directly. No commission."><meta name="twitter:image" content="https://treqz.com/img/photo/hero/goechala.webp">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}addEventListener('load',()=>setTimeout(()=>document.head.append(Object.assign(document.createElement('script'),{src:'https://www.googletagmanager.com/gtag/js?id=G-GDJGTQJ4XM'}))));gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('config','G-GDJGTQJ4XM');</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "046eb4d3531d4d408edc25291cf3fca8"}'></script>
+<script>addEventListener('load',()=>setTimeout(()=>{!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);posthog.init('phc_mT4g42xF9JsvJqmKaqswd5xcAPQddPopuPCyQmYR4XHE',{api_host:'https://us.i.posthog.com',persistence:'memory',disable_session_recording:true,person_profiles:'identified_only'})}))</script>
+</head>
+<body>
+<main class="login" id="signin">
+  <img class="bg" src="/img/operators/login-1.webp" srcset="/img/operators/login-1-m.webp 1100w, /img/operators/login-1.webp 2400w" sizes="100vw" alt="" fetchpriority="high">
+  <img class="bg" src="/img/operators/login-2.webp" srcset="/img/operators/login-2-m.webp 1100w, /img/operators/login-2.webp 2400w" sizes="100vw" alt="" loading="lazy">
+  <img class="bg" src="/img/operators/login-3.webp" srcset="/img/operators/login-3-m.webp 1100w, /img/operators/login-3.webp 2400w" sizes="100vw" alt="" loading="lazy">
+  <a href="/" class="lg"><img src="/img/treqz-cream.svg" alt="Treqz" width="96" height="21"></a>
+  <section class="pitch">
+    <p class="kick">Treqz for operators</p>
+    <h1>Your trips.<br>One link.</h1>
+    <p>Build a beautiful itinerary for every trip you run, anywhere in the world. Share one link. Clients reach you directly. No commission, ever.</p>
+  </section>
+  <section class="card">
+    <div class="seg" role="tablist"><button type="button" role="tab" data-mode="login" class="on">Sign in</button><button type="button" role="tab" data-mode="signup">Create account</button></div>
+    <h2 id="ctitle">Welcome back</h2>
+    <p class="sub" id="csub">Sign in to build your itineraries.</p>
+    <div id="gbtn"></div>
+    <div class="or">or with email</div>
+    <form id="af" novalidate>
+      <label class="up">Your name<input name="name" autocomplete="name" maxlength="80"></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Password<input name="password" type="password" minlength="8" autocomplete="current-password" required></label>
+      <button class="btn" type="submit" id="asub">Sign in</button>
+    </form>
+    <p class="msg" id="msg" hidden></p>
+    <p class="fine">Every page is checked by Treqz before it goes live. <a href="mailto:hello@treqz.com?subject=Reset%20my%20operator%20password">Forgot password?</a> · <a href="/privacy/">Privacy</a> · <a href="/itinerary-builder/">How it works</a></p>
+  </section>
+</main>
+
+<script src="/operators/api.js"></script>
+<script>
+// Operator sign-in (Google, or email + password through the operator API). A signed-in operator goes straight to the editor:
+// the session token lives only in this tab (sessionStorage 'tq-op'), and /operators/edit/chat/ reads it.
+const API = window.TQ_API;   // set in /operators/api.js
+if (!API) location.replace('/operators/edit/chat/' + location.search);   // no server: no sign-in, straight to the builder
+const CLIENT_ID = '458572792185-07592113so3ojqm0usinq3nv6eebsnbv.apps.googleusercontent.com';   // allowed origins: treqz.com, www.treqz.com, localhost:8001
+const $ = (q) => document.querySelector(q), af = $('#af'), out = new URLSearchParams(location.search).has('signout');
+const say = (t, kind = '') => { const m = $('#msg'); m.hidden = !t; m.textContent = t; m.className = 'msg ' + kind; };
+const signedIn = (token) => { try { sessionStorage.setItem('tq-op', token); } catch {} location.replace('/operators/edit/chat/'); };
+
+let mode = 'login';
+document.querySelectorAll('.seg button').forEach((b) => b.onclick = () => {
+  mode = b.dataset.mode; document.querySelectorAll('.seg button').forEach((x) => x.classList.toggle('on', x === b));
+  af.classList.toggle('signup', mode === 'signup'); say('');
+  $('#ctitle').textContent = mode === 'signup' ? 'Create your account' : 'Welcome back';
+  $('#csub').textContent = mode === 'signup' ? 'Free for trip operators. Takes a minute.' : 'Sign in to build your itineraries.';
+  $('#asub').textContent = mode === 'signup' ? 'Create account' : 'Sign in';
+  af.elements.password.autocomplete = mode === 'signup' ? 'new-password' : 'current-password';
+});
+af.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const v = Object.fromEntries(new FormData(af));
+  if (mode === 'signup' && !v.name.trim()) return say('Add your name.', 'bad');
+  if (!/^\S+@\S+\.\S+$/.test(v.email)) return say('Enter a valid email address.', 'bad');
+  if (v.password.length < 8) return say('Password: at least 8 characters.', 'bad');
+  say(mode === 'signup' ? 'Creating your account…' : 'Signing in…');
+  try {
+    const r = await fetch(API + '?auth=' + mode, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(v) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) return say(d.error || 'Could not sign in. Try again.', 'bad');
+    signedIn(d.token);
+  } catch { say('Could not reach Treqz right now. Try again in a while.', 'bad'); }
+});
+try {
+  if (out) { sessionStorage.removeItem('tq-op'); history.replaceState(null, '', location.pathname); }   // ?signout: back to the sign-in form
+  else if (sessionStorage.getItem('tq-op')) location.replace('/operators/edit/chat/');   // already signed in on this tab
+} catch {}
+
+const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client';
+s.onload = () => {
+  google.accounts.id.initialize({ client_id: CLIENT_ID, callback: (r) => signedIn(r.credential) });
+  if (out) google.accounts.id.disableAutoSelect();
+  google.accounts.id.renderButton($('#gbtn'), { theme: 'filled_black', size: 'large', shape: 'pill', text: 'continue_with', width: Math.min(380, $('#gbtn').clientWidth || 380) });
+};
+s.onerror = () => say('Google sign-in did not load. Check your connection and refresh.', 'bad');
+document.head.append(s);
+</script>
+</body></html>

@@ -1,0 +1,1278 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<title>Build your itinerary | Treqz for operators</title>
+<script src="/veil.js"></script>
+<link rel="canonical" href="https://treqz.com/operators/edit/chat/">
+<meta name="description" content="Answer a few short questions and Treqz makes your trek page.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..700&display=optional" rel="stylesheet">
+<style>
+  /* step-list style: white, quiet, like a setup screen people already know (Stripe, Shopify) */
+  :root{--dk:#03342a;--md:#0d5c47;--soft:#f1fbe6;--ink:#101828;--g700:#344054;--mut:#667085;--line:#eaecf0;--g50:#f9fafb;--g100:#f2f4f7;--g300:#d0d5dd}
+  *{box-sizing:border-box}html,body{height:100%;margin:0}
+  body{font:16px/1.5 'Google Sans Flex',system-ui,sans-serif;color:var(--ink);background:#fff;display:grid;grid-template-columns:272px minmax(0,1fr) minmax(360px,440px);height:100dvh;overflow:hidden}
+  [hidden]{display:none!important}
+  /* left: the steps */
+  nav{background:var(--g50);border-right:1px solid var(--line);padding:24px 16px 20px;display:flex;flex-direction:column;min-height:0}
+  .brand{display:flex;align-items:center;gap:8px;text-decoration:none;padding:0 10px 18px;margin-bottom:6px;border-bottom:1px solid var(--line)}.brand img{display:block;height:18px;width:auto}.brand small{font-size:12px;font-weight:500;color:var(--mut);letter-spacing:.01em;padding-top:2px}
+  .navh{margin:28px 10px 8px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+  #steps{list-style:none;margin:0;padding:0;overflow-y:auto;flex:1;min-height:0}
+  #steps button{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;font-size:15px;color:var(--mut);background:none;border:0;border-radius:10px;padding:9px 10px;cursor:default}
+  #steps button.ok{color:var(--ink);cursor:pointer}#steps button.ok:hover{background:var(--g100)}
+  #steps button.now{background:var(--soft);color:var(--dk);font-weight:600}
+  #steps i{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--g300);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:600;margin-top:1px}
+  #steps .ok i{background:var(--md);border-color:var(--md);color:#fff}#steps .now i{background:#fff;border-color:var(--md);color:var(--md)}
+  #steps span{min-width:0}#steps b{font-weight:inherit;display:block}#steps small{display:block;font-size:13px;color:var(--mut);font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}
+  .navf{padding:16px 10px 0;border-top:1px solid var(--line);display:grid;gap:10px}
+  .prog{height:6px;border-radius:9px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--md);border-radius:inherit;transition:width .4s ease}
+  #stepn{font-size:13px;color:var(--mut)}.alt{font-size:14px;color:var(--g700)}
+  /* middle: one question */
+  main{overflow-y:auto;display:grid;place-items:center;padding:48px 40px}
+  main:has(.mg){display:block}main:has(.mg) #dock{margin:0 auto}   /* the dashboard sits at the top (no centring), so switching tabs never moves the header */
+  .tabin{animation:rise .2s ease both}
+  #dock{width:min(540px,100%)}
+  .qcard{animation:rise .3s ease both}
+  .stepl{margin:0 0 6px;font-size:14px;font-weight:600;color:var(--md)}
+  .q{margin:0;font-size:clamp(24px,2.6vw,32px);line-height:1.2;letter-spacing:-.02em;font-weight:600}
+  .hint2{margin:8px 0 0;color:var(--mut);font-size:16px}
+  .info{margin:0 0 24px;padding:12px 14px;border-radius:10px;background:var(--soft);color:var(--dk);font-size:14px;border:1px solid #d6eec7}
+  .ans{margin-top:24px}
+  .ans input,.ans textarea{width:100%;font:inherit;font-size:17px;color:var(--ink);border:1px solid var(--g300);border-radius:10px;padding:12px 14px;background:#fff;outline:0;box-shadow:0 1px 2px #1018280d;transition:box-shadow .15s,border-color .15s}
+  .ans textarea{field-sizing:content;max-height:50vh}
+  @media (pointer:coarse){.ptools button{width:44px;height:44px}}
+  @media (min-width:901px){#steps{mask-image:linear-gradient(#000 calc(100% - 28px),transparent);padding-bottom:28px}}
+  .ans input:focus,.ans textarea:focus{border-color:var(--md);box-shadow:0 0 0 4px #0d5c471f}.ans textarea{min-height:110px;resize:vertical}
+  .line{display:flex;gap:8px}.line>*:last-child{flex:1;min-width:0}
+  .pre{display:flex;align-items:center;padding:0 14px;border:1px solid var(--g300);border-radius:10px;background:var(--g50);color:var(--mut);font-size:17px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+  .chip{font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--g300);background:#fff;color:var(--g700);cursor:pointer;transition:background .15s,border-color .15s}
+  .chip:hover{border-color:var(--md);background:var(--soft)}.chip[aria-pressed=true]{background:var(--dk);border-color:var(--dk);color:#fff}.chip small{opacity:.6;margin-left:6px}
+  .acts{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:24px;flex-direction:row-reverse}
+  .go{font:inherit;font-weight:600;font-size:16px;min-height:46px;padding:0 22px;border:0;border-radius:10px;background:var(--dk);color:#fff;cursor:pointer;box-shadow:0 1px 2px #1018280d}
+  .go:hover{background:var(--md)}.go:disabled{opacity:.4;cursor:default}.go.sec{background:#fff;color:var(--g700);border:1px solid var(--g300)}
+  .skip{font:inherit;font-size:15px;background:none;border:0;color:var(--mut);cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+  .tel{position:relative;z-index:5;display:flex;align-items:stretch;border:1px solid var(--g300);border-radius:10px;background:#fff;box-shadow:0 1px 2px #1018280d;transition:box-shadow .15s,border-color .15s}
+  .tel:focus-within{border-color:var(--md);box-shadow:0 0 0 4px #0d5c471f}
+  .tel .cc{flex:none;display:flex;align-items:center;gap:6px;max-width:48%;border:0;border-right:1px solid var(--line);background:none;border-radius:10px 0 0 10px;padding:0 12px;font:inherit;font-size:15px;color:var(--ink);cursor:pointer}
+  .tel .cc:hover{background:var(--g50)}.tel .cc .ccn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--g700)}.tel .cc b{font-weight:600}.tel .cc svg{width:12px;height:12px;flex:none;color:var(--mut);transition:transform .15s}.tel .cc[aria-expanded=true] svg{transform:rotate(180deg)}
+  .ans .tel input[type=tel]{flex:1;min-width:0;border:0;box-shadow:none;border-radius:0 10px 10px 0;background:none}.ans .tel input[type=tel]:focus{box-shadow:none}
+  .ccpop{position:fixed;z-index:1000;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px #10182824;padding:8px;animation:build .18s var(--eo) both}
+  .ccpop input{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:15px;color:var(--ink);padding:10px 12px;margin:0 0 6px;border:1px solid var(--g300);border-radius:10px;background:#fff;outline:0}
+  .ccpop input:focus{border-color:var(--md);box-shadow:0 0 0 4px #0d5c471f}
+  .ccpop ul{list-style:none;margin:0;padding:0;max-height:260px;overflow:auto;overscroll-behavior:contain}
+  .ccpop li{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:8px;font-size:15px;color:var(--ink);cursor:pointer;outline:0}
+  .ccpop li b{font-weight:500;color:var(--mut);font-variant-numeric:tabular-nums}.ccpop li:hover,.ccpop li:focus{background:var(--g100)}
+  .ccpop.sheet{left:8px;right:8px;bottom:8px;max-height:70dvh;display:flex;flex-direction:column;border-radius:16px;padding:12px}.ccpop.sheet ul{max-height:none;flex:1}
+  .ccdim{position:fixed;inset:0;z-index:999;background:#10182840;animation:build .18s var(--eo) both}
+  @media (max-width:600px){.tel .cc .ccn{display:none}}   /* phones: just the code on the button; the sheet shows names */
+  .ccpop li[aria-selected=true]{background:var(--soft);color:var(--dk);font-weight:600}.ccpop li[aria-selected=true] b{color:var(--dk)}.ccpop li.none{color:var(--mut);cursor:default;font-size:14px}
+  .tcard .tph{width:72px;height:72px;border-radius:10px;display:grid;place-items:center;background:var(--bu-a50);color:var(--bu-a500);font-size:26px;font-weight:600}
+  .two2 .lrow{margin:0}.two2.wd{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.ans .lrow+.two2{margin-top:0}
+  .chips.near{align-items:center}.nearh{flex:1 1 100%;font-size:13px;color:var(--mut)}
+  .chip.mytrip{border-style:dashed}.chips.cur{margin:10px 0 0}
+  .own{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--ink,#111);margin:4px 2px 12px;cursor:pointer}.own input{width:18px;height:18px;margin:0;accent-color:#03342a}label.chip.off{opacity:.45;pointer-events:none}button.chip:disabled{opacity:.45;cursor:not-allowed}
+  .hint{font-size:14px;color:var(--mut);margin:8px 2px 0}.hint:empty,.hint2:empty{display:none}.err{color:#b42318;font-size:14px;margin:8px 2px 0}
+  /* making / ready / sent */
+  .make,.ready,.sent{animation:rise .3s ease both}
+  .spin{width:40px;height:40px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--md);animation:spin .8s linear infinite;margin-bottom:16px}
+  .steps{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}.steps li{color:var(--mut)}.steps li::before{content:'○';display:inline-block;width:24px;color:var(--g300)}
+  .steps li.on{color:var(--ink)}.steps li.on::before{content:'◌';color:var(--md)}.steps li.ok{color:var(--ink)}.steps li.ok::before{content:'✓';color:var(--md);font-weight:700}
+  .ready h2,.sent h2{margin:0;font-size:30px;letter-spacing:-.02em}.ready p,.sent p{margin:8px 0 24px;color:var(--mut)}.bar{display:flex;gap:10px;flex-wrap:wrap}
+  .tick{width:56px;height:56px;border-radius:50%;background:var(--soft);color:var(--md);display:grid;place-items:center;font-size:28px;font-weight:700;margin-bottom:16px}
+  /* right: the live page */
+  .live{background:var(--g100);border-left:1px solid var(--line);display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;padding:28px 32px 18px;min-height:0;justify-items:center}
+  .phone{width:min(360px,100%);height:100%;max-height:780px;align-self:center;border:8px solid #101828;border-radius:36px;background:#fff;overflow:hidden;position:relative;box-shadow:0 20px 40px #1018281f}
+  .phone iframe{width:100%;height:100%;border:0;display:block;transform-origin:0 0}
+  .pvbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;justify-self:center}
+  /* computer view: the real page at website width, scaled into a browser-style frame across the whole right side */
+  body.desk{grid-template-columns:272px minmax(360px,440px) minmax(0,1fr)}
+  @media (min-width:901px) and (max-width:1320px){body.desk{grid-template-columns:minmax(340px,420px) minmax(0,1fr)}body.desk > nav{display:none}}
+  body.desk .phone{width:100%;max-width:1100px;height:auto;aspect-ratio:16/10;max-height:100%;border-width:30px 6px 6px;border-radius:12px}
+  .ph0{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--mut)}.ph0 b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+  .live>p{margin:0;font-size:13px;color:var(--mut)}.live>p::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#3f9a70;margin-right:8px}
+  /* optional steps: a tree under their main step */
+  #steps li.sub button{font-size:14px;padding:6px 10px;cursor:pointer}#steps li.sub i{border-style:dashed;font-size:14px;color:var(--md)}
+  /* the optional step's + sits in the number column, drawn so it is exactly centred (a text + rides low) */
+  #steps li.sub button:not(.ok) i,#steps li.sub .now i{font-size:0;border-width:1px}
+  #steps li.sub button:not(.ok) i::before,#steps li.sub .now i::before{content:'';width:10px;height:10px;background:linear-gradient(currentColor,currentColor) 0 4px/10px 2px no-repeat,linear-gradient(currentColor,currentColor) 4px 0/2px 10px no-repeat}
+  #steps li.sub button:not(.ok):not(.now){color:var(--g700)}#steps li.sub button:not(.ok):not(.now):hover{background:var(--g100)}#steps li.sub .ok i{border-style:solid;color:#fff}
+  /* stages in the step list */
+  #steps li.grp{display:flex;align-items:center;gap:10px;margin:20px 10px 6px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+  #steps li.grp:first-child{margin-top:8px}#steps li.grp:not(:first-child){margin-top:16px;padding-top:18px;border-top:1px solid var(--line)}
+  #steps{scrollbar-width:none}#steps::-webkit-scrollbar{display:none}#steps li.grp .gn{width:18px;height:18px;border-radius:5px;display:grid;place-items:center;background:var(--line);color:var(--g700);font-size:11px;letter-spacing:0}
+  #steps li.grp.done .gn{background:var(--md);color:#fff}#steps li.grp.on{color:var(--dk)}#steps li.grp.on .gn{background:var(--dk);color:#fff}
+  #steps li.sendrow button{cursor:default}
+  .chipg{margin:18px 0 0}.chipg>b{display:block;font-size:14px;font-weight:600;color:var(--g700)}
+  .chipg .chip[aria-pressed=true]::before{content:'✓';margin-right:6px}   /* picked shows a tick too, not only a colour */
+  button.more{margin-top:8px;padding:10px 2px;border:0;background:none;font:inherit;font-size:14px;font-weight:500;color:var(--bu-a500);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  /* motion: small, quick, and only where it explains what changed */
+  @keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+  :root{--eo:cubic-bezier(.23,1,.32,1)}
+  @keyframes slidein{from{opacity:0;transform:translateX(20px);filter:blur(4px)}}@keyframes slideout{to{opacity:0;transform:translateX(-14px);filter:blur(3px)}}
+  @keyframes build{from{opacity:0;transform:translateY(10px);filter:blur(3px)}}
+  .qcard>*,.qcard .ans>*{animation:build .32s var(--eo) both}
+  .qcard>:nth-child(2){animation-delay:40ms}.qcard>:nth-child(3){animation-delay:80ms}.qcard>:nth-child(4){animation-delay:120ms}.qcard>:nth-child(5){animation-delay:160ms}
+  .qcard .ans>:nth-child(1){animation-delay:120ms}.qcard .ans>:nth-child(2){animation-delay:160ms}.qcard .ans>:nth-child(3){animation-delay:200ms}.qcard .ans>:nth-child(n+4){animation-delay:240ms}
+  .go.idle{opacity:.45;box-shadow:none}.go{transition:background .15s,transform .16s var(--eo),box-shadow .15s,opacity .2s}
+  .chip.picked{background:var(--g700,#03342a);color:#fff;border-color:transparent;transform:scale(.97)}
+  #steps li.new small{animation:build .3s var(--eo) both}
+  @keyframes pulse{0%{box-shadow:0 20px 40px #1018281f,0 0 0 0 #3f9a7066}100%{box-shadow:0 20px 40px #1018281f,0 0 0 14px #3f9a7000}}
+  @keyframes grow{from{opacity:0;transform:translateY(-6px)}}
+  #steps li.new i{animation:pop .45s cubic-bezier(.2,.9,.3,1.3)}#steps li.sub.fresh{animation:grow .3s ease both}
+  .phone.pulse{animation:pulse .7s ease-out}
+  .chip{transition:background .15s,border-color .15s,color .15s,transform .12s}.chip:active{transform:scale(.95)}.chip[aria-pressed=true]{animation:pop .25s ease}
+  @media (hover:hover) and (pointer:fine){.go:not(.idle):hover{box-shadow:0 4px 12px #03342a33;transform:translateY(-1px)}}.go:active{transform:translateY(0) scale(.97)}
+  #steps button{transition:background .15s,color .15s}
+  .prog i{transition:width .5s cubic-bezier(.2,.8,.2,1)}
+  #dock{view-transition-name:card}
+  ::view-transition-old(card){animation:slideout .16s var(--eo) both}::view-transition-new(card){animation:slidein .26s var(--eo) both}
+  ::view-transition-group(root){animation-duration:.2s}
+  .tickbig{animation:pop .5s cubic-bezier(.2,.9,.3,1.3)}
+  /* page look: colour swatches */
+  .swatches{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px}
+  .sw{display:grid;justify-items:center;gap:6px;background:none;border:0;padding:0;cursor:pointer;font:inherit;font-size:12px;color:var(--g700)}
+  .sw i,.sw input{display:block;width:44px;height:44px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px #fff,0 0 0 3px var(--line);transition:transform .15s,box-shadow .15s;border:0;padding:0;cursor:pointer}
+  .sw input::-webkit-color-swatch-wrapper{padding:0}.sw input::-webkit-color-swatch{border:0;border-radius:50%}
+  .sw:hover i,.sw:hover input{transform:scale(1.06)}.sw.on i,.sw.on input{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--dk);transform:scale(1.1)}.sw.on span{color:var(--dk);font-weight:600}
+  .lrow{display:grid;gap:4px;margin:0 0 12px}.lrow>b{font-size:14px;font-weight:600;color:var(--g700)}.lrow .err{margin:0}
+  .pvt{display:inline-flex;gap:2px;padding:3px;border-radius:99px;background:#fff;border:1px solid var(--line);justify-self:center}.pvt button{font:inherit;font-size:13px;font-weight:600;border:0;background:none;color:var(--mut);padding:6px 14px;border-radius:99px;cursor:pointer;transition:background .15s,color .15s}.pvt button.on{background:var(--dk);color:#fff}.pvt button:disabled{opacity:.4;cursor:default}
+  /* manage screen */
+  .mg{animation:rise .3s ease both}.mghead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+  .pill{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:4px 10px;border-radius:99px;font-size:13px;font-weight:600;background:var(--soft);color:var(--md)}
+  .pill.wait{background:#fffaeb;color:#b54708}.pill.fix{background:#fef3f2;color:#b42318}
+  .fixnote{margin:16px 0 4px;padding:14px 16px;border-radius:12px;background:#fef3f2;border:1px solid #fecdca;color:#7a271a}.fixnote b{display:block;font-size:15px}.fixnote p{margin:4px 0 6px;font-size:15px;color:#912018}.fixnote small{font-size:13px;color:#b42318}
+  .pill.dirty{background:#eff8ff;color:#175cd3}.pill::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+  .mgacts{display:flex;gap:8px;flex-wrap:wrap}.mgacts .go{min-height:42px;text-decoration:none;display:inline-flex;align-items:center}
+  .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:0 0 18px}.tabs button{font:inherit;font-weight:600;font-size:15px;background:none;border:0;border-bottom:2px solid transparent;padding:10px 14px;color:var(--mut);cursor:pointer;margin-bottom:-1px;transition:color .15s,border-color .15s}
+  .tabs button.on{color:var(--dk);border-color:var(--dk)}
+  .blk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff;margin:0 0 10px;transition:box-shadow .15s,transform .15s}
+  .blk.drag{opacity:.5}.blk.over{box-shadow:0 0 0 2px var(--md)}.blk b{display:block}.blk small{display:block;color:var(--mut);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .handle{cursor:grab;color:var(--g300);font-size:18px;user-select:none}.bacts{display:flex;align-items:center;gap:6px}
+  .bacts .tb{width:34px;height:34px;font-size:14px}.linkb2{font:inherit;font-size:14px;font-weight:600;color:var(--md);background:none;border:0;cursor:pointer;padding:6px 8px;border-radius:8px}.linkb2:hover{background:var(--soft)}
+  .tg{position:relative;width:40px;height:24px;border-radius:99px;border:0;background:var(--g300);cursor:pointer;transition:background .2s;flex:none}.tg::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0003;transition:transform .2s}
+  .tg[aria-checked=true]{background:var(--md)}.tg[aria-checked=true]::after{transform:translateX(16px)}
+  .sublist{margin:-4px 0 12px 34px;display:grid;gap:6px}.sublist .blk{padding:10px 12px;margin:0}
+  .tcard{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding:12px;border:1px solid var(--line);border-radius:12px;margin:0 0 10px;background:#fff}
+  .tcard img{width:72px;height:72px;border-radius:10px;object-fit:cover}.tcard b{display:block}.tcard small{color:var(--mut);font-size:13px}.tcard .bacts{flex-wrap:wrap;margin-top:8px}
+  .badge{display:inline-block;margin-left:6px;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:#fef3f2;color:#b42318;vertical-align:2px}.badge.h{background:var(--g100);color:var(--g700)}
+  .addrow{width:100%;justify-content:center;border:1.5px dashed var(--g300);background:#fff;color:var(--md);font-weight:600;min-height:52px;border-radius:12px;cursor:pointer;font:inherit}
+  .addrow:hover{border-color:var(--md);background:var(--soft)}
+  /* the page link, at the top of the dashboard */
+  .linkbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;margin:0 0 18px;border-radius:12px;background:var(--soft);border:1px solid #d6eec7}
+  .linkbar .u{flex:1;min-width:0;font-weight:600;color:var(--dk);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.linkbar .u small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
+  .linkbar .go{min-height:38px;padding:0 14px;font-size:14px}
+  .poster{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;align-items:start;margin:0 0 22px}.poster img{width:200px;border-radius:12px;border:1px solid var(--line);box-shadow:0 8px 24px #10182814}
+  .poster .bar{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+  .taps{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}.taps th,.taps td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}.taps th{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+  .taps td:not(:first-child),.taps th:not(:first-child){text-align:right}
+  #dock{min-width:0}   /* a grid item: never wider than the screen, long links shrink with ellipsis instead */
+  @media (max-width:600px){.linkbar .u{flex:1 1 100%}.poster{grid-template-columns:1fr}.poster img{width:100%;max-width:280px}}
+  .rows{display:grid;gap:8px}.prow{display:grid;grid-template-columns:minmax(0,1fr) 120px 40px;gap:8px;align-items:center}
+  .tb{font:inherit;font-size:16px;width:40px;height:40px;border-radius:8px;border:1px solid var(--g300);background:#fff;color:var(--g700);cursor:pointer}.tb:hover{background:var(--g100)}
+  .dayrow{display:grid;gap:8px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--g50);margin:0 0 10px}.dtop{display:flex;justify-content:space-between;align-items:center}.dnum{color:var(--md);font-size:14px}.dtools{display:flex;gap:6px}
+  .ans .dayrow textarea{min-height:72px}
+  .plan{margin:0 0 14px}.pday{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:14px;row-gap:4px;padding:6px 0 6px}
+  .pday::before{content:'';position:absolute;left:16px;top:44px;bottom:2px;width:2px;border-radius:2px;background:var(--line)}.pday:last-child::before{display:none}
+  .pday .dn{grid-row:1 / span 4;width:34px;height:34px;border-radius:50%;background:var(--g100);color:var(--g700);display:grid;place-items:center;font-size:14px;font-weight:700}
+  .ph{display:flex;align-items:center;gap:6px;min-width:0}
+  .ans .pday input.pt{flex:1;min-width:0;border:1px solid transparent;background:none;padding:5px 8px;margin-left:-8px;font-size:16px;font-weight:600;border-radius:8px;transition:background .15s,border-color .15s}
+  .ans .pday input.pt:hover{background:var(--g50)}.ans .pday input.pt:focus{background:#fff;border-color:var(--g300)}
+  .pf{font-size:13px;color:var(--mut)}
+  .ans .pday textarea.px{grid-column:2;min-height:64px;resize:none;overflow:hidden;border:1px solid var(--line);background:var(--g50);border-radius:10px;padding:10px 12px;font-size:15px;line-height:1.5;transition:background .15s,border-color .15s}
+  .ans .pday textarea.px:focus{background:#fff;border-color:var(--g300)}
+  .ptools{grid-column:2;display:flex;gap:2px;margin-left:-6px}.ptools button{width:30px;height:30px;border:0;border-radius:8px;background:none;color:var(--mut);font:inherit;font-size:14px;cursor:pointer;transition:background .15s,color .15s,opacity .15s}
+  .ptools button:hover{background:var(--g100);color:var(--g700)}.ptools button:disabled{opacity:.25;cursor:default;background:none}
+  @media (hover:hover) and (pointer:fine){.pday .ptools{opacity:0}.pday:hover .ptools,.pday:focus-within .ptools{opacity:1}}
+  .pics{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}.pic{position:relative;width:104px;height:104px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}.pic img{width:100%;height:100%;object-fit:cover}.pic .tb{position:absolute;top:6px;right:6px;width:28px;height:28px;font-size:13px;border:0;box-shadow:0 1px 3px #0003}
+  label.chip{display:inline-flex;align-items:center;cursor:pointer}
+  .fl{display:block;font-size:14px;font-weight:600;color:var(--g700);margin:0 0 14px}.fl input{margin-top:6px;font-weight:400}.two2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .pvbtn,.pvx{display:none}@media (min-width:901px){.ready .see{display:none}}
+  /* phone: steps become a top bar, the page opens from a button */
+  @media (max-width:900px){
+    body{display:block;height:auto;overflow:auto}
+    nav{position:sticky;top:0;z-index:3;border-right:0;border-bottom:1px solid var(--line);padding:14px 16px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px}
+    .brand{border:0;padding:0;margin:0}.navh,#steps{display:none}.navf{grid-column:1/-1;border:0;padding:0;grid-template-columns:auto 1fr;align-items:center}.alt{display:none}.alt.so{display:block;grid-column:1/-1;justify-self:end;font-size:13px}
+    body.fin #steps{display:block;overflow:visible;margin-top:28px;padding-top:16px;border-top:1px solid var(--line)}   /* once the page is made: every answer and the optional steps, under the card */
+    main{padding:28px 20px 100px;place-items:start stretch}#dock{width:100%}
+    .live{display:none;position:fixed;inset:0;z-index:5;padding:16px;background:#101828e6}body.pv .live{display:grid}
+    .pvbtn{position:fixed;right:16px;bottom:16px;z-index:4;font:inherit;font-weight:600;border:0;border-radius:99px;padding:12px 18px;background:var(--dk);color:#fff;box-shadow:0 8px 24px #0004;cursor:pointer}
+    body.has-trek .pvbtn{display:block}body.pv .pvbtn,body:has(.ready) .pvbtn{display:none}
+    .pvx{display:block;font:inherit;font-weight:600;border:0;border-radius:10px;padding:12px 22px;background:#fff;color:var(--dk);cursor:pointer}.live>p{display:none}
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}}@keyframes spin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){*,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}}
+</style><link media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/operators/boardui.css">   <!-- BoardUI look -->
+<style>
+  /* SaaS shell, after BoardUI's dashboard template: a grey canvas with three floating white panels (sidebar, work area, live page) */
+  @media (min-width:901px){
+    body{background:var(--bu-n100);padding:8px;gap:8px;grid-template-columns:264px minmax(0,1fr) minmax(360px,440px)}
+    body.desk{grid-template-columns:264px minmax(360px,440px) minmax(0,1fr)}
+    @media (max-width:1320px){body.desk{grid-template-columns:minmax(340px,420px) minmax(0,1fr)}}
+    nav,main,.live{background:#fff;border:0;border-radius:16px;box-shadow:0 0 0 1px var(--bu-n200),var(--bu-sh-card)}
+    nav{padding:16px 12px 12px}
+    main{display:flex;flex-direction:column;place-items:stretch;padding:0}   /* stretch, not the old centring: Chrome also centres block children with justify-items now */
+    #dock{margin:0 auto;padding:56px 40px;width:min(620px,100%)}
+    main:has(.mg) #dock{margin:0 auto;width:min(860px,100%);padding-top:28px}
+    .live{background:var(--bu-n50);padding:0 20px 20px;grid-template-rows:auto minmax(0,1fr);gap:16px}
+    .live>p{display:none}
+    .alt.so{display:none}
+  }
+  @media (min-width:901px) and (max-width:1180px){   /* small laptops: a slimmer sidebar and preview, so the work area keeps room to type */
+    body{grid-template-columns:224px minmax(0,1fr) 300px}#dock{padding:32px 24px}.pvh{display:none}.pvbar{justify-content:center}
+  }
+  /* sidebar: logo, the steps (or the dashboard's sections), progress, then the account */
+  .brand{border:0;padding:4px 8px 14px;margin:0}.brand small{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:6px;background:var(--bu-a50);color:var(--bu-a500);font-size:12px;font-weight:500;letter-spacing:0;text-transform:none}
+  #steps button{font-size:14px;padding:8px 10px;border-radius:10px}
+  #steps button.now{background:var(--bu-grad);color:#fff;box-shadow:var(--bu-sel);font-weight:500}
+  #steps button.now i{background:rgb(255 255 255/.18);border-color:transparent;color:#fff}
+  #steps i{width:22px;height:22px;font-size:11px}#steps i svg{width:16px;height:16px}
+  #steps button.ok:has(svg) i,#steps button.now:has(svg) i{background:none;border:0;color:inherit}
+  #steps li.grp{font-size:11px;margin-left:10px}#steps small{max-width:100%}
+  .navf{gap:12px;padding:14px 4px 0;border-color:var(--bu-n200)}
+  .acct{min-width:0;display:flex;align-items:center;gap:10px;padding:8px;margin:0 -4px;border-radius:12px;background:var(--bu-n100)}
+  .acct .av{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--bu-grad);color:#fff;font-size:13px;font-weight:600}
+  .acct span{min-width:0;flex:1}.acct b{display:block;font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.acct small{display:block;font-size:12px;color:var(--bu-n500)}
+  .acct a{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:8px;color:var(--bu-n500)}.acct a:hover{background:var(--bu-n200);color:var(--bu-n950)}
+  /* work area: a header bar (where you are, and the page's actions), then the content */
+  .top{position:sticky;top:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:10px 20px 10px 24px;background:rgb(255 255 255/.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--bu-n200);border-radius:16px 16px 0 0}
+  .crumb{display:flex;align-items:center;gap:6px;margin:0;font-size:14px;color:var(--bu-n500);min-width:0;white-space:nowrap;overflow:hidden}
+  .crumb span{overflow:hidden;text-overflow:ellipsis}.crumb span+span::before{content:'/';margin-right:6px;color:var(--bu-n300)}.crumb span:last-child{color:var(--bu-n950);font-weight:500}
+  main{container-type:inline-size}@container (max-width:600px){.crumb span:not(:last-child){display:none}.crumb span:last-child::before{display:none}.poster{grid-template-columns:1fr}.poster img{width:100%;max-width:240px}}   /* a narrow work area (Computer preview): just where you are */
+  .tacts{display:flex;align-items:center;gap:8px;flex:none}.tacts .pill{margin:0}.tacts .go{min-height:40px;padding:0 16px;font-size:14px;text-decoration:none;display:inline-flex;align-items:center}
+  .mghead .pill,.mghead .mgacts{display:none}   /* the status and Save live in the header bar now */
+  @media (min-width:901px){.mg .tabs{display:none}}   /* the sidebar lists the sections; phones keep the tabs */
+  /* live page: a card header with the Phone / Computer switch */
+  .pvbar{width:100%;justify-content:space-between;align-items:center;min-height:60px;border-bottom:1px solid var(--bu-n200)}
+  .pvh{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500}.pvh::before{content:'';width:8px;height:8px;border-radius:50%;background:#3f9a70;box-shadow:0 0 0 3px #3f9a7026}
+  .pvt button{display:inline-flex;align-items:center;gap:6px}.pvt svg{width:15px;height:15px}
+  .pvbtn{display:none;align-items:center;gap:8px}.pvbtn svg{width:16px;height:16px}
+  @media (max-width:900px){
+    .top{position:static;border-radius:0;padding:12px 20px;min-height:0;margin:-28px -20px 20px}.top:not(:has(.tacts *)){display:none}
+    .crumb{display:none}.tacts{flex:1;flex-wrap:wrap;justify-content:space-between}
+    #dock{padding:0}.acct{display:none}.pvh{display:none}.pvbar{border:0;min-height:0;justify-content:center}
+    body.has-trek:not(.pv):not(:has(.ready)) .pvbtn{display:inline-flex}   /* hidden while the preview is open or on the ready screen */
+    .alt.so{grid-column:2;grid-row:1}   /* sign out on the logo row, not a row of its own */
+  }
+  .bpill,.grab{display:none}
+  /* phones, while answering: the live page fills the screen behind, the question is a composer at the bottom (option A) */
+  @media (max-width:900px){
+    body:not(:has(.mg)){height:100dvh;overflow:hidden}
+    body:not(:has(.mg)) nav{position:fixed;top:0;left:0;right:0;z-index:7;display:flex;flex-direction:row;align-items:center;gap:10px;height:52px;padding:0 16px;background:rgb(255 255 255/.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+    body:not(:has(.mg)) .navf{position:absolute;left:0;right:0;bottom:0;display:block;padding:0}body:not(:has(.mg)) #stepn,body:not(:has(.mg)) .navf .alt.so{display:none}
+    body:not(:has(.mg)) .prog{height:3px;border-radius:0;background:transparent}
+    body:not(:has(.mg)) .bpill{display:inline-flex;align-items:center;gap:6px;margin-left:auto;padding:4px 10px;border-radius:99px;background:var(--bu-a50);color:var(--bu-a500);font-size:12px;font-weight:500}
+    body:not(:has(.mg)) .bpill::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor;animation:bdot 1.4s ease-in-out infinite}
+    body.fin:not(:has(.mg)) .bpill{font-size:0}body.fin:not(:has(.mg)) .bpill::after{content:'Page ready';font-size:12px}body.fin:not(:has(.mg)) .bpill::before{animation:none}
+    body:not(:has(.mg)) .live{display:block;position:fixed;inset:52px 0 0;z-index:1;padding:0;background:#fff;border:0;border-radius:0}
+    body:not(:has(.mg)) .live .pvbar,body:not(:has(.mg)) .live>p,body:not(:has(.mg)) .pvx,body:not(:has(.mg)) .pvbtn{display:none!important}
+    body:not(:has(.mg)) .phone{width:100%;height:100%;max-height:none;border:0;border-radius:0;box-shadow:none;animation:none}
+    body:not(:has(.mg)) main{position:fixed;left:0;right:0;bottom:var(--kb,0px);z-index:6;max-height:min(56dvh,520px);overflow:auto;overscroll-behavior:contain;padding:0 20px calc(18px + env(safe-area-inset-bottom));background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -1px 0 var(--bu-n200),0 -12px 32px rgb(16 24 40/.14);transition:transform .38s var(--eo)}
+    body:is(.peek,.pv):not(:has(.mg)) main{transform:translateY(calc(100% - 46px))}
+    body:not(:has(.mg)) .grab{display:block;position:sticky;top:0;z-index:2;width:calc(100% + 40px);height:30px;margin:0 -20px 4px;border:0;background:#fff;cursor:pointer}
+    body.fin:is(.peek,.pv):not(:has(.mg)) .grab{height:46px}body.fin:is(.peek,.pv):not(:has(.mg)) .grab::after{content:'Tap here to send for review ↑';display:block;margin-top:6px;font-size:14px;font-weight:600;color:var(--md)}   /* phone: the page is open over the card, so say where Send is */
+    body:not(:has(.mg)) .grab i{display:block;width:40px;height:5px;margin:0 auto;border-radius:9px;background:var(--bu-n300)}
+    body:not(:has(.mg)) .q{font-size:21px}body:not(:has(.mg)) .stepl{font-size:13px}body:not(:has(.mg)) .ans{margin-top:16px}body:not(:has(.mg)) .acts{margin-top:16px}
+    body:not(:has(.mg)) .info{margin-bottom:14px}
+  }
+  @keyframes bdot{50%{opacity:.3}}
+  /* phones, ChatGPT-style (after its mobile app): plain top bar, steps in a drawer, round input with the send arrow inside */
+  .mnu,.eye{display:none}
+  @media (max-width:900px){
+    body:not(:has(.mg)) nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:4px;padding:0 8px;background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 1px 0 rgb(0 0 0/.06)}
+    body:not(:has(.mg)) .brand{display:none}
+    body:not(:has(.mg)) .mnu,body:not(:has(.mg)) .eye{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:12px;background:none;color:var(--bu-n950);cursor:pointer}
+    body:not(:has(.mg)) .mnu:active,body:not(:has(.mg)) .eye:active{background:var(--bu-n100)}
+    body:not(:has(.mg)) .mnu{grid-column:1}body:not(:has(.mg)) .eye{grid-column:3}body.fin .mnu{visibility:hidden}
+    body:not(:has(.mg)) .bpill{grid-column:2;justify-self:center;margin:0;padding:0;background:none;color:var(--bu-n950);font-size:16px;font-weight:600;white-space:nowrap}
+    body:not(:has(.mg)) .bpill::before{background:#3f9a70}body.fin:not(:has(.mg)) .bpill::after{font-size:16px}
+    body:not(:has(.mg)) main{z-index:5;border-radius:24px 24px 0 0;box-shadow:0 -1px 0 rgb(0 0 0/.06),0 -8px 28px rgb(0 0 0/.08)}
+    /* the drawer: the steps (tap one to change that answer) and the account, like ChatGPT's chat list */
+    body:not(:has(.mg)) nav #steps{position:fixed;top:0;left:0;bottom:0;z-index:8;display:block;width:min(84vw,340px);margin:0;padding:20px 12px 96px;background:#fff;overflow:auto;transform:translateX(-102%);transition:transform .32s var(--eo);visibility:hidden}
+    body:not(:has(.mg)) nav #steps::before{content:'Your steps';display:block;padding:4px 10px 14px;font-size:18px;font-weight:600;color:var(--bu-n950)}
+    body.drawer:not(:has(.mg)) nav #steps{transform:none;visibility:visible}
+    body.drawer:not(:has(.mg)) .acct{display:flex;position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9;width:calc(min(84vw,340px) - 24px);margin:0}
+    body.drawer:not(:has(.mg))::after{content:'';position:fixed;inset:0;z-index:6;background:rgb(0 0 0/.3)}
+    /* the question: plain text, like a reply */
+    body:not(:has(.mg)) .stepl{font-size:13px;font-weight:500;color:var(--bu-n500);letter-spacing:0;text-transform:none}
+    body:not(:has(.mg)) .q{font-size:20px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+    body:not(:has(.mg)) .hint2{font-size:15px;color:var(--bu-n500)}
+    /* fields: white with a hairline, like ChatGPT's composer */
+    body:not(:has(.mg)) .ans input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=color]),body:not(:has(.mg)) .ans textarea,body:not(:has(.mg)) .ans .tel{background:#fff;border:1px solid #e3e3e3;border-radius:16px;box-shadow:0 1px 4px rgb(0 0 0/.04)}
+    body:not(:has(.mg)) .ans input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=color]):focus,body:not(:has(.mg)) .ans textarea:focus,body:not(:has(.mg)) .ans .tel:focus-within{border-color:var(--bu-n300);box-shadow:0 2px 10px rgb(0 0 0/.08)}
+    body:not(:has(.mg)) .ans:has(> :is(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=color]):not([type=date]),.tel,.line):first-child){position:relative}
+    body:not(:has(.mg)) .ans:has(> :is(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=color]):not([type=date]),.tel,.line):first-child) > :is(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=color]):not([type=date]),.tel,.line):first-child{border-radius:26px;min-height:52px}
+    body:not(:has(.mg)) .ans:has(> :is(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=color]):not([type=date]),.tel,.line):first-child) > input:first-child,body:not(:has(.mg)) .ans:has(> :is(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=color]):not([type=date]),.tel,.line):first-child) > .tel:first-child,body:not(:has(.mg)) .ans:has(> :is(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=color]):not([type=date]),.tel,.line):first-child) > .line:first-child input{padding-right:56px}
+    body:not(:has(.mg)) .ans:has(> :is(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=color]):not([type=date]),.tel,.line):first-child) > .line:first-child input{border-radius:26px}
+    body:not(:has(.mg)) .ans:has(> :is(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=color]):not([type=date]),.tel,.line):first-child) > .acts{animation:none}body:not(:has(.mg)) .ans:has(> :is(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=color]):not([type=date]),.tel,.line):first-child) > .acts:has(> span:first-child){margin:0}
+    body:not(:has(.mg)) .ans:has(> :is(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=color]):not([type=date]),.tel,.line):first-child) > .acts .go{position:absolute;top:6px;right:6px;width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;font-size:0;background:var(--bu-a600);box-shadow:none;z-index:6}
+    body:not(:has(.mg)) .ans:has(> :is(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=color]):not([type=date]),.tel,.line):first-child) > .acts .go::after{content:'';display:block;width:20px;height:20px;margin:auto;background:#fff;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19V5M5 12l7-7 7 7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19V5M5 12l7-7 7 7'/%3E%3C/svg%3E") center/contain no-repeat}
+    body:not(:has(.mg)) .ans:has(> :is(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=color]):not([type=date]),.tel,.line):first-child) > .acts .go.idle{opacity:1;background:var(--bu-n200)}body:not(:has(.mg)) .ans:has(> :is(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=color]):not([type=date]),.tel,.line):first-child) > .acts .go.idle::after{background:var(--bu-n400)}
+    body:not(:has(.mg)) .live{bottom:calc(var(--sheet,0px) + var(--kb,0px) - 24px)}body:is(.peek,.pv):not(:has(.mg)) .live{bottom:22px}   /* like ChatGPT: the page ends at the question, so nothing new hides behind it */
+    body:not(:has(.mg)) main{scrollbar-width:none}body:not(:has(.mg)) .ans .tel input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=color]),body:not(:has(.mg)) .ans .tel input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=color]):focus{background:none;border:0;box-shadow:none;border-radius:0}   /* the number inside the phone field: the field draws the box */
+    body:not(:has(.mg)) .ans .pday input.pt:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=color]){border-color:transparent;border-radius:8px;box-shadow:none}body:not(:has(.mg)) .ans .pday input.pt:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=color]):focus{border-color:var(--bu-n300)}   /* plan day titles read as headings until touched */
+    body:not(:has(.mg)) .ans:has(> :is(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=color]):not([type=date]),.tel,.line):first-child) > .line:first-child{gap:0;padding-left:6px;background:#fff;border:1px solid #e3e3e3;border-radius:26px;box-shadow:0 1px 4px rgb(0 0 0/.04)}body:not(:has(.mg)) .ans:has(> :is(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=color]):not([type=date]),.tel,.line):first-child) > .line:first-child:focus-within{border-color:var(--bu-n300);box-shadow:0 2px 10px rgb(0 0 0/.08)}
+    body:not(:has(.mg)) .ans:has(> :is(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=color]):not([type=date]),.tel,.line):first-child) > .line:first-child .pre{background:none}body:not(:has(.mg)) .ans .line input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=color]),body:not(:has(.mg)) .ans .line input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=color]):focus{background:none;border:0;box-shadow:none}   /* price: the currency sits inside the one round field */
+    /* buttons and chips: pills */
+    body:not(:has(.mg)) .go{border-radius:999px;background:var(--bu-a600)}body:not(:has(.mg)) .go.sec{background:#fff}
+    body:not(:has(.mg)) .chip{background:#fff;border:1px solid #e3e3e3;border-radius:999px}body:not(:has(.mg)) .chip:has(small){border-radius:16px}
+    body:not(:has(.mg)) .chip[aria-pressed=true],body:not(:has(.mg)) .chip.picked{background:var(--bu-a600);border-color:var(--bu-a600);color:#fff}
+    body:not(:has(.mg)) nav #steps button.now{background:var(--bu-n100);color:var(--bu-n950);box-shadow:none}body:not(:has(.mg)) nav #steps button.now i{background:var(--bu-a600);color:#fff}   /* ChatGPT's list: the open item is just grey */
+    body:not(:has(.mg)) .skip{text-decoration:none;color:var(--bu-n500);font-weight:500}
+  }
+</style>
+<link rel="icon" href="/favicon.ico?v=d7a48e7d" sizes="32x32"><link rel="icon" href="/favicon.svg?v=d7a48e7d" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=d7a48e7d"><meta property="og:type" content="website"><meta property="og:site_name" content="Treqz"><meta property="og:url" content="https://treqz.com/operators/edit/chat/"><meta property="og:title" content="Build your itinerary | Treqz for operators"><meta property="og:description" content="Answer a few short questions and Treqz makes your trek page."><meta property="og:image" content="https://treqz.com/img/photo/hero/goechala.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@Treqzapp"><meta name="twitter:title" content="Build your itinerary | Treqz for operators"><meta name="twitter:description" content="Answer a few short questions and Treqz makes your trek page."><meta name="twitter:image" content="https://treqz.com/img/photo/hero/goechala.webp">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}addEventListener('load',()=>setTimeout(()=>document.head.append(Object.assign(document.createElement('script'),{src:'https://www.googletagmanager.com/gtag/js?id=G-GDJGTQJ4XM'}))));gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('config','G-GDJGTQJ4XM');</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "046eb4d3531d4d408edc25291cf3fca8"}'></script>
+<script>addEventListener('load',()=>setTimeout(()=>{!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);posthog.init('phc_mT4g42xF9JsvJqmKaqswd5xcAPQddPopuPCyQmYR4XHE',{api_host:'https://us.i.posthog.com',persistence:'memory',disable_session_recording:true,person_profiles:'identified_only'})}))</script>
+</head>
+<body>
+<nav><button type="button" class="mnu" id="mnu" aria-label="Your steps" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16M4 16h11"/></svg></button><a class="brand" href="/operators/edit/"><img src="/img/logo-green.svg" alt="Treqz" width="84" height="18"><small>Itinerary</small></a><span class="bpill" aria-hidden="true">Treqz Itinerary</span><button type="button" class="eye" id="eye" aria-label="Show or hide the question"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M9 18h6"/></svg></button><ol id="steps"></ol>
+  <div class="navf"><span id="stepn">Getting ready…</span><span class="prog" aria-hidden="true"><i id="prog"></i></span><a class="alt so" href="/operators/edit/?signout">Sign out</a>
+  <div class="acct"><b class="av" id="av" aria-hidden="true">T</b><span><b id="acn">Your company</b><small>Treqz Itinerary</small></span><a href="/operators/edit/?signout" title="Sign out" aria-label="Sign out"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></a></div></div></nav>
+<main><button type="button" class="grab" id="grab" aria-label="Show or hide the question"><i></i></button><header class="top"><p class="crumb" id="crumb" aria-label="You are here"></p><div class="tacts" id="tacts"></div></header><div id="dock" aria-live="polite"></div></main>
+<aside class="live" aria-label="Your page, live"><div class="pvbar"><b class="pvh">Live preview</b><div class="pvt pvd" role="group" aria-label="Screen"><button type="button" data-d="phone" class="on"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>Phone</button><button type="button" data-d="desk"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Computer</button></div></div><div class="phone"><iframe id="live" title="Your trek page, as clients will see it"></iframe><div class="ph0" id="ph0"><span><b>Your page appears here</b>It fills in as you answer.</span></div></div><p>Live preview</p><button type="button" class="pvx" id="pvx">Close preview</button></aside>
+<button type="button" class="pvbtn" id="pvbtn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Preview</button>
+<script src="/operators/api.js"></script>
+<script src="/operators/countries.js"></script>
+<script>
+// The itinerary builder: one question at a time, the real page building beside it, then Send for review. Works for any country:
+// a trek in Treqz's atlas gets its trail facts and 3D map; any other trip is described by the operator (name, place, days) and built from their own plan.
+const API = window.TQ_API;   // set in /operators/api.js
+const AI = API + '?ai=tidy';   // the server turns the free-text note into fields (lib/tidy.js); the API key lives only on the server
+const $ = (q) => document.querySelector(q), thread = $('#steps'), dock = $('#dock');
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };   // text only, never HTML from answers
+const wait = (ms) => new Promise((r) => setTimeout(r, matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : ms));
+const phone = (v) => { const d = String(v).replace(/\D/g, '').replace(/^0(?=\d{10}$)/, ''); return d.length === 10 && inIndia() ? '91' + d : d; };   // older saves: a plain Indian mobile gets the code
+const ascii = (v) => String(v).replace(/[०-९]/g, (d) => '०१२३४५६७८९'.indexOf(d));
+const digits = (v) => ascii(v).replace(/\D/g, '');   // '₹9,000', 'Rs 9000', '९०००' -> '9000'
+const amount = (v) => digits(ascii(v).replace(/[^\d.,]/g, '').replace(/[.,]\d{0,2}$/, ''));   // a price in whole units, any way of writing it: '1.290,00 €', '9000.00', "CHF 2'450.–" -> the cents go, then every separator
+const num = (i, money) => { i.type = 'text'; i.inputMode = money ? 'decimal' : 'numeric'; i.autocomplete = 'off'; i.addEventListener('input', () => { const v = money ? ascii(i.value).replace(/[^\d.,'’ ]/g, '') : digits(i.value); if (v !== i.value) i.value = v; }); return i; };   // a plain text box that keeps only the number (prices keep their separators until read with amount()): browser number boxes silently refuse ₹ and Hindi digits
+const slugify = (v) => String(v).normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/^-+/, '').slice(0, 40).replace(/-+$/, '');   // 'Alpenführer Genève' -> 'alpenfuhrer-geneve'
+// every country for the phone code (tools/world_lists.py): [ISO, name, dial, currency]. It sets the default currency and which suggestions show.
+const COUNTRIES = window.TQ_COUNTRIES;
+const fold = (v) => String(v).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();   // search ignores accents: 'reunion' finds Réunion, 'bogota' finds Bogotá
+const LOCAL = (() => { try { return [...new Set([...navigator.languages, 'de', 'fr', 'it', 'es', 'pt', 'nl', 'hi'])].map((l) => new Intl.DisplayNames([l], { type: 'region' })); } catch { return []; } })();
+const cnames = {}, names = (c) => (cnames[c[0]] ||= fold([c[1], ...LOCAL.map((d) => { try { return d.of(c[0]); } catch { return ''; } })].join(' ')));   // a country by its own name too: 'Deutschland', 'Schweiz', 'Suisse', 'भारत'
+const CUR = { INR: '₹', NPR: 'रू', BTN: 'Nu.', LKR: 'Rs', PKR: 'Rs', BDT: '৳', USD: '$', EUR: '€', GBP: '£', AUD: 'A$', CAD: 'C$', NZD: 'NZ$', CHF: 'CHF ', AED: 'AED ', JPY: '¥', CNY: '¥', THB: '฿', IDR: 'Rp', MYR: 'RM', SGD: 'S$',
+  VND: '₫', PHP: '₱', PEN: 'S/', CLP: 'CLP ', ARS: 'ARS ', BRL: 'R$', MXN: 'MX$', ZAR: 'R', KES: 'KSh ', TZS: 'TSh ', MAD: 'MAD ', TRY: '₺', GEL: '₾', KGS: 'KGS ', MNT: '₮', ISK: 'ISK ', NOK: 'NOK ' };
+const country = () => COUNTRIES.find((c) => c[0] === a.country) || COUNTRIES[0];
+const money = (n, c = 'INR') => (c === 'INR' ? '₹' + Number(n).toLocaleString('en-IN') : (CUR[c] || c + ' ') + Number(n).toLocaleString('en-US'));   // same as tools/operator_pages.py money()
+const inIndia = () => a.country === 'IN';
+const ITEMS = [['Stay', '🏕️'], ['Meals', '🍲'], ['Guide', '🧭'], ['Permits', '🎫'], ['Tents', '⛺'], ['Sleeping bag', '🛌'], ['Transport', '🚐'], ['Porter or mule', '🐴'], ['First aid', '🩹'], ['Taxes', '🧾']];
+const when = (s) => { const y = s.match(/\d{4}$/)[0], p = s.split('–')[0].trim().split(' '); return Date.parse(`${p[0]} ${p[1] || s.match(/([A-Z][a-z]{2}) \d{4}$/)[1]} ${p[2] || y}`); };   // '5–11 Jul 2027' → 5 Jul 2027
+function range(a, days) {   // '25–29 Nov 2026', '28 Nov – 2 Dec 2026' (same labels as operator.js)
+  const A = new Date(a + 'T00:00'), B = new Date(A.getFullYear(), A.getMonth(), A.getDate() + Math.max(1, days) - 1), f = (d, o) => d.toLocaleDateString('en-GB', o), full = { day: 'numeric', month: 'short', year: 'numeric' };
+  if (+A === +B) return f(A, full);
+  if (A.getFullYear() !== B.getFullYear()) return f(A, full) + ' – ' + f(B, full);
+  if (A.getMonth() !== B.getMonth()) return f(A, { day: 'numeric', month: 'short' }) + ' – ' + f(B, full);
+  return A.getDate() + '–' + f(B, full);
+}
+
+let token = '', treks = [], TI = {}, old = null, slug = '';
+const a = { name: '', phone: '', country: 'IN', currency: '', custom: null, city: '', trek: '', dates: [], price: null, included: [], pickup: '', know: '',
+            plan: [], photos: [], options: [], addons: [], drop: '', group: null, minAge: null, fitness: '',
+            registered: '', cancellation: '', stay: [], docs: [], logo: '', about: '',
+            look: { theme: 'forest', color: '', buttons: 'pill', cover: '' }, links: [],
+            blocks: ['links', 'about', 'gallery', 'video', 'faqs', 'team', 'treks'].map((type) => ({ type, on: true })),
+            since: null, languages: [], gallery: [], video: '', faqs: [], team: [] };   // the answers (second line: the optional steps)
+const trek = () => treks.find((t) => t.id === a.trek);
+const byOp = () => a.trek.startsWith('x-') && a.custom ? a.custom : null;   // a trip the operator described (not in the atlas)
+const trip = () => byOp() ? { id: a.trek, name: a.custom.name, days: a.custom.days, region: a.custom.place, altText: '' } : trek();
+const cur$ = () => a.currency || country()[3];   // this trip's currency: picked at the price step, else the country's
+
+// each question: what to ask, how to answer, and the bubble that shows the answer
+const Q = [
+  { k: 'name', g: 'biz', l: 'Company', q: () => 'Your company name?', s: '',
+    ui: (done) => text(done, { ph: 'e.g. Steps Himalaya', max: 80, need: 'Please write your company name.' }), show: () => a.name },
+  { k: 'phone', g: 'biz', l: 'WhatsApp', q: () => 'Your WhatsApp number?', s: '',
+    ui: (done) => phoneUi(done), show: () => '+' + a.phone },
+  { k: 'city', g: 'biz', l: 'Town', q: () => 'Your town?', s: '',
+    ui: (done) => combo(done, { ph: inIndia() ? 'Search or type, e.g. Dehradun' : 'Search or type your town', max: 60, list: towns, near: nearTowns, need: 'Please write your town.' }), show: () => a.city },
+  { k: 'registered', g: 'biz', l: 'Registration', q: () => 'Registered with a tourism board?', s: '',
+    ui: (done) => combo(done, { ph: 'Search or type the name', max: 80, opt: true, list: boards }), show: () => a.registered || 'Not added' },
+  { k: 'logo', g: 'biz', l: 'Logo', q: () => 'Add your logo', s: '', ui: (done) => logoUi(done), show: () => (a.logo ? 'Added' : 'Not added') },
+  { k: 'about', g: 'biz', l: 'About your company', q: () => 'About your company', s: '',
+    ui: (done) => text(done, { ph: inIndia() ? 'e.g. Local guides from Sankri. Small groups, home-cooked food.' : 'e.g. Local guides since 2005. Small groups, good food.', area: true, max: 600, opt: true }), show: () => (a.about ? a.about.slice(0, 30) + (a.about.length > 30 ? '…' : '') : '') },
+  { k: 'since', g: 'biz', l: 'Since & languages', q: () => 'Since when, and which languages?', s: '',
+    ui: (done) => sinceUi(done), show: () => [a.since && 'Since ' + a.since, a.languages.join(', ')].filter(Boolean).join(' · ') },
+  { k: 'links', g: 'biz', l: 'Social & contact links', q: () => 'Your links', s: 'Only what you use.',
+    ui: (done) => linksUi(done), show: () => (a.links.length ? a.links.length + (a.links.length > 1 ? ' links' : ' link') : '') },
+  { k: 'look', g: 'biz', l: 'Page look', q: () => 'Page look', s: '',
+    ui: (done) => lookUi(done), show: () => (a.look.theme === 'forest' && a.look.buttons === 'pill' && !a.look.cover ? '' : (TH.find((t) => t[0] === a.look.theme)?.[1] || 'Your colour') + (a.look.cover ? ' · cover photo' : '')) },
+  { k: 'trek', l: 'Trip', q: () => 'Which trek or trip?', s: '',
+    ui: (done) => trekUi(done), show: () => trip()?.name,
+    after: () => { const t = trip(); return byOp() ? `✓ ${t.name}: ${t.days} days. Next, your day-by-day plan.` : `✓ ${t.name}: ${t.days} days, up to ${t.altText}. Route and heights added.`; } },
+  { k: 'dates', l: 'Dates', q: () => 'Next start date?', s: '',
+    ui: (done) => datesUi(done), show: () => a.dates.join(' · ') },
+  { k: 'price', l: 'Price', q: () => 'Price per person?', s: '',
+    ui: (done) => priceUi(done), show: () => a.price ? money(a.price, cur$()) + ' per person' : 'Ask for price' },
+  { k: 'included', l: 'Included', q: () => 'What is included?', s: '',
+    ui: (done) => incUi(done), show: () => a.included.join(', ') || 'Nothing picked' },
+  { k: 'cancellation', l: 'Payment & cancellation', q: () => 'Payment and cancellation?', s: '',
+    ui: (done) => policyUi(done), show: () => (a.cancellation ? a.cancellation.slice(0, 40) + (a.cancellation.length > 40 ? '…' : '') : 'Not added') },
+  { k: 'pickup', l: 'Pickup', q: () => 'Pickup point?', s: '',
+    ui: (done) => text(done, { ph: inIndia() ? 'e.g. Dehradun, 6 am' : 'e.g. Hotel lobby, 7 am', max: 80, opt: true, chips: () => [...new Set([TI[a.trek]?.from, inIndia() && 'Dehradun', a.city].filter(Boolean))] }), show: () => a.pickup || 'Skipped' },
+  { k: 'know', l: 'Notes', q: () => 'Anything else to tell clients?', s: 'Any language is fine.',
+    ui: (done) => text(done, { ph: 'e.g. Carry your ID. A porter for your bag costs extra.', area: true, max: 1500, opt: true }), show: () => a.know || 'Nothing more' },
+];
+const asked = () => Q.filter((x) => !x.skip?.());
+// optional steps: asked right after their main step (each has a skip) and shown under it in the step list; never needed to send
+const X = [
+  { k: 'plan', parent: 'trek', l: 'Day-by-day plan', q: () => 'Your day-by-day plan', s: () => (treqzDays().length ? "Starts from Treqz's days." : ''), ui: (done) => planUi(done), show: () => (a.plan.length ? a.plan.length + ' days' : '') },
+  { k: 'photos', parent: 'trek', l: 'Trip photos', q: () => 'Trip photos', s: () => (byOp() ? 'Up to 5. No photos? Treqz adds free photos of the place from Wikimedia Commons, with credit.' : 'Up to 5.'), ui: (done) => photosUi(done), show: () => (a.photos.length ? a.photos.length + (a.photos.length > 1 ? ' photos' : ' photo') : '') },
+  { k: 'options', parent: 'price', l: 'Price options', q: () => 'Price options', s: '', ui: (done) => rowsUi(done, 'options', 6, inIndia() ? 'e.g. From Dehradun' : 'e.g. Private group'), show: () => a.options.map((x) => x.label).join(', ') },
+  { k: 'addons', parent: 'price', l: 'Add-ons', q: () => 'Paid extras', s: '', ui: (done) => rowsUi(done, 'addons', 10, inIndia() ? 'e.g. Mule for your bag' : 'e.g. Extra hotel night'), show: () => a.addons.map((x) => x.label).join(', ') },
+  { k: 'stay', parent: 'included', l: 'Stay, food & safety', q: () => 'Stay, food and safety', s: '', ui: (done) => stayUi(done), show: () => (a.stay.length ? a.stay.length + ' details' : '') },
+  { k: 'drop', parent: 'pickup', l: 'Drop', q: () => 'Drop point?', s: '', ui: (done) => text(done, { ph: inIndia() ? 'e.g. Dehradun, 8 pm' : 'e.g. Airport, 6 pm', max: 80, opt: true, chips: () => [...new Set([a.pickup, inIndia() && 'Dehradun', a.city].filter(Boolean))] }), show: () => a.drop },
+  { k: 'group', parent: 'know', l: 'Who can join', q: () => 'Who can join?', s: '', ui: (done) => groupUi(done), show: () => [a.group && 'Up to ' + a.group, a.minAge && 'Age ' + a.minAge + '+', a.fitness && 'Fitness note', a.docs.length && 'Documents'].filter(Boolean).join(' · ') },
+];
+const isOpt = (q) => X.includes(q);
+const flow = () => asked().flatMap((q) => [q, ...X.filter((x) => x.parent === q.k)]);   // the order questions come in: each step, then its optional steps (each can be skipped)
+
+// optional-step widgets
+const btn = (cls, t, fn) => { const b = el('button', cls, t); b.type = 'button'; b.onclick = fn; return b; };
+const acts2 = (go, skipLabel, onSkip) => { const x = el('div', 'acts'); x.append(btn('skip', skipLabel, onSkip), go); return x; };
+async function shrink(file, max, limit) {   // a phone picture, shrunk until it is small enough to send (WebP where the browser can)
+  const img = await createImageBitmap(file).catch(() => null); if (!img) return '';
+  const k = Math.min(1, max / Math.max(img.width, img.height)), c = el('canvas'), g = c.getContext('2d');
+  c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k)); g.drawImage(img, 0, 0, c.width, c.height);
+  for (const qy of [0.82, 0.7, 0.55]) { let u = c.toDataURL('image/webp', qy); if (!u.startsWith('data:image/webp')) u = c.toDataURL('image/jpeg', qy); if (u.length <= limit) return u; }
+  return '';
+}
+const treqzDays = () => {   // Treqz's stops for this trek, grouped by day: the starting point for the operator's own plan
+  const days = {}; (TI[a.trek]?.stops || []).forEach(([d, name, facts]) => (days[d] ||= []).push([name, facts]));
+  // the route as the title; the day's text is the operator's own words. Treqz's numbers (heights, distances) are shown beside it, not typed into it.
+  return Object.keys(days).sort((x, y) => x - y).map((d) => ({ title: days[d].map((x) => x[0]).join(' → '), text: '', facts: [...new Set(days[d].flatMap((x) => x[1].match(/\d[\d,]*(?:\.\d)?\s?(?:m|km)\b/g) || []))].join(' · ') }));
+};
+function planUi(done) {
+  const tq = treqzDays(), rows = (a.plan.length ? a.plan : tq.length ? tq : Array.from({ length: byOp()?.days || 0 }, () => ({ title: '', text: '' }))).map((d) => ({ ...d, facts: tq.find((x) => x.title === d.title)?.facts || '' })), list = el('div', 'plan');   // Treqz's numbers travel with their day when days move
+  const grow = (t) => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; };   // the notes box fits its text: no box-in-box scrolling
+  const draw = () => { list.replaceChildren(...rows.map((d, i) => {   // a timeline: day badge, the route as an inline title, Treqz's numbers, the operator's notes
+    const r = el('div', 'pday'), head = el('div', 'ph'), tools = el('span', 'ptools'), ti = el('input'), tx = el('textarea');
+    ti.className = 'pt'; ti.maxLength = 80; ti.placeholder = inIndia() ? 'Where to, e.g. Drive to Sankri' : 'Where to, e.g. Walk to the first hut'; ti.value = d.title; ti.spellcheck = false; ti.oninput = () => (d.title = ti.value); ti.setAttribute('aria-label', 'Day ' + (i + 1) + ' title');
+    tx.className = 'px'; tx.rows = 2; tx.maxLength = 1000; tx.placeholder = 'What happens this day?'; tx.value = d.text; tx.spellcheck = false; tx.oninput = () => { d.text = tx.value; grow(tx); }; tx.setAttribute('aria-label', 'Day ' + (i + 1) + ' plan');
+    const mv = (j) => { if (j < 0 || j >= rows.length) return; [rows[i], rows[j]] = [rows[j], rows[i]]; draw(); };
+    for (const [t, l, fn, off] of [['↑', 'Move day ' + (i + 1) + ' up', () => mv(i - 1), !i], ['↓', 'Move day ' + (i + 1) + ' down', () => mv(i + 1), i === rows.length - 1], ['✕', 'Remove day ' + (i + 1), () => { rows.splice(i, 1); draw(); }, false]]) { const b = btn('', t, fn); b.setAttribute('aria-label', l); b.disabled = off; tools.append(b); }
+    head.append(ti); r.append(el('b', 'dn', String(i + 1)), head);
+    if (d.facts) r.append(el('small', 'pf', 'Treqz: ' + d.facts));
+    r.append(tx, tools); return r;
+  })); list.querySelectorAll('.px').forEach(grow); };
+  const add = btn('chip', '+ Add a day', () => { if (rows.length < 30) { rows.push({ title: '', text: '' }); draw(); list.querySelector('.pday:last-child .pt')?.focus(); } });
+  const go = btn('go', 'Save my days', () => { const out = rows.map((d) => ({ title: d.title.trim(), text: d.text.trim() })); while (out.length && !out.at(-1).title && !out.at(-1).text) out.pop(); done(out); });   // empty days keep their place; only empty ones at the end go
+  card(list, add, acts2(go, tq.length ? "Use Treqz's days" : 'Skip', () => done([]))); draw();   // a trip Treqz has no days for: plain Skip
+}
+let own = false;   // 'These are my own photos' ticked this visit (PREVIEW-RULES 14); saved with the page
+function ownBox(inputs, say = 'These are my own photos, or I have permission') {   // the tick box on every photo upload step; uploads stay off until it is ticked
+  const l = el('label', 'own'), c = el('input'); c.type = 'checkbox'; c.checked = own;
+  const set = () => { own = c.checked; inputs().forEach((i) => { i.disabled = !own; i.closest('label')?.classList.toggle('off', !own); }); };
+  c.onchange = set; l.append(c, el('span', '', say)); queueMicrotask(set); return l;
+}
+function photosUi(done) {
+  const pics = [...a.photos], grid = el('div', 'pics'), inp = el('input'), add = el('label', 'chip', '+ Add photos'), err = el('p', 'err'); err.hidden = true;
+  inp.type = 'file'; inp.accept = 'image/*'; inp.multiple = true; inp.hidden = true; add.append(inp);
+  const draw = () => { grid.replaceChildren(...pics.map((u, i) => { const t = el('span', 'pic'), im = el('img'), x = btn('tb', '✕', () => { pics.splice(i, 1); draw(); }); im.src = u; im.alt = ''; x.setAttribute('aria-label', 'Remove photo'); t.append(im, x); return t; })); add.hidden = pics.length >= 5; };
+  inp.onchange = async () => {
+    for (const file of [...inp.files].slice(0, 5 - pics.length)) { const u0 = await shrink(file, 1200, 150000), u = u0 && await upload(u0); if (u) pics.push(u); else { err.textContent = 'One picture could not be opened. Please try another one.'; err.hidden = false; } }
+    inp.value = ''; draw();
+  };
+  card(ownBox(() => [inp]), grid, add, err, acts2(btn('go', 'Save photos', () => done(pics)), 'No photos', () => done([]))); draw();
+}
+function rowsUi(done, k, max, ph) {   // rows of [name, price in the trip's currency]: price options, add-ons
+  const rows = a[k].length ? a[k].map((x) => ({ ...x })) : [{ label: '', price: '' }], list = el('div', 'rows');
+  const add = btn('chip', '+ Add another', () => { rows.push({ label: '', price: '' }); draw(); });
+  const draw = () => {
+    list.replaceChildren(...rows.map((row, i) => {
+      const r = el('div', 'prow'), l = el('input'), pr = el('input'), x = btn('tb', '✕', () => { rows.splice(i, 1); draw(); });
+      l.placeholder = ph; l.maxLength = 60; l.value = row.label; l.oninput = () => (row.label = l.value); l.setAttribute('aria-label', 'Name');
+      num(pr, true); pr.placeholder = (CUR[cur$()] || cur$()).trim(); pr.value = row.price ?? ''; pr.oninput = () => (row.price = pr.value); pr.setAttribute('aria-label', 'Price in ' + cur$());
+      x.setAttribute('aria-label', 'Remove'); r.append(l, pr, x); return r;
+    }));
+    add.hidden = rows.length >= max;
+  };
+  const go = btn('go', 'Save', () => done(rows.filter((x) => x.label.trim()).map((x) => ({ label: x.label.trim(), price: amount(x.price) ? Number(amount(x.price)) : null }))));
+  card(list, add, acts2(go, 'None', () => done([]))); draw();
+}
+const chipGroup = (title, opts, on, multi = true) => {   // a titled row of tap chips; 'on' is a Set of picked labels
+  const g = el('div', 'chipg'), ch = el('div', 'chips'); g.append(el('b', '', title), ch);
+  opts.forEach((t) => { const b = btn('chip', t, () => { if (!multi) { ch.querySelectorAll('.chip').forEach((x) => x !== b && (x.setAttribute('aria-pressed', 'false'), on.delete(x.textContent))); } on.has(t) ? on.delete(t) : on.add(t); b.setAttribute('aria-pressed', on.has(t)); g.dispatchEvent(new Event('pick', { bubbles: true })); }); b.setAttribute('aria-pressed', on.has(t)); ch.append(b); });
+  return g;
+};
+function policyUi(done) {   // the operator's own rules: picks write plain sentences into the box, which stays editable
+  const PAY = { 'No advance': 'No advance needed. Pay before the trek starts.', '20% advance': 'Pay 20% to book, the rest before the trek.', '30% advance': 'Pay 30% to book, the rest before the trek.', '50% advance': 'Pay 50% to book, the rest before the trek.', 'Full payment': 'Pay the full amount to book.' };
+  const CAN = { 'Full refund 15+ days before': 'Full refund if you cancel 15 or more days before the trek.', '50% refund 7–14 days before': '50% refund if you cancel 7 to 14 days before.', 'No refund in last 7 days': 'No refund in the last 7 days.', 'Can move to another date': 'You can move to another date instead of cancelling.', 'Full refund if we cancel': 'Full refund if we cancel the trek.' };
+  const pay = new Set(), can = new Set(), box2 = el('textarea'); box2.maxLength = 1000; box2.placeholder = 'Or write your own rules'; box2.value = a.cancellation; box2.setAttribute('aria-label', 'Payment and cancellation rules');
+  const wrap = el('div'); wrap.append(chipGroup('To book', Object.keys(PAY), pay, false), chipGroup('If they cancel', Object.keys(CAN), can));
+  wrap.addEventListener('pick', () => { box2.value = [...pay].map((x) => PAY[x]).concat([...can].map((x) => CAN[x])).join(' '); });
+  const lab = el('div', 'chipg'); lab.append(el('b', '', 'What clients will read'), box2);
+  card(wrap, lab, acts2(btn('go', 'Continue', () => done(box2.value.trim())), 'Skip, add later', () => done('')));
+}
+function stayUi(done) {
+  const on = new Set(a.stay), wrap = el('div');
+  wrap.append(chipGroup('Stay', ['Guesthouse on day 1', 'Tents, twin sharing', 'Homestay', 'Sleeping bags'], on),
+              chipGroup('Food', ['Veg meals', 'Veg and egg meals', 'Non-veg meals', 'Packed lunch on trek days'], on),
+              chipGroup('Safety', ['Certified trek leader', 'Oxygen cylinder', 'Oximeter', 'First aid kit', 'Microspikes and gaiters'], on));
+  card(wrap, acts2(btn('go', 'Save', () => done([...on])), 'Skip', () => done([])));
+}
+async function upload(data) {   // a shrunk picture to the operator API; the save then carries only its url. If that fails, the picture itself (as older saves did)
+  if (!API) return data;   // no server: the picture travels inside the page sent to Treqz
+  try { const r = await fetch(API + '?upload=1', { method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body: JSON.stringify({ data }) }), d = await r.json(); return r.ok && d.url ? d.url : data; }
+  catch { return data; }
+}
+// page look: ready themes (same list as tools/operator_pages.py), or their own colour made readable
+const TH = [['forest', 'Forest', '#03342a'], ['ocean', 'Ocean', '#0b4a6f'], ['sunset', 'Sunset', '#9a3412'], ['berry', 'Berry', '#7a1f52'], ['slate', 'Slate', '#1f2937'], ['earth', 'Earth', '#5b4636']];
+const readable = (hex) => {   // same steps as preview.js and tools/operator_pages.py readable()
+  let c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  const lum = (c) => c.reduce((s, v, i) => { v /= 255; return s + [0.2126, 0.7152, 0.0722][i] * (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); }, 0);
+  while (1.05 / (lum(c) + 0.05) < 4.5) c = c.map((v) => Math.floor(v * 0.92));
+  return '#' + c.map((v) => v.toString(16).padStart(2, '0')).join('');
+};
+function lookUi(done) {
+  const was = { ...a.look }, lk = (a.look = { ...a.look }), sw = el('div', 'swatches'), hint3 = el('p', 'hint');
+  const draw = () => {
+    sw.querySelectorAll('.sw').forEach((b) => b.classList.toggle('on', b.dataset.t === lk.theme));
+    hint3.textContent = lk.theme === 'custom' && readable(lk.color) !== lk.color ? 'Made a little darker so text stays readable.' : '';
+    live();
+  };
+  TH.forEach(([k, n, c]) => { const b = btn('sw', '', () => { lk.theme = k; lk.color = ''; draw(); }); b.dataset.t = k; b.style.setProperty('--c', c); b.append(el('i'), el('span', '', n)); b.setAttribute('aria-label', n + ' colours'); sw.append(b); });
+  const own = el('label', 'sw'), pick = el('input'); own.dataset.t = 'custom'; pick.type = 'color'; pick.value = lk.color || '#2e7d32'; pick.setAttribute('aria-label', 'Your own colour');
+  pick.oninput = () => { lk.theme = 'custom'; lk.color = pick.value.toLowerCase(); draw(); }; own.append(pick, el('span', '', 'Your colour')); sw.append(own);
+  const colour = el('div', 'chipg'); colour.append(el('b', '', 'Colour'), sw, hint3);
+  const SH = { Pill: 'pill', Rounded: 'round', Square: 'square' }, on = new Set([Object.keys(SH).find((x) => SH[x] === lk.buttons) || 'Pill']);
+  const shape = chipGroup('Button shape', Object.keys(SH), on, false); shape.addEventListener('pick', () => { lk.buttons = SH[[...on][0]] || 'pill'; draw(); });
+  const cov = el('div', 'chipg'), pv = el('div', 'pics'), inp = el('input'), add = el('label', 'chip', '+ Add a cover photo'), err = el('p', 'err'); err.hidden = true;
+  inp.type = 'file'; inp.accept = 'image/*'; inp.hidden = true; add.append(inp);
+  const drawCov = () => { pv.replaceChildren(); if (lk.cover) { const t = el('span', 'pic'), im = el('img'), x = btn('tb', '✕', () => { lk.cover = ''; drawCov(); draw(); }); t.style.width = '180px'; im.src = lk.cover; im.alt = ''; x.setAttribute('aria-label', 'Remove cover photo'); t.append(im, x); pv.append(t); } add.firstChild.textContent = lk.cover ? 'Change cover photo' : '+ Add a cover photo'; };
+  inp.onchange = async () => { const f = inp.files[0]; if (!f) return; add.firstChild.textContent = 'Uploading…'; const v0 = await shrink(f, 1600, 380000), v = v0 && await upload(v0); if (v) { lk.cover = v; err.hidden = true; } else { err.textContent = 'This picture could not be opened. Please try another one.'; err.hidden = false; } inp.value = ''; drawCov(); draw(); };
+  cov.append(el('b', '', 'Cover photo (top of your company page)'), ownBox(() => [inp]), pv, add, err);
+  card(colour, shape, cov, acts2(btn('go', 'Save', () => done(lk)), mode === 'manage' ? 'Cancel' : 'Skip', () => { a.look = was; live(); done(was); })); drawCov(); draw();
+}
+// social and contact links: each only on its own site (same rules as ios/server/lib/operators.js link())
+const LT = [['instagram', 'Instagram', '@yourname'], ['youtube', 'YouTube', 'youtube.com/@yourchannel'], ['facebook', 'Facebook', 'facebook.com/yourpage'],
+            ['website', 'Website', 'yourwebsite.com'], ['email', 'Email', 'you@example.com'], ['maps', 'Google Maps location', 'Paste your Google Maps link'], ['reviews', 'Google reviews', 'Paste your Google reviews link']];
+const GOOG = /^(maps\.app\.goo\.gl|goo\.gl|g\.page|(www\.)?google\.(com|co\.in)|search\.google\.com)$/;
+const LHOST = { instagram: /^(www\.)?instagram\.com$/, youtube: /^(www\.|m\.)?(youtube\.com|youtu\.be)$/, facebook: /^(www\.|m\.)?(facebook\.com|fb\.com)$/, maps: GOOG, reviews: GOOG, website: /^[a-z0-9.-]+\.[a-z]{2,}$/ };
+const fixUrl = (t, v) => { v = v.trim(); if (!v || t === 'email') return v; if (t === 'instagram' && /^@?[\w.]{1,30}$/.test(v)) return 'https://instagram.com/' + v.replace(/^@/, ''); return /^https?:\/\//i.test(v) ? v.replace(/^http:/i, 'https:') : 'https://' + v; };
+const okLink = (t, v) => { if (t === 'email') return /^[^\s@<>"]{1,64}@[^\s@<>"]{1,190}\.[a-z]{2,}$/i.test(v); try { const u = new URL(v); return u.protocol === 'https:' && LHOST[t].test(u.hostname.toLowerCase()); } catch { return false; } };
+function linksUi(done) {
+  const had = Object.fromEntries(a.links.map((l) => [l.type, l.url])), rows = LT.map(([t, label, ph]) => {
+    const row = el('label', 'lrow'), i = el('input'), e = el('p', 'err'); e.hidden = true; i.placeholder = ph; i.maxLength = 300; i.value = had[t] || ''; i.autocomplete = 'off';
+    if (t === 'email') { i.type = 'email'; i.inputMode = 'email'; } else i.inputMode = 'url';
+    row.append(el('b', '', label), i, e); return { t, i, e, row };
+  });
+  const save = () => {
+    let bad = false; const out = [];
+    for (const r0 of rows) { const v = fixUrl(r0.t, r0.i.value); r0.e.hidden = true; if (!v) continue; if (!okLink(r0.t, v)) { r0.e.textContent = r0.t === 'email' ? 'Please check the email address.' : `This does not look like a ${r0.t === 'website' ? 'website' : r0.t === 'maps' || r0.t === 'reviews' ? 'Google' : r0.t[0].toUpperCase() + r0.t.slice(1)} link.`; r0.e.hidden = false; bad = true; } else out.push({ type: r0.t, url: v }); }
+    if (!bad) done(out);
+  };
+  card(...rows.map((x) => x.row), acts2(btn('go', 'Save', save), 'Skip', () => done(a.links)));
+}
+// ---------- company extras: since + languages, photos, video, questions, team ----------
+const LANGS = ['English', 'Hindi', 'Nepali', 'Spanish', 'French', 'German', 'Italian', 'Portuguese', 'Dutch', 'Russian', 'Arabic', 'Hebrew', 'Turkish', 'Chinese', 'Japanese', 'Korean', 'Thai',
+  'Vietnamese', 'Indonesian', 'Malay', 'Tibetan', 'Sherpa', 'Urdu', 'Bengali', 'Sinhala', 'Swahili', 'Georgian', 'Garhwali', 'Kumaoni', 'Pahari', 'Punjabi', 'Marathi', 'Gujarati',
+  'Tamil', 'Malayalam', 'Kannada', 'Telugu'];   // same list as the server
+const LANG_BY = { IN: ['English', 'Hindi', 'Garhwali', 'Kumaoni', 'Pahari', 'Nepali', 'Bengali', 'Punjabi'], NP: ['Nepali', 'English', 'Hindi', 'Sherpa', 'Tibetan'], BT: ['English', 'Hindi', 'Nepali', 'Tibetan'],
+  CH: ['German', 'French', 'Italian', 'English'], DE: ['German', 'English'], AT: ['German', 'English'], FR: ['French', 'English'], IT: ['Italian', 'English'], ES: ['Spanish', 'English'], PT: ['Portuguese', 'English'],
+  NL: ['Dutch', 'English'], BE: ['Dutch', 'French', 'German', 'English'], PE: ['Spanish', 'English'], AR: ['Spanish', 'English'], CL: ['Spanish', 'English'], MX: ['Spanish', 'English'], BR: ['Portuguese', 'English'],
+  TZ: ['Swahili', 'English'], KE: ['Swahili', 'English'], GE: ['Georgian', 'English', 'Russian'], TR: ['Turkish', 'English'], JP: ['Japanese', 'English'], CN: ['Chinese', 'English'], LK: ['Sinhala', 'Tamil', 'English'], PK: ['Urdu', 'English'] };   // first language chips by country
+function sinceUi(done) {
+  const yr = num(el('input')); yr.placeholder = 'e.g. 2015'; yr.maxLength = 4; yr.value = a.since || ''; yr.setAttribute('aria-label', 'Year you started');
+  const on = new Set(a.languages), err = el('p', 'err'); err.hidden = true;
+  const yl = el('div', 'chipg'); yl.append(el('b', '', 'Running treks since'), yr);
+  const go = btn('go', 'Save', () => { const y = yr.value ? Number(yr.value) : null; if (y && (y < 1950 || y > new Date().getFullYear())) { err.textContent = 'Please write a year like 2015.'; err.hidden = false; return; } a.languages = LANGS.filter((x) => on.has(x)); done(y); });
+  let mine = ''; try { mine = new Intl.DisplayNames(['en'], { type: 'language' }).of(navigator.language.split('-')[0]); } catch {}   // the browser's own language, e.g. 'German'
+  const own = [...new Set([...(LANG_BY[a.country] || []), mine, 'English'])].filter((l) => LANGS.includes(l));
+  // a known country: only its languages, the rest behind the link
+  const lw = el('div'), drawL = (all) => { const first = own.length > 1 ? own : [...new Set([...own, ...LANGS])].slice(0, 8), list = all ? LANGS : [...new Set([...first, ...LANGS.filter((l) => on.has(l))])];
+    lw.replaceChildren(chipGroup('Languages you speak', list, on), ...(all ? [] : [btn('more', 'Show all languages', () => drawL(true))])); };   // the country's own first; the rest one tap away (a link, not another language)
+  drawL(false); card(yl, err, lw, acts2(go, 'Skip', () => done(a.since)));
+}
+function galleryUi(done) {   // up to 12 company photos: trips, camps, the team at work
+  const pics = [...a.gallery], grid = el('div', 'pics'), inp = el('input'), add = el('label', 'chip', '+ Add photos'), err = el('p', 'err'); err.hidden = true;
+  inp.type = 'file'; inp.accept = 'image/*'; inp.multiple = true; inp.hidden = true; add.append(inp);
+  const draw = () => { grid.replaceChildren(...pics.map((u, i) => { const t = el('span', 'pic'), im = el('img'), x = btn('tb', '✕', () => { pics.splice(i, 1); draw(); }); im.src = u; im.alt = ''; x.setAttribute('aria-label', 'Remove photo'); t.append(im, x); return t; })); add.hidden = pics.length >= 12; };
+  inp.onchange = async () => { add.firstChild.textContent = 'Uploading…'; for (const f of [...inp.files].slice(0, 12 - pics.length)) { const u0 = await shrink(f, 1200, 150000), u = u0 && await upload(u0); if (u) pics.push(u); else { err.textContent = 'One picture could not be opened. Please try another one.'; err.hidden = false; } } add.firstChild.textContent = '+ Add photos'; inp.value = ''; draw(); };
+  card(ownBox(() => [inp]), grid, add, err, acts2(btn('go', 'Save photos', () => done(pics)), 'Cancel', () => done(a.gallery))); draw();
+}
+const YTID = /^(?:https?:\/\/)?(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})(?:[?&#].*)?$/;   // same rule as the server
+function videoUi(done) {
+  const i = el('input'), pv = el('div'), err = el('p', 'err'); err.hidden = true; i.inputMode = 'url'; i.placeholder = 'Paste a YouTube link, e.g. youtube.com/watch?v=…'; i.value = a.video ? 'https://youtu.be/' + a.video : ''; i.setAttribute('aria-label', 'YouTube link');
+  const id = () => (YTID.exec(i.value.trim()) || [])[1] || '';
+  const draw = () => { pv.replaceChildren(); const v = id(); if (v) { const t = el('img'); t.src = `https://i.ytimg.com/vi/${v}/hqdefault.jpg`; t.alt = ''; t.style.cssText = 'width:100%;max-width:360px;border-radius:12px;margin-top:12px;display:block'; pv.append(t); } };
+  i.oninput = () => { err.hidden = true; draw(); };
+  const go = btn('go', 'Save', () => { if (i.value.trim() && !id()) { err.textContent = 'This does not look like a YouTube link.'; err.hidden = false; return; } done(id()); });
+  card(i, err, pv, acts2(go, a.video ? 'Remove video' : 'Cancel', () => done(a.video && confirm('Remove the video?') ? '' : a.video))); draw();
+}
+function faqsUi(done) {
+  const rows = a.faqs.length ? a.faqs.map((x) => ({ ...x })) : [{ q: '', a: '' }], list = el('div');
+  const add = btn('chip', '+ Add a question', () => { rows.push({ q: '', a: '' }); draw(); });
+  const draw = () => { list.replaceChildren(...rows.map((f, i) => {
+    const r0 = el('div', 'dayrow'), top = el('div', 'dtop'), tools = el('span', 'dtools'), q = el('input'), an = el('textarea');
+    q.maxLength = 150; q.placeholder = 'Question, e.g. Is it safe for beginners?'; q.value = f.q; q.oninput = () => (f.q = q.value);
+    an.maxLength = 600; an.placeholder = 'Your answer'; an.value = f.a; an.oninput = () => (f.a = an.value);
+    const mvq = (j) => { if (j < 0 || j >= rows.length) return; [rows[i], rows[j]] = [rows[j], rows[i]]; draw(); };
+    for (const [t, l, fn] of [['↑', 'Move up', () => mvq(i - 1)], ['↓', 'Move down', () => mvq(i + 1)], ['✕', 'Remove', () => { rows.splice(i, 1); draw(); }]]) { const b = btn('tb', t, fn); b.setAttribute('aria-label', l); tools.append(b); }
+    top.append(el('b', 'dnum', 'Question ' + (i + 1)), tools); r0.append(top, q, an); return r0; }));
+    add.hidden = rows.length >= 10; };
+  card(list, add, acts2(btn('go', 'Save questions', () => done(rows.filter((f) => f.q.trim() && f.a.trim()).map((f) => ({ q: f.q.trim(), a: f.a.trim() })))), 'Cancel', () => done(a.faqs))); draw();
+}
+function teamUi(done) {
+  const rows = a.team.length ? a.team.map((x) => ({ ...x })) : [{ name: '', role: '', note: '', photo: '' }], list = el('div');
+  const add = btn('chip', '+ Add a person', () => { rows.push({ name: '', role: '', note: '', photo: '' }); draw(); });
+  const draw = () => { list.replaceChildren(...rows.map((m, i) => {
+    const r0 = el('div', 'dayrow'), top = el('div', 'dtop'), tools = el('span', 'dtools'), nm = el('input'), rl = el('input'), nt = el('input'), ph = el('label', 'chip'), fi = el('input');
+    nm.maxLength = 60; nm.placeholder = 'Name'; nm.value = m.name; nm.oninput = () => (m.name = nm.value);
+    rl.maxLength = 60; rl.placeholder = 'Role, e.g. Lead guide'; rl.value = m.role; rl.oninput = () => (m.role = rl.value);
+    nt.maxLength = 200; nt.placeholder = 'One line, e.g. 12 years on Himalayan trails'; nt.value = m.note; nt.oninput = () => (m.note = nt.value);
+    fi.type = 'file'; fi.accept = 'image/*'; fi.hidden = true; fi.disabled = !own; ph.classList.toggle('off', !own); ph.append(m.photo ? '✓ Change photo' : '+ Photo', fi);
+    fi.onchange = async () => { const f = fi.files[0]; if (!f) return; ph.firstChild.textContent = 'Uploading…'; const u0 = await shrink(f, 400, 140000), u = u0 && await upload(u0); if (u) m.photo = u; draw(); };
+    const x = btn('tb', '✕', () => { rows.splice(i, 1); draw(); }); x.setAttribute('aria-label', 'Remove person'); tools.append(x);
+    if (m.photo) { const im = el('img'); im.src = m.photo; im.alt = ''; im.style.cssText = 'width:44px;height:44px;border-radius:50%;object-fit:cover'; top.append(im); }
+    top.append(el('b', 'dnum', 'Person ' + (i + 1)), tools); r0.append(top, nm, rl, nt, ph); return r0; }));
+    add.hidden = rows.length >= 8; };
+  card(ownBox(() => [...list.querySelectorAll('input[type=file]')]), list, add, acts2(btn('go', 'Save team', () => done(rows.filter((m) => m.name.trim()).map((m) => ({ name: m.name.trim(), role: m.role.trim(), note: m.note.trim(), photo: m.photo })))), 'Cancel', () => done(a.team))); draw();
+}
+function logoUi(done) {
+  let u = a.logo; const pv = el('div', 'pics'), inp = el('input'), add = el('label', 'chip', u ? 'Change logo' : '+ Add logo'), err = el('p', 'err'); err.hidden = true;
+  inp.type = 'file'; inp.accept = 'image/*'; inp.hidden = true; add.append(inp);
+  const draw = () => { pv.replaceChildren(); if (u) { const t = el('span', 'pic'), im = el('img'), x = btn('tb', '✕', () => { u = ''; draw(); }); im.src = u; im.alt = ''; x.setAttribute('aria-label', 'Remove logo'); t.append(im, x); pv.append(t); } };
+  inp.onchange = async () => { const f = inp.files[0]; if (!f) return; const v0 = await shrink(f, 400, 140000), v = v0 && await upload(v0); if (v) { u = v; err.hidden = true; } else { err.textContent = 'This picture could not be opened. Please try another one.'; err.hidden = false; } inp.value = ''; draw(); };
+  card(ownBox(() => [inp], 'This is my own logo'), pv, add, err, acts2(btn('go', 'Save', () => done(u)), 'No logo', () => done(''))); draw();
+}
+function groupUi(done) {
+  const f = (label, v, ph, max) => { const l = el('label', 'fl', label), i = el('input'); num(i); i.placeholder = ph; i.value = v ?? ''; l.append(i); return [l, i]; };
+  const [gl, g] = f('Largest group', a.group, 'e.g. 15', 200), [ml, m] = f('Minimum age', a.minAge, 'e.g. 10', 99);
+  const fl = el('label', 'fl', 'Fitness needed'), fit = el('input'); fit.maxLength = 200; fit.placeholder = 'e.g. Walk 5 km in under an hour'; fit.value = a.fitness; fl.append(fit);
+  const two = el('div', 'two2'); two.append(gl, ml);
+  const go = btn('go', 'Save', () => { a.docs = [...docs]; a.minAge = m.value ? Number(m.value) : null; a.fitness = fit.value.trim(); done(g.value ? Number(g.value) : null); });
+  const docs = new Set(a.docs), dg = chipGroup('Documents to bring', ['ID proof', 'Medical certificate', 'Fitness certificate if over 60'], docs);
+  card(two, fl, dg, acts2(go, 'Skip', () => done(a.group)));
+}
+
+// answer widgets
+const pick = (b, then) => { if (b.closest('.chips')?.querySelector('.picked')) return; b.classList.add('picked'); setTimeout(then, matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 180); };   // the tap shows, then the next question
+function card(...kids) { const c = el('div', 'ans'); c.append(...kids); (box || dock).append(c); return c; }
+function text(done, o) {
+  const inp = el(o.area ? 'textarea' : 'input'); inp.placeholder = o.ph; if (o.max) inp.maxLength = o.max; if (o.type) { inp.type = o.type; inp.inputMode = 'numeric'; inp.autocomplete = 'tel'; }
+  inp.value = a[cur.k] || ''; inp.setAttribute('aria-label', cur.q());
+  const err = el('p', 'err'); err.hidden = true;
+  const go = el('button', 'go', 'Continue'); go.type = 'button';
+  const send = () => { const v = inp.value.trim(), bad = !v && !o.opt ? o.need : v && o.check ? o.check(v) : ''; if (bad) { err.textContent = bad; err.hidden = false; inp.focus(); return; } done(v); };
+  go.onclick = send; inp.onkeydown = (e) => { if (e.key === 'Enter' && !o.area) send(); };
+  const ready = () => go.classList.toggle('idle', !o.opt && !inp.value.trim()); inp.addEventListener('input', ready); ready(); inp.addEventListener('input', () => typing(inp.value.trim()));   // Continue lights up once there is something to send
+  const top = o.pre ? Object.assign(el('div', 'line'), {}) : inp; if (o.pre) top.append(el('span', 'pre', o.pre), inp);
+  const kids = [top];
+  if (o.chips) { const ch = el('div', 'chips'); o.chips().forEach((t, i) => { const b = el('button', 'chip', t); b.type = 'button'; b.style.animationDelay = i * 40 + 'ms'; b.onclick = () => pick(b, () => done(t)); ch.append(b); }); kids.push(ch); }
+  const acts = el('div', 'acts'); acts.append(o.opt ? Object.assign(el('button', 'skip', 'Skip'), { type: 'button', onclick: () => done('') }) : el('span'), go);
+  card(...kids, err, acts); setTimeout(() => inp.focus(), 50);
+}
+// what the town and registration dropdowns offer, by country. Anything else can be typed.
+const HUBS = ['Dehradun', 'Manali', 'Rishikesh', 'Uttarkashi', 'Leh', 'Darjeeling', 'Joshimath', 'Haridwar', 'Gangtok', 'Srinagar', 'Shimla', 'Dharamshala'];
+const townsOf = {};   // country -> its towns as [name, lat, lon] (GeoNames, over 15,000 people, biggest first), fetched once
+const townRows = (cc) => (townsOf[cc] ||= fetch('/operators/towns/' + cc + '.json').then((r) => (r.ok ? r.json() : [])).catch(() => []));
+const towns = async () => {
+  const cc = a.country, all = (await townRows(cc)).map((t) => t[0]);
+  const local = cc === 'IN' ? [...HUBS, ...Object.values(TI).map((x) => x.from).filter((v) => v && !/camp|base|summit|top|pass|lake|ridge/i.test(v))]   // trek towns are small: first, before the big cities
+    : cc === 'NP' ? ['Kathmandu', 'Pokhara', 'Lukla', 'Namche Bazaar', 'Besisahar', 'Jomsom'] : [];
+  return [...new Set([...local, ...all])];
+};
+// the towns nearest to where the browser says the operator is. The browser asks them first (Allow / Block); the location
+// stays on the device: it is only compared with the country's town list, never sent anywhere. Asked once per visit.
+let nearP = null;
+const nearTowns = () => (nearP ||= new Promise((ok) => (navigator.geolocation ? navigator.geolocation.getCurrentPosition((p) => ok(p.coords), () => ok(null), { timeout: 15000, maximumAge: 6e5 }) : ok(null)))
+  .then(async (c) => {
+    if (!c) return [];
+    const k = Math.cos((c.latitude * Math.PI) / 180), d = (t) => (t[1] - c.latitude) ** 2 + ((t[2] - c.longitude) * k) ** 2;
+    return (await townRows(a.country)).filter((t) => d(t) < 2).sort((x, y) => d(x) - d(y)).slice(0, 3).map((t) => t[0]);   // within about 150 km, closest first
+  }));
+const boards = () => inIndia() ? ['Ministry of Tourism, Government of India', 'Uttarakhand Tourism', 'Himachal Pradesh Tourism', 'Jammu & Kashmir Tourism', 'Ladakh Tourism', 'Sikkim Tourism',
+    'West Bengal Tourism', 'Arunachal Pradesh Tourism', 'Meghalaya Tourism', 'Kerala Tourism', 'Karnataka Tourism', 'Maharashtra Tourism', 'Tamil Nadu Tourism', 'Goa Tourism',
+    'Adventure Tour Operators Association of India (ATOAI)', 'Indian Mountaineering Foundation (IMF)']
+  : a.country === 'NP' ? ['Nepal Tourism Board', 'Trekking Agencies\' Association of Nepal (TAAN)', 'Nepal Mountaineering Association (NMA)']
+  : ['National tourism board', 'Regional tourism office', 'Licensed tour operator', 'Adventure travel association'];
+function combo(done, o) {   // a searchable dropdown: type anything, or pick from the list. Opens under the field, phones too: a sheet would cover what they type
+  const inp = el('input'), err = el('p', 'err'), go = el('button', 'go', 'Continue'), pop = el('div', 'ccpop'), ul = el('ul');
+  let all = [];
+  Promise.resolve(o.list()).then((v) => { all = v; if (document.activeElement === inp && inp.value.trim()) draw(); });   // town lists load from the network; registration is instant
+  err.hidden = true; go.type = 'button'; inp.placeholder = o.ph; inp.maxLength = o.max; inp.value = a[cur.k] || ''; inp.autocomplete = 'off';
+  inp.setAttribute('role', 'combobox'); inp.setAttribute('aria-autocomplete', 'list'); inp.setAttribute('aria-expanded', 'false'); inp.setAttribute('aria-label', cur.q());
+  ul.setAttribute('role', 'listbox'); pop.hidden = true; pop.append(ul);
+  let hits = [], at = -1;
+  const close = () => { pop.hidden = true; pop.remove(); inp.setAttribute('aria-expanded', 'false'); removeEventListener('pointerdown', outside, true); $('main').removeEventListener('scroll', close); removeEventListener('resize', close); };
+  const outside = (e) => { if (e.target !== inp && !pop.contains(e.target)) close(); };
+  const pick = (v) => { inp.value = v; close(); send(); };
+  const draw = () => {
+    const t = fold(inp.value.trim()); hits = all.filter((x) => !t || fold(x).includes(t)).slice(0, 50); at = -1;
+    if (!hits.length) return close();
+    ul.replaceChildren(...hits.map((x, k) => { const li = el('li'); li.setAttribute('role', 'option'); li.id = 'cb' + k; li.append(el('span', '', x)); li.onpointerdown = (e) => e.preventDefault(); li.onclick = () => pick(x); return li; }));
+    if (pop.hidden) {   // open on the page itself (the card's entrance animation would trap it), under the field, no taller than the room left above the keyboard
+      const rc = inp.getBoundingClientRect();
+      const vh = visualViewport?.height || innerHeight, below = vh - rc.bottom - 40, up = below < 180 && rc.top - 70 > below;   // low on the screen: open upwards
+      Object.assign(pop.style, { top: up ? '' : rc.bottom + 6 + 'px', bottom: up ? innerHeight - rc.top + 6 + 'px' : '', left: rc.left + 'px', width: rc.width + 'px' });
+      ul.style.maxHeight = Math.max(150, Math.min(260, up ? rc.top - 70 : below)) + 'px';
+      document.body.append(pop); pop.hidden = false; inp.setAttribute('aria-expanded', 'true');
+      addEventListener('pointerdown', outside, true); $('main').addEventListener('scroll', close); addEventListener('resize', close);
+    }
+  };
+  const mark = () => { [...ul.children].forEach((li, k) => li.setAttribute('aria-selected', k === at)); ul.children[at]?.scrollIntoView({ block: 'nearest' }); inp.setAttribute('aria-activedescendant', at >= 0 ? 'cb' + at : ''); };
+  const send = () => { const v = inp.value.trim(); if (!v && !o.opt) { err.textContent = o.need; err.hidden = false; return inp.focus(); } close(); done(v); };
+  inp.oninput = () => { err.hidden = true; go.classList.toggle('idle', !o.opt && !inp.value.trim()); draw(); typing(inp.value.trim()); };
+  inp.onkeydown = (e) => {
+    if (e.key === 'ArrowDown' && hits.length) { e.preventDefault(); if (pop.hidden) draw(); at = Math.min(at + 1, hits.length - 1); mark(); }
+    else if (e.key === 'ArrowDown' && all.length) { e.preventDefault(); draw(); }   // closed list: the down arrow opens it
+    else if (e.key === 'ArrowUp' && hits.length) { e.preventDefault(); at = Math.max(at - 1, 0); mark(); }
+    else if (e.key === 'Enter') { e.preventDefault(); at >= 0 && !pop.hidden ? pick(hits[at]) : send(); }
+    else if (e.key === 'Escape') close();
+  };
+  go.onclick = send; go.classList.toggle('idle', !o.opt && !inp.value.trim());
+  const acts = el('div', 'acts'); acts.append(o.opt ? Object.assign(el('button', 'skip', 'Skip'), { type: 'button', onclick: () => { close(); done(''); } }) : el('span'), go);
+  const nr = el('div', 'chips near'); nr.hidden = true;
+  if (o.near) {   // 'Near you' suggestions, once the browser has the location (they may have said Block: then nothing shows)
+    const slow = setTimeout(() => { nr.replaceChildren(el('small', 'nearh', 'Finding towns near you…')); nr.hidden = false; }, 300);
+    o.near().then((xs) => { clearTimeout(slow); if (!xs.length) return (nr.hidden = true);
+      nr.replaceChildren(el('small', 'nearh', 'Near you'), ...xs.map((x) => { const b = el('button', 'chip', x); b.type = 'button'; b.onclick = () => pick(x); return b; })); nr.hidden = false; });
+  }
+  card(inp, nr, err, acts); setTimeout(() => inp.focus({ preventScroll: true }), 50);
+}
+function phoneUi(done) {   // any country: pick the code (it also sets the currency and suggestions), then the number
+  const inp = el('input'), err = el('p', 'err'), go = el('button', 'go', 'Continue'); err.hidden = true; go.type = 'button';
+  const was = COUNTRIES.find((c) => c[0] === a.country && a.phone.startsWith(c[2])) || [...COUNTRIES].sort((x, y) => y[2].length - x[2].length).find((c) => a.phone && a.phone.startsWith(c[2]));
+  let pick = was || country();
+  // the country button and its searchable list
+  const wrap = el('div', 'tel'), cb = el('button', 'cc'), pop = el('div', 'ccpop'), dim = el('div', 'ccdim'), q = el('input'), list = el('ul');
+  cb.type = 'button'; cb.setAttribute('aria-haspopup', 'listbox'); cb.setAttribute('aria-expanded', 'false');
+  q.type = 'search'; q.placeholder = 'Search country or code'; q.setAttribute('aria-label', 'Search country or code'); q.autocomplete = 'off';
+  list.setAttribute('role', 'listbox'); list.setAttribute('aria-label', 'Countries'); pop.hidden = true; pop.append(q, list);
+  const chev = () => { const v = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); v.setAttribute('viewBox', '0 0 12 12'); v.setAttribute('aria-hidden', 'true'); v.innerHTML = '<path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'; return v; };
+  const label = () => { cb.replaceChildren(el('span', 'ccn', pick[1]), el('b', '', '+' + pick[2]), chev()); cb.setAttribute('aria-label', `Country code: ${pick[1]} +${pick[2]}. Change`); inp.placeholder = pick[0] === 'IN' ? '98765 43210' : 'Your WhatsApp number'; };
+  const close = (back) => { pop.hidden = true; pop.remove(); dim.remove(); cb.setAttribute('aria-expanded', 'false'); removeEventListener('pointerdown', outside, true); removeEventListener('resize', shut); $('main').removeEventListener('scroll', shut); if (back) cb.focus(); };
+  const shut = () => close();
+  const choose = (c) => { pick = c; label(); close(); inp.focus(); };
+  const draw = () => {
+    const t = q.value.trim().toLowerCase().replace(/^\+/, ''), hits = COUNTRIES.filter((c) => !t || names(c).includes(fold(t)) || c[2].startsWith(t) || c[0].toLowerCase() === t)
+      .sort((x, y) => (y[0].toLowerCase() === t) - (x[0].toLowerCase() === t) || names(y).startsWith(fold(t)) - names(x).startsWith(fold(t)));   // 'ch' -> Switzerland, 'ger' -> Germany first
+    list.replaceChildren(...hits.map((c, k) => { const li = el('li'); li.setAttribute('role', 'option'); li.setAttribute('aria-selected', c === pick); li.tabIndex = -1; li.dataset.k = k;
+      li.append(el('span', '', c[1]), el('b', '', '+' + c[2])); li.onclick = () => choose(c); return li; }));
+    if (!hits.length) list.append(el('li', 'none', 'No country found. Write the code with the number instead.'));
+    return hits;
+  };
+  const outside = (e) => { if (!wrap.contains(e.target) && !pop.contains(e.target)) close(); };
+  cb.onclick = () => {   // the list lives on the page itself (the card's entrance animation would trap it): under the field on a computer, a bottom sheet on a phone
+    if (!pop.hidden) return close(true);
+    const sheet = matchMedia('(max-width:600px)').matches, rc = wrap.getBoundingClientRect();
+    pop.classList.toggle('sheet', sheet); Object.assign(pop.style, sheet ? { top: '', left: '', width: '' } : { top: rc.bottom + 6 + 'px', left: rc.left + 'px', width: Math.min(340, rc.width) + 'px' });
+    if (sheet) { document.body.append(dim); dim.onclick = () => close(true); }
+    document.body.append(pop); pop.hidden = false; cb.setAttribute('aria-expanded', 'true'); q.value = ''; draw(); q.focus({ preventScroll: true });
+    list.querySelector('[aria-selected=true]')?.scrollIntoView({ block: 'nearest' });
+    addEventListener('pointerdown', outside, true); addEventListener('resize', shut); $('main').addEventListener('scroll', shut);
+  };
+  q.oninput = draw;
+  q.onkeydown = (e) => {
+    const opts = [...list.querySelectorAll('li[role=option]')];
+    if (e.key === 'Escape') { e.preventDefault(); close(true); }
+    else if (e.key === 'Enter') { e.preventDefault(); const h = draw(); if (h.length) choose(h[0]); }
+    else if (e.key === 'ArrowDown' && opts.length) { e.preventDefault(); opts[0].focus(); }
+  };
+  list.onkeydown = (e) => {
+    const opts = [...list.querySelectorAll('li[role=option]')], k = opts.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown') { e.preventDefault(); opts[Math.min(k + 1, opts.length - 1)]?.focus(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); (k > 0 ? opts[k - 1] : q).focus(); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); document.activeElement.click(); }
+    else if (e.key === 'Escape') { e.preventDefault(); close(true); }
+  };
+  inp.type = 'tel'; inp.inputMode = 'tel'; inp.autocomplete = 'tel-national'; inp.setAttribute('aria-label', 'WhatsApp number');
+  inp.value = was ? a.phone.slice(was[2].length) : '';
+  label();
+  const send = () => {
+    let c = pick, d = digits(inp.value);
+    if (/^\s*(\+|00)/.test(ascii(inp.value))) {   // pasted with its code ('+41 79…', '0041 79…'): take the code off, and switch country if it is another one's
+      d = d.replace(/^00/, ''); const m = d.startsWith(c[2]) ? c : [...COUNTRIES].sort((x, y) => y[2].length - x[2].length).find((k) => d.startsWith(k[2]));
+      if (m) { c = pick = m; label(); d = d.slice(m[2].length); }
+    }
+    const local = d.replace(/^0+/, ''), full = c[2] + local;
+    if (local.length < (c[0] === 'IN' ? 10 : 6) || full.length > 15 || (c[0] === 'IN' && local.length !== 10)) { err.textContent = c[0] === 'IN' ? 'Please check the number. 10 digits, like 98765 43210.' : 'Please check the number, without the country code.'; err.hidden = false; inp.focus(); return; }
+    a.country = c[0]; done(full);
+  };
+  go.onclick = send; inp.onkeydown = (e) => { if (e.key === 'Enter') send(); };
+  const ready = () => { go.classList.toggle('idle', !inp.value.trim()); err.hidden = true; }; inp.addEventListener('input', ready); ready();
+  wrap.append(cb, inp);
+  const acts = el('div', 'acts'); acts.append(el('span'), go);
+  card(wrap, err, acts); setTimeout(() => inp.focus(), 50);
+}
+function customUi(done) {   // a trip that is not in Treqz's atlas: the operator names it and says where and how many days
+  const nm = el('input'), pl = el('input'), dy = el('input'), err = el('p', 'err'), go = el('button', 'go', 'Continue'); err.hidden = true; go.type = 'button';
+  nm.maxLength = 80; nm.placeholder = 'Trip name, e.g. Annapurna Base Camp'; nm.value = a.custom?.name || ''; nm.setAttribute('aria-label', 'Trip name');
+  pl.maxLength = 80; pl.placeholder = 'Where, e.g. Pokhara, Nepal'; pl.value = a.custom?.place || ''; pl.setAttribute('aria-label', 'Where the trip is');
+  num(dy); dy.maxLength = 2; dy.placeholder = 'Days, e.g. 7'; dy.value = a.custom?.days || ''; dy.setAttribute('aria-label', 'Number of days');
+  const send = () => {
+    const name = nm.value.trim(), days = Number(dy.value);
+    if (name.length < 2) { err.textContent = 'Please write the trip name.'; err.hidden = false; return nm.focus(); }
+    if (!(days >= 1 && days <= 60)) { err.textContent = 'How many days? Write a number from 1 to 60.'; err.hidden = false; return dy.focus(); }
+    const base = 'x-' + (slugify(name).slice(0, 34).replace(/-+$/, '') || 'trip'); let id = base, n = 2;
+    while (pk.some((y) => y.trek === id && y.trek !== editing)) id = base.slice(0, 34) + '-' + n++;   // two trips with one name still get their own pages
+    a.custom = { name, place: pl.value.trim(), days }; a.trek = id; done(id);
+  };
+  go.onclick = send; [nm, pl, dy].forEach((x) => (x.onkeydown = (e) => e.key === 'Enter' && send()));
+  const acts = el('div', 'acts'); acts.append(el('span'), go);
+  const row = (t, i) => { const l = el('label', 'lrow'); l.append(el('b', '', t), i); return l; };
+  nm.placeholder = 'e.g. Annapurna Base Camp'; pl.placeholder = 'e.g. Pokhara, Nepal'; dy.placeholder = 'e.g. 7';
+  const two = el('div', 'two2 wd'); two.append(row('Where', pl), row('Days', dy));
+  card(row('Trip name', nm), two, err, acts); setTimeout(() => nm.focus(), 50);
+}
+function trekUi(done) {
+  const noOwn = !!box?.closest?.('.mg');   // copying a package to another trek: atlas treks only
+  const inp = el('input'); inp.placeholder = 'e.g. Kedarkantha'; inp.setAttribute('aria-label', 'Trek name');
+  const ch = el('div', 'chips');
+  const list = () => {
+    const s = inp.value.trim().toLowerCase(), mine = old?.regions?.length ? old.regions : [];
+    const hits = (s ? treks.filter((t) => (t.name + ' ' + (t.deva || '') + ' ' + t.district).toLowerCase().includes(s)) : treks.filter((t) => !mine.length || mine.includes(t.region))).slice(0, innerWidth < 600 ? 5 : 8);
+    ch.replaceChildren(...hits.map((t, i) => { const b = el('button', 'chip'); b.type = 'button'; const taken = mode === 'manage' && t.id !== editing && pk.some((y) => y.trek === t.id);   // already on their page: shown, but not pickable twice
+      b.append(t.name, el('small', '', taken ? 'Already on your page' : t.region)); b.disabled = taken; b.style.animationDelay = i * 30 + 'ms'; b.onclick = () => pick(b, () => { a.trek = t.id; done(t.id); }); return b; }));
+    if (!hits.length) ch.append(el('p', 'hint', 'Not in Treqz\'s atlas yet. Add it as your own trip below.'));
+    if (!noOwn) { const b = el('button', 'chip mytrip'); b.type = 'button'; b.append('✏️ My trip isn\'t on the list', el('small', '', 'Any trek or tour, anywhere')); b.onclick = () => { const box0 = box; box0.querySelector('.ans')?.remove(); customUi(done); }; ch.append(b); }
+  };
+  inp.oninput = list; list(); card(inp, ch); setTimeout(() => inp.focus(), 50);
+}
+function datesUi(done) {
+  const t = trip(), inp = el('input'); inp.type = 'date'; inp.min = new Date().toISOString().slice(0, 10); inp.setAttribute('aria-label', 'First day');
+  const out = el('div', 'chips'), picked = [...a.dates], err = el('p', 'err'); err.hidden = true;
+  const go = el('button', 'go', 'Continue'); go.type = 'button';
+  let draw = () => { out.replaceChildren(...picked.map((d) => { const b = el('button', 'chip', d + '  ✕'); b.type = 'button'; b.setAttribute('aria-pressed', 'true'); b.setAttribute('aria-label', 'Remove ' + d); b.onclick = () => { picked.splice(picked.indexOf(d), 1); draw(); }; return b; })); };
+  inp.onchange = () => { if (!inp.value) return; if (inp.value < inp.min) { err.textContent = 'That date has passed. Pick a date from today on.'; err.hidden = false; inp.value = ''; return; }
+    const r = range(inp.value, t?.days || 1); if (!picked.includes(r) && picked.length < 12) picked.push(r); picked.sort((x, y) => when(x) - when(y)); inp.value = ''; err.hidden = true; draw(); };
+  go.onclick = () => { if (!picked.length) { err.textContent = 'Pick at least one start date, or tap Skip.'; err.hidden = false; return; } a.dates = picked; done(picked); };
+  const acts = el('div', 'acts'); acts.append(Object.assign(el('button', 'skip', 'Skip, no fixed dates'), { type: 'button', onclick: () => { a.dates = []; done([]); } }), go);
+  const hint = el('p', 'hint', 'Add more if you like.'), draw0 = draw; draw = () => { draw0(); hint.hidden = !picked.length; };
+  card(inp, hint, out, err, acts); draw();
+}
+function priceUi(done) {
+  const inp = el('input'); num(inp, true); inp.placeholder = inIndia() ? 'e.g. 9000' : 'e.g. 1200'; inp.value = a.price || ''; inp.setAttribute('aria-label', 'Price per person');
+  const pre = el('span', 'pre'), line = el('div', 'line'); line.append(pre, inp);
+  const curs = [...new Set([country()[3], 'INR', 'USD', 'EUR', 'GBP', 'NPR', cur$()])], cg = el('div', 'chips cur');   // the trip's currency: the country's own first
+  const drawCur = () => { pre.textContent = CUR[cur$()] || cur$(); cg.replaceChildren(...curs.map((c) => { const sy = (CUR[c] || '').trim(), b = el('button', 'chip', sy && sy !== c ? sy + ' ' + c : c); b.type = 'button'; b.setAttribute('aria-pressed', c === cur$()); b.onclick = () => { a.currency = c; drawCur(); inp.focus(); }; return b; })); };
+  drawCur();
+  const err = el('p', 'err'); err.hidden = true;
+  const go = el('button', 'go', 'Continue'); go.type = 'button';
+  const send = () => { const n = Number(amount(inp.value)); if (!(n >= 1 && n < 1e9)) { err.textContent = 'Please write the price as a number, like ' + (inIndia() ? '9000.' : '1200.'); err.hidden = false; return; } a.currency = cur$(); a.price = n; done(n); };
+  go.onclick = send; inp.onkeydown = (e) => e.key === 'Enter' && send();
+  const ask = el('button', 'chip', '💬 Ask me for the price'); ask.type = 'button'; ask.onclick = () => { a.price = null; done(null); };
+  const ch = el('div', 'chips'); ch.append(ask);
+  const acts = el('div', 'acts'); acts.append(el('span'), go);
+  card(line, cg, ch, err, acts); setTimeout(() => inp.focus(), 50);
+}
+function incUi(done) {
+  const on = new Set(a.included.length ? a.included : ['Stay', 'Meals', 'Guide']), ch = el('div', 'chips');
+  ITEMS.forEach(([t, e], i) => { const b = el('button', 'chip', e + ' ' + t); b.type = 'button'; b.style.animationDelay = i * 30 + 'ms'; b.setAttribute('aria-pressed', on.has(t)); b.onclick = () => { on.has(t) ? on.delete(t) : on.add(t); b.setAttribute('aria-pressed', on.has(t)); }; ch.append(b); });
+  const go = el('button', 'go', 'Continue'); go.type = 'button'; go.onclick = () => { a.included = ITEMS.map((x) => x[0]).filter((t) => on.has(t)); done(a.included); };
+  const acts = el('div', 'acts'); acts.append(el('span'), go);
+  card(ch, acts);
+}
+
+// one question at a time; the step list on the left shows what is done and lets you go back to any answer
+let cur = null, box = null, note = '', peeking = '', peekT = 0;
+const typing = (v) => { const k = cur?.k; if (!k || typeof a[k] !== 'string') return; clearTimeout(peekT);   // text answers only (name, town, about…): shown in the page as typed, kept only on Continue
+  peekT = setTimeout(() => { if (cur?.k !== k) return; const old = a[k]; a[k] = v; peeking = k; live(); a[k] = old; peeking = ''; }, 120); };
+const answered = new Set();
+const DRAFT = 'tq-draft';   // no server: the answers are kept on this device, so a reload or a closed tab loses nothing
+const keep = () => { if (!API) try { localStorage.setItem(DRAFT, JSON.stringify({ a, answered: [...answered], own })); } catch {} };   // photos can outgrow the browser's space: then only this visit keeps them
+// header bar: where you are; sidebar foot: whose page this is
+const crumb = (...parts) => $('#crumb').replaceChildren(...['Treqz Itinerary', ...parts].filter(Boolean).map((x) => el('span', '', x)));
+const who = () => { $('#acn').textContent = a.name || 'Your company'; $('#av').textContent = (a.name || 'T').trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase(); };
+const prog = () => { who(); if (cur || mode !== 'manage' || !$('.mg')) {   // not on the dashboard (a question, or the review after adding a trek from it): its own place, no dashboard actions
+  $('#tacts').replaceChildren(); crumb(cur ? (isOpt(cur) ? 'Optional' : cur.g === 'biz' ? 'Company details' : 'Trek package') : 'Review & submit', cur?.l); } const qs = flow(), n = qs.filter((x) => answered.has(x.k)).length; $('#prog').style.width = (n / qs.length) * 100 + '%'; const inSt = cur && !isOpt(cur) ? asked().filter((x) => (x.g || 'pkg') === (cur.g || 'pkg')) : [];
+  $('#stepn').textContent = cur && isOpt(cur) ? 'Optional step' : cur ? `${cur.g === 'biz' ? '1 · Company details' : '2 · Trek package'} · ${inSt.indexOf(cur) + 1}/${inSt.length}` : n === qs.length ? '3 · Review & submit' : ''; };
+function stepBtn(q, num, ok, sub) {
+  const li = el('li', sub ? 'sub' : ''), b = el('button'), now = q === cur, t = el('span');
+  b.type = 'button'; b.className = [ok && 'ok', now && 'now'].filter(Boolean).join(' '); b.disabled = now || (!ok && !sub);
+  t.append(el('b', '', q.l)); if (!now && ok) t.append(el('small', '', q.show()));
+  b.append(el('i', '', ok && !now ? '✓' : num), t); b.onclick = () => redo(q); li.append(b); return li;
+}
+let justDone = '', fresh = '';   // the step that was just answered (its tick pops) and the parent whose optional steps just appeared
+const STAGES = [['biz', 'Company details'], ['pkg', 'Trek package']];
+function steps() {   // three stages; main steps, each with its optional steps under it (a tree)
+  const items = [], qs = asked(), gq = (g) => qs.filter((q) => (q.g || 'pkg') === g), sent = !!dock.querySelector('.sent');
+  const head = (n, t, done, on) => { const li = el('li', 'grp' + (done ? ' done' : on ? ' on' : '')); li.append(el('span', 'gn', done ? '✓' : String(n)), t); return li; };
+  STAGES.forEach(([g, t], si) => {
+    const list = gq(g); if (!list.length) return;
+    items.push(head(si + 1, t, list.every((q) => answered.has(q.k)), list.includes(cur) || (cur && isOpt(cur) && list.some((q) => q.k === cur.parent))));
+    list.forEach((q) => {
+      const b = stepBtn(q, String(qs.indexOf(q) + 1), answered.has(q.k), false); if (q.k === justDone) b.classList.add('new'); items.push(b);
+      X.filter((x) => x.parent === q.k).forEach((x) => { const sb = stepBtn(x, '+', !!x.show(), true); if (!answered.has(q.k)) sb.querySelector('button').disabled = true; if (x.k === justDone) sb.classList.add('new'); if (q.k === fresh) sb.classList.add('fresh'); items.push(sb); });
+    });
+  });
+  const ready = qs.every((q) => answered.has(q.k));
+  if (mode === 'manage') { const back = stepBtn({ l: '← Back to dashboard', show: () => '' }, '⌂', false, false); back.querySelector('button').disabled = false; back.querySelector('button').onclick = finish; items.unshift(back); thread.replaceChildren(...items); justDone = fresh = ''; return; }
+  items.push(head(3, 'Review & submit', sent, ready && !cur));
+  const sr = stepBtn({ l: 'Review and send', show: () => (sent ? 'Sent for review' : '') }, '3', sent, false); sr.classList.add('sendrow'); sr.querySelector('button').disabled = true; if (ready && !cur && !sent) sr.querySelector('button').classList.add('now'); items.push(sr);
+  thread.replaceChildren(...items); justDone = fresh = '';
+  if (matchMedia('(min-width:901px)').matches) requestAnimationFrame(() => thread.querySelector('button.now')?.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }));
+}
+const swap = (fn) => {   // the card slides; old browsers, reduced motion, or a tab that is not drawing (backgrounded) just switch
+  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion:reduce)').matches) return fn();
+  let ran = false; const run = () => { if (!ran) { ran = true; fn(); } };
+  document.startViewTransition(run).ready.catch(() => {}); setTimeout(run, 400);   // a quick second tap skips the first transition: not an error
+};
+function ask(q) {
+  document.body.classList.remove('peek', 'pv', 'drawer');   // phones: a new question brings the composer back up (and closes the step drawer)
+  cur = q; view = ''; viewTrek = ''; live();
+  const qs = asked(), qc = el('section', 'qcard'), sub = typeof q.s === 'function' ? q.s() : q.s;
+  if (note) { qc.append(el('p', 'info', note)); note = ''; }
+  const inStage = qs.filter((x) => (x.g || 'pkg') === (q.g || 'pkg'));   // count within the stage: 'Trek package · step 2 of 7'
+  const stage = isOpt(q) ? 'Optional' : (q.g === 'biz' ? 'Company details' : 'Trek package') + ` · step ${inStage.indexOf(q) + 1} of ${inStage.length}`;
+  qc.append(el('p', 'stepl', stage), el('h1', 'q', q.q())); if (sub) qc.append(el('p', 'hint2', sub));
+  box = qc; swap(() => { prog(); steps(); dock.replaceChildren(qc); }); scrollTo({ top: 0 });
+  q.ui((v) => {
+    if (q.k !== 'trek' && !['dates', 'price', 'included'].includes(q.k)) a[q.k] = v;
+    const first = !answered.has(q.k);
+    if (q.after && first) note = q.after();
+    answered.add(q.k); keep(); box = null; live(); justDone = q.k; if (first && X.some((x) => x.parent === q.k)) fresh = q.k;
+    if (mode === 'manage') { dirty = true; const nx2 = flow().find((x) => !answered.has(x.k)); return nx2 && editing === 'new' ? ask(nx2) : hub(); }
+    const nx = flow().find((x) => !answered.has(x.k));   // the next unanswered step (optional ones included); none left means the page is ready
+    if (nx && q.g === 'biz' && (nx.g || 'pkg') === 'pkg' && !note) note = '✓ Company done. Now your trek.';
+    nx ? ask(nx) : make();
+  });
+}
+function redo(q) {   // tap a done step to change it
+  if (q.k === 'trek' && mode === 'manage') return;   // a trek's page stays that trek: copy it to make another
+  if (q.k === 'trek') { if (confirm('Pick another trek? Your answers after the trek will be asked again.')) { if (!API) { Object.assign(a, structuredClone(blank)); Q.concat(X).forEach((x) => (x.g || 'pkg') !== 'biz' && x.parent !== 'name' && answered.delete(x.k)); keep(); } location.reload(); } return; }   // no server: the company answers stay (as in loadPkg), the trek's go
+  ask(q);
+}
+
+// the live page on the right: the real trek page, filled with the answers so far
+const fr = $('#live');
+let view = '', viewTrek = '';   // view: '' follows the step; 'co' or 'trek' after a tap inside the preview (viewTrek: which trek)
+const showCo = () => !(viewTrek || a.trek) || (view ? view === 'co' : !!cur && (cur.g === 'biz' || (isOpt(cur) && cur.parent === 'name')));
+const LOADED = Date.now();   // so the preview never comes from an old browser cache
+function live(p = pkg()) {
+  document.body.classList.add('has-trek'); $('#ph0').hidden = true;
+  const co = showCo(), tk = (view === 'trek' && viewTrek) || a.trek, src = (co ? '/operators/preview/company/' : tk.startsWith('x-') ? '/operators/preview/custom/' : `/operators/preview/${tk}/`) + '?v=' + LOADED;   // a described trip: the custom-trip page, filled live
+  const o = profile(); o.packages = o.packages.map((x) => (x.trek === p.trek ? p : x));
+  if (!co && tk !== p.trek) p = o.packages.find((x) => x.trek === tk) || p;   // a trek tapped in the preview: its own package
+  else if (!p.trek) p = o.packages.find((x) => !x.hidden) || p;   // dashboard: the company page leads with the first trek
+  const send = () => fr.contentWindow?.postMessage({ type: 'tq-preview', name: o.name, registered: o.registered || '', logo: o.logo || '', phone: o.contact.phone, person: o.contact.person || '', address: o.contact.address || '',
+    city: o.city || '', about: o.about || '', look: o.look, links: o.links, blocks: o.blocks, since: o.since, languages: o.languages, gallery: o.gallery, video: o.video, faqs: o.faqs, team: o.team, cover: o.look.cover, pkg: p, treks: o.packages.filter((x) => x.trek && !x.hidden).length, cards: o.packages.filter((x) => x.trek && !x.hidden).map((x) => ({ trek: x.trek, title: x.title, price: x.price, currency: x.currency, custom: x.custom || null, full: !!x.full, photo: (x.photos || [])[0] || '' })), asked: mode === 'manage' ? Q.map((q) => q.k) : [...answered, ...(peeking ? [peeking] : [])], typing: peeking ? String(a[peeking]) : '', final: mode === 'manage' || document.body.classList.contains('fin') }, location.origin);
+  if (fr.dataset.src !== src) { fr.dataset.src = src; fr.onload = send; fr.src = src; } else send();
+  const ph = fr.parentElement; ph.classList.remove('pulse'); void ph.offsetWidth; ph.classList.add('pulse');   // a soft ring: 'your page just changed'
+}
+addEventListener('message', (e) => {   // taps inside the preview: a trek card opens its page, back returns to the company page
+  if (e.origin !== location.origin || e.source !== fr.contentWindow || e.data?.type !== 'tq-nav') return;
+  if (e.data.to === 'trek' && /^[a-z0-9-]{1,60}$/.test(e.data.trek || '')) { view = 'trek'; viewTrek = e.data.trek; } else { view = 'co'; viewTrek = ''; }
+  live();
+});
+// Phone / Computer: the computer view draws the page 1280px wide and scales it down to fit the frame
+const fit = () => { const desk = document.body.classList.contains('desk'), box = fr.parentElement, s = box.clientWidth / 1280;
+  Object.assign(fr.style, desk ? { width: '1280px', height: box.clientHeight / s + 'px', transform: `scale(${s})` } : { width: '', height: '', transform: '' }); };
+document.querySelectorAll('.pvd button').forEach((b) => (b.onclick = () => {
+  document.body.classList.toggle('desk', b.dataset.d === 'desk'); document.querySelectorAll('.pvd button').forEach((x) => x.classList.toggle('on', x === b)); fit(); }));
+new ResizeObserver(fit).observe(fr.parentElement);
+$('#pvbtn').onclick = () => document.body.classList.add('pv');
+$('#grab').onclick = $('#eye').onclick = () => { const b = document.body, show = !b.matches('.peek,.pv'); b.classList.remove('pv'); b.classList.toggle('peek', show); };   // phones: tuck the composer away to see the whole page
+new ResizeObserver(() => document.documentElement.style.setProperty('--sheet', $('main').offsetHeight + 'px')).observe($('main'));   // phones: how tall the question sheet is
+const drawer = (on) => { document.body.classList.toggle('drawer', on); $('#mnu').setAttribute('aria-expanded', on); };   // phones: the steps slide in from the left
+$('#mnu').onclick = () => drawer(!document.body.classList.contains('drawer'));
+addEventListener('click', (e) => { if (document.body.classList.contains('drawer') && !e.target.closest('#steps,.acct,#mnu')) drawer(false); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('drawer')) drawer(false); });
+if (window.visualViewport) { const kb = () => document.documentElement.style.setProperty('--kb', Math.max(0, innerHeight - visualViewport.height - visualViewport.offsetTop) + 'px'); visualViewport.addEventListener('resize', kb); visualViewport.addEventListener('scroll', kb); }   // iPhone: keep the composer above the keyboard
+$('#pvx').onclick = () => document.body.classList.remove('pv');
+
+// making the page: Treqz's trek facts plus the answers
+function pkg() {
+  const i = TI[a.trek] || {};
+  return { trek: a.trek, ...(byOp() ? { custom: a.custom } : {}), title: byOp() ? a.custom.name : i.title || trek()?.name + ' Trek', from: i.from || '', price: a.price, currency: cur$(), ask: !a.price, dates: a.dates, included: [...a.included, ...a.stay],
+           excluded: ITEMS.map((x) => x[0]).filter((t) => !a.included.includes(t) && ['Transport', 'Porter or mule', 'Taxes'].includes(t)),
+           highlights: i.highlights || [], cancellation: a.cancellation, pickup: a.pickup, drop: a.drop, group: a.group, minAge: a.minAge, fitness: a.fitness, know: [a.know, a.docs.length && 'Bring: ' + a.docs.join(', ') + '.'].filter(Boolean).join(' '), options: a.options, addons: a.addons, plan: a.plan, photos: a.photos };
+}
+function profile() {
+  const p = pkg(), base = old || {}, region = byOp() ? '' : trek()?.region || '';
+  const packages = mode === 'manage' ? merged() : (base.packages || []).filter((x) => x.trek !== p.trek).concat(p);
+  return { ...base, slug: slug || base.slug || slugify(a.name), name: a.name || base.name, registered: a.registered, city: a.city || base.city, logo: a.logo, about: a.about, look: a.look, links: a.links, blocks: a.blocks, ownPhotos: own, since: a.since, languages: a.languages, gallery: a.gallery, video: a.video, faqs: a.faqs, team: a.team, region: base.region || region,
+           regions: [...new Set([...(base.regions || []), region].filter(Boolean))], country: a.country, contact: { ...(base.contact || {}), phone: phone(a.phone) || base.contact?.phone }, packages };
+}
+const tidied = {};
+async function polish(p) {   // AI step: the operator's own note becomes fields. Treqz's trail facts are never sent. If AI is off or busy, the note stays as written.
+  if (!p.know || !API) return p;
+  try {
+    let t = tidied[p.know];   // one AI call per note, even when the page is made again after an optional step
+    if (!t) { const r = await fetch(AI, { method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body: JSON.stringify({ trek: p.trek, note: p.know, currency: p.currency }) }); t = r.ok ? await r.json() : {}; if (r.ok) tidied[p.know] = t; }
+    if (!t.know && !t.pickup && !t.addons?.length && !t.group) return p;
+    return { ...p, pickup: p.pickup || t.pickup || '', drop: p.drop || t.drop || '', group: p.group || (t.group > 0 ? t.group : null), minAge: p.minAge || (t.minAge > 0 ? t.minAge : null),
+             fitness: p.fitness || t.fitness || '', addons: p.addons.length ? p.addons : (t.addons || []).filter((x) => x.label).slice(0, 10), know: t.know || '' };   // what the operator set in a step wins
+  } catch { return p; }
+}
+async function make() {
+  cur = null; prog(); steps();
+  const ring = el('div', 'spin'), list = el('ul', 'steps'), box = el('div', 'make');   // local box: not the question card
+  const S = ['Adding your trek', 'Reading your notes'];
+  S.forEach((t) => list.append(el('li', '', t)));
+  box.append(el('p', 'stepl', 'Review & submit'), ring, el('h1', 'q', 'Making your page…'), list); swap(() => dock.replaceChildren(box));
+  const done = polish(pkg());
+  for (let i = 0; i < S.length; i++) { list.children[i].className = 'on'; await wait(600); list.children[i].className = 'ok'; }
+  const p = await done; await wait(250);
+  show(p);
+}
+function show(p) {
+  document.body.classList.add('fin');   // the page is complete: the preview shows the Treqz footer now
+  live(p);
+  const o = profile(); o.packages = o.packages.map((x) => (x.trek === p.trek ? p : x));
+  const card2 = el('section', 'ready'), bar = el('div', 'bar'), send = el('button', 'go', 'Send for review →'), see = el('button', 'go sec see', '👁 See my page');
+  send.type = see.type = 'button'; send.onclick = () => submit(o, send); see.onclick = () => document.body.classList.add('pv');
+  const more = el('p', 'hint', '');   // optional steps are asked in the flow now: nothing to explain
+  bar.append(send, see);
+  card2.append(el('p', 'stepl', 'Review & submit'), el('h2', '', 'Your page is ready ✨'), el('p', '', 'Check it, then send.'), more, bar);
+  document.body.classList.add('fin');   // first: the step list now shows the optional + steps
+  swap(() => { steps(); dock.replaceChildren(card2); });
+  if (matchMedia('(max-width:900px)').matches) { dock.after(thread); document.body.classList.add('pv'); }   // phone: the step list goes under the card; show the page straight away
+}
+async function submit(o, sendBtn) {   // not "btn": that name is the button helper
+  sendBtn.disabled = true; sendBtn.textContent = 'Sending…';
+  try {
+    const first = !slug && !old?.slug, stem = (o.slug ||= 'trips-' + Math.random().toString(36).slice(2, 8)).slice(0, 37);   // a name with no Latin letters ('हिमालय ट्रेक्स') still gets an address
+    if (!API) {   // no server: the finished page goes to Treqz by email (Operators.gs); Treqz checks it and publishes it. Plain-text body: no CORS preflight, which Apps Script cannot answer
+      const r = await fetch(window.TQ_SEND, { method: 'POST', body: JSON.stringify({ kind: 'submit', profile: o }) }), d = await r.json().catch(() => ({}));
+      if (!d.ok) throw new Error('not sent');
+      try { localStorage.removeItem(DRAFT); } catch {}
+      const s = el('section', 'sent'), tk = el('div', 'tick', '✓'); s.append(tk, el('h2', '', 'Sent to Treqz'), el('p', '', 'We check your page and WhatsApp you when it is live.'));
+      tk.classList.add('tickbig'); document.body.classList.remove('pv'); dirty = false;
+      swap(() => { dock.replaceChildren(s); steps(); thread.querySelectorAll('button').forEach((b) => (b.disabled = true)); }); $('#prog').style.width = '100%';
+      return;
+    }
+    let r, d;
+    for (let n = 2; n < 10; n++) {   // first send only: another company already has this name's address, so take the next free one ('alpine-treks-2')
+      r = await fetch(API, { method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body: JSON.stringify({ profile: o }) }); d = await r.json().catch(() => ({}));
+      if (!(first && r.status === 409 && /taken/.test(d.error || ''))) break;
+      o.slug = stem + '-' + n;
+    }
+    if (!r.ok) { sendBtn.disabled = false; sendBtn.textContent = 'Send for review →'; return alert(d.error || 'Could not save. Please try again.'); }
+    const s = el('section', 'sent'), tk = el('div', 'tick', '✓'); s.append(tk, el('h2', '', 'Sent for review'), el('p', '', 'We email you when it is live.'));
+    tk.classList.add('tickbig'); document.body.classList.remove('pv');
+    const dash = btn('go', 'Go to my dashboard →', () => { old = o; slug = d.slug || o.slug; pk = o.packages; status = d.status === 'approved' ? 'live' : 'wait'; dirty = false; start(); }); s.append(dash);
+    swap(() => { dock.replaceChildren(s); steps(); thread.querySelectorAll('button').forEach((b) => (b.disabled = true)); }); $('#prog').style.width = '100%';
+  } catch { sendBtn.disabled = false; sendBtn.textContent = 'Send for review →'; alert('Could not reach Treqz right now. Please try again in a while.'); }
+}
+
+// ---------- manage screen (returning operators): Linktree-style blocks, treks, look; edits stay in one draft until Save changes ----------
+let mode = 'create', pk = [], editing = '', status = '', dirty = false, tab = 'page', flash = '', fixNote = '', wasLive = false;   // fixNote: what Treqz asked to change (a page sent back)
+const PKG_KEYS = ['trek', 'dates', 'price', 'included', 'cancellation', 'pickup', 'know', 'plan', 'photos', 'options', 'addons', 'stay', 'drop', 'group'];
+const blank = { trek: '', custom: null, currency: '', dates: [], price: null, included: [], stay: [], cancellation: '', pickup: '', drop: '', group: null, minAge: null, fitness: '', know: '', docs: [], options: [], addons: [], plan: [], photos: [] };
+function merged() {   // every package, with the one being edited taken from the answers
+  const list = pk.map((x) => (x.trek === a.trek ? { ...x, ...pkg(), title: x.title || pkg().title, highlights: x.highlights?.length ? x.highlights : pkg().highlights, full: x.full, hidden: x.hidden } : x));
+  if (a.trek && !pk.some((x) => x.trek === a.trek)) list.push(pkg());
+  return list;
+}
+function loadPkg(x) {   // a saved package back into the answers, to edit it with the same steps
+  const names = ITEMS.map((i) => i[0]), inc = (x.included || []).map((i) => (i === 'GST' ? 'Taxes' : i));   // older saves said GST
+  Object.assign(a, structuredClone(blank), { trek: x.trek, custom: x.custom || null, currency: x.currency || '', dates: x.dates || [], price: x.price || null, included: inc.filter((i) => names.includes(i)), stay: inc.filter((i) => !names.includes(i)),
+    cancellation: x.cancellation || '', pickup: x.pickup || '', drop: x.drop || '', group: x.group || null, minAge: x.minAge || null, fitness: x.fitness || '', know: x.know || '',
+    options: x.options || [], addons: x.addons || [], plan: x.plan || [], photos: x.photos || [] });
+  Q.concat(X).forEach((q) => (q.g || 'pkg') !== 'biz' && q.parent !== 'name' && answered.delete(q.k));
+  Q.filter((q) => !q.g).forEach((q) => answered.add(q.k)); X.filter((q) => q.parent !== 'name' && q.show()).forEach((q) => answered.add(q.k));
+}
+function commit() { if (a.trek) pk = merged(); Object.assign(a, structuredClone(blank)); }
+function finish() { commit(); editing = ''; cur = null; manage(tab); }   // 'Done, back to dashboard'
+function hub() {   // while editing a trek or the company: what is open, and the way back
+  cur = null; prog(); steps(); live();
+  const c = el('section', 'ready'), t = editing === 'company' ? 'Company details' : byOp()?.name || TI[a.trek]?.title || 'Your trip';
+  c.append(el('p', 'stepl', 'Editing'), el('h2', '', t), el('p', '', 'Tap a step to change it.'), btn('go', 'Done, back to dashboard', finish));
+  swap(() => dock.replaceChildren(c));
+  if (matchMedia('(max-width:900px)').matches) { document.body.classList.add('fin'); dock.after(thread); }
+}
+const toggle = (on, label, fn) => { const b = btn('tg', '', () => { const v = b.getAttribute('aria-checked') !== 'true'; b.setAttribute('aria-checked', v); fn(v); }); b.setAttribute('role', 'switch'); b.setAttribute('aria-checked', on); b.setAttribute('aria-label', label); return b; };
+function reorderable(list, rowsEl, rerender) {   // drag to reorder (shortcut: no reorder on phones, where drag does not work; bring back arrows if operators ask)
+  [...rowsEl.children].forEach((row, i) => {
+    row.draggable = true;
+    row.ondragstart = (e) => { e.dataTransfer.setData('text/plain', i); row.classList.add('drag'); };
+    row.ondragend = () => row.classList.remove('drag');
+    row.ondragover = (e) => { e.preventDefault(); row.classList.add('over'); }; row.ondragleave = () => row.classList.remove('over');
+    row.ondrop = (e) => { e.preventDefault(); const from = +e.dataTransfer.getData('text/plain'); if (from === i) return; list.splice(i, 0, list.splice(from, 1)[0]); dirty = true; rerender(); };
+  });
+}
+const NAVI = {"page": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18M9 21V9\"/></svg>", "treks": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m8 3 4 8 5-5 5 15H2L8 3z\"/></svg>", "look": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 3a9 9 0 0 0 0 18z\" fill=\"currentColor\"/></svg>", "share": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13\"/></svg>"};   // the dashboard sections' line icons (fixed markup, no user text)
+function manage(t = 'page') {
+  tab = t; mode = 'manage'; cur = null; document.body.classList.remove('fin'); $('.top').after(dock); $('nav').insertBefore(thread, $('.navf'));
+  const pillT = dirty ? 'Unsaved changes' : status === 'wait' ? 'Waiting for review' : status === 'fix' ? 'Changes needed' : status === 'live' ? 'Live' : 'Saved';
+  const pl = el('span', 'pill' + (dirty ? ' dirty' : status === 'wait' ? ' wait' : status === 'fix' ? ' fix' : ''), pillT);
+  const save = btn('go', dirty ? 'Save changes' : status === 'fix' ? 'Send again' : 'Saved', saveAll); save.disabled = !dirty && status !== 'fix';
+  const acts = el('div', 'mgacts'); if (status === 'live' || wasLive) { const v = el('a', 'go sec', 'View my page ↗'); v.href = `/operators/${slug}/`; v.target = '_blank'; v.rel = 'noopener'; acts.append(v); } acts.append(save);
+  const hd = el('div', 'mghead'), ht = el('div'); ht.append(el('p', 'stepl', 'Your page'), el('h1', 'q', a.name || 'Your company'), pl); hd.append(ht, acts);
+  const tabs = el('div', 'tabs'); [['page', 'Page'], ['treks', 'Treks'], ['look', 'Look'], ['share', 'Share']].forEach(([k, n]) => { const b = btn(k === t ? 'on' : '', n, () => manage(k)); b.setAttribute('aria-selected', k === t); tabs.append(b); }); tabs.setAttribute('role', 'tablist');
+  const fx = el('div', 'fixnote'); if (status === 'fix' && fixNote) fx.append(el('b', '', 'Treqz asked for a change'), el('p', '', fixNote), el('small', '', 'Fix it below, then press Send again.' + (wasLive ? ' Your page stays live as it was until then.' : '')));
+  const panel = el('div'), wrap = el('section', 'mg'); wrap.append(linkBar(), hd, ...(fx.childNodes.length ? [fx] : []), ...(flash ? [el('p', 'info', flash)] : []), tabs, panel); flash = '';
+  // the step list: this screen's tabs
+  thread.replaceChildren(...[['page', 'Page', 'Blocks and links'], ['treks', 'Treks', pk.length + (pk.length > 1 ? ' treks' : ' trek')], ['look', 'Look', 'Colours, buttons, cover'], ['share', 'Share', 'Link, QR poster, taps']].map(([k, n, sm]) => { const li = stepBtn({ l: n, show: () => sm }, '·', true, false); const b = li.querySelector('button'); b.disabled = false; b.className = k === t ? 'now' : 'ok'; b.querySelector('i').innerHTML = NAVI[k]; b.onclick = () => manage(k); return li; }));
+  $('#stepn').textContent = pillT; $('#prog').style.width = '100%';
+  who(); crumb(a.name || 'Your page', { page: 'Page', treks: 'Treks', look: 'Look', share: 'Share' }[t]); $('#tacts').replaceChildren(pl, acts);
+  ({ page: pagePanel, treks: treksPanel, look: lookPanel, share: sharePanel })[t](panel);
+  // header and tabs stay put: on a tab change or a toggle only the content redraws (no slide), at the same scroll position
+  const was = dock.querySelector('.mg'), mainEl = $('main'), sc = mainEl.scrollTop; wrap.dataset.tab = t;
+  if (was) { if (was.dataset.tab !== t) panel.classList.add('tabin'); if (sc) panel.style.minHeight = was.lastElementChild.offsetHeight + 'px';   // scrolled down: a shorter tab must not pull the tabs up
+    dock.replaceChildren(wrap); mainEl.scrollTop = sc; }
+  else swap(() => dock.replaceChildren(wrap));
+  view = 'co'; viewTrek = ''; live();
+}
+function pagePanel(panel) {
+  const co = el('div', 'blk'), ct = el('span'); ct.append(el('b', '', 'Company details'), el('small', '', [a.name, a.city, '+' + phone(a.phone)].filter(Boolean).join(' · ')));
+  co.append(el('span', 'handle', '🏷️'), ct, btn('linkb2', 'Edit', () => { editing = 'company'; hub(); }));
+  const rows = el('div'), NAMES = { links: ['Links', () => a.links.filter((l) => !l.off).length + ' shown'], about: ['About', () => a.about ? a.about.slice(0, 50) : 'Not written yet'], treks: ['Treks', () => pk.filter((x) => !x.hidden).length + ' shown'],
+    gallery: ['Photos', () => (a.gallery.length ? a.gallery.length + ' photos' : 'No photos yet')], video: ['Video', () => (a.video ? 'YouTube video added' : 'No video yet')],
+    faqs: ['Questions', () => (a.faqs.length ? a.faqs.length + ' questions' : 'None yet')], team: ['Our team', () => (a.team.length ? a.team.map((m) => m.name).join(', ') : 'Nobody added yet')] };
+  const EDIT = { gallery: galleryUi, video: videoUi, faqs: faqsUi, team: teamUi };
+  const openEd = (k) => { const p2 = el('div'); panel.replaceChildren(el('p', 'stepl', NAMES[k][0]), p2); box = p2; EDIT[k]((v) => { a[k] = v; box = null; dirty = true; manage('page'); }); live(); };
+  const rerender = () => manage('page');
+  a.blocks.forEach((b, i) => {
+    const row = el('div', 'blk'), tt = el('span'), acts = el('span', 'bacts'); tt.append(el('b', '', NAMES[b.type][0]), el('small', '', NAMES[b.type][1]()));
+    if (b.type === 'links') acts.append(btn('linkb2', 'Edit', () => { const p2 = el('div'); panel.replaceChildren(p2); box = p2; linksUi((v) => { const off = new Set(a.links.filter((l) => l.off).map((l) => l.url)); a.links = v.map((l) => (off.has(l.url) ? { ...l, off: true } : l)); box = null; dirty = true; manage('page'); }); }));
+    if (EDIT[b.type]) acts.append(btn('linkb2', 'Edit', () => openEd(b.type)));
+    if (b.type === 'about') acts.append(btn('linkb2', 'Edit', () => { editing = 'company'; ask(X.find((x) => x.k === 'about')); }));
+    acts.append(b.type === 'treks' ? el('small', '', 'Always on') : toggle(b.on, 'Show ' + NAMES[b.type][0], (v) => { b.on = v; dirty = true; manage('page'); }));
+    row.append(el('span', 'handle', '☰'), tt, acts); rows.append(row);
+    if (b.type === 'links' && a.links.length) {
+      const sub = el('div', 'sublist'), rr = () => manage('page');
+      a.links.forEach((l, j) => { const lr = el('div', 'blk'), lt = el('span'), la = el('span', 'bacts'); lt.append(el('b', '', LT.find((x) => x[0] === l.type)?.[1] || l.type), el('small', '', l.url));
+        la.append(toggle(!l.off, 'Show this link', (v) => { if (v) delete l.off; else l.off = true; dirty = true; manage('page'); })); lr.append(el('span', 'handle', '☰'), lt, la); sub.append(lr); });
+      reorderable(a.links, sub, rr); rows.append(sub);
+    }
+  });
+  // drag works on the block rows only (sub-lists are separate)
+  const blockRows = [...rows.children].filter((x) => !x.classList.contains('sublist'));
+  blockRows.forEach((row, i) => { row.draggable = true; row.ondragstart = (e) => { e.dataTransfer.setData('text/plain', i); row.classList.add('drag'); }; row.ondragend = () => row.classList.remove('drag');
+    row.ondragover = (e) => { e.preventDefault(); row.classList.add('over'); }; row.ondragleave = () => row.classList.remove('over');
+    row.ondrop = (e) => { e.preventDefault(); const from = +e.dataTransfer.getData('text/plain'); if (from !== i) { a.blocks.splice(i, 0, a.blocks.splice(from, 1)[0]); dirty = true; rerender(); } }; });
+  panel.append(co, el('p', 'stepl', 'Blocks'), rows);
+}
+function treksPanel(panel) {
+  pk.forEach((x, i) => {
+    const t = treks.find((tr) => tr.id === x.trek), c = el('div', 'tcard'), im = el('img'), body = el('div'), acts = el('div', 'bacts'), name = el('b', '', x.title || x.custom?.name || t?.name || x.trek);
+    im.alt = ''; im.onerror = () => im.replaceWith(el('span', 'tph', name.textContent.trim()[0] || '·'));
+    if (x.photos?.[0] || t) im.src = x.photos?.[0] || `/img/photo/${x.trek}.webp`; else queueMicrotask(im.onerror);   // own trip, no photo yet: the tile, without a request that would 404
+    if (x.full) name.append(el('span', 'badge', 'Sold out')); if (x.hidden) name.append(el('span', 'badge h', 'Hidden'));
+    body.append(name, el('small', '', [x.price ? money(x.price, x.currency || country()[3]) : 'Ask for price', x.dates?.length ? x.dates.length + (x.dates.length > 1 ? ' dates' : ' date') : 'No dates'].join(' · ')));
+    acts.append(btn('linkb2', 'Edit', () => { editing = x.trek; loadPkg(x); hub(); }),
+      btn('linkb2', x.full ? 'Mark open' : 'Mark sold out', () => { x.full = !x.full; dirty = true; manage('treks'); }),
+      btn('linkb2', x.hidden ? 'Show' : 'Hide', () => { x.hidden = !x.hidden; dirty = true; manage('treks'); }),
+      btn('linkb2', 'Copy to another trek', () => copyTrek(x)),
+      btn('linkb2', 'Remove', () => { if (pk.length < 2) return alert('Your page needs at least one trek. You can hide it instead.'); if (confirm(`Remove ${x.title || x.custom?.name || x.trek} from your page?`)) { pk.splice(i, 1); dirty = true; manage('treks'); } }));
+    body.append(acts); c.append(im, body); panel.append(c);
+  });
+  panel.append(btn('addrow', '+ Add a trek', () => { editing = 'new'; Object.assign(a, structuredClone(blank)); Q.concat(X).forEach((q) => (q.g || 'pkg') !== 'biz' && q.parent !== 'name' && answered.delete(q.k)); ask(Q.find((q) => q.k === 'trek')); }));
+}
+function copyTrek(x) {   // same price, inclusions and rules on another trek; that trek's own facts and days come from Treqz
+  const p2 = el('div'); dock.querySelector('.mg > div:last-child').replaceChildren(p2); box = p2;
+  p2.append(el('h2', 'q', 'Copy to which trek?'), el('p', 'hint2', 'Price and rules are copied.'));
+  trekUi(() => {
+    const id = a.trek; box = null;
+    if (pk.some((y) => y.trek === id)) { alert('That trek is already on your page.'); a.trek = ''; return manage('treks'); }
+    const i = TI[id] || {}; pk.push({ ...structuredClone(x), trek: id, title: i.title || '', from: i.from || '', highlights: i.highlights || [], plan: [], photos: [], dates: [], full: false, hidden: false });
+    editing = id; loadPkg(pk.at(-1)); dirty = true; hub();
+  });
+}
+function lookPanel(panel) {
+  const p2 = el('div'); panel.append(p2); box = p2;
+  lookUi((v) => { a.look = v; box = null; dirty = true; manage('look'); });
+}
+// ---------- sharing: their link everywhere (Instagram bio, WhatsApp, a printed QR) ----------
+const shortUrl = () => `https://treqz.com/o/${slug}`;
+const accentNow = () => (a.look.theme === 'custom' && a.look.color ? readable(a.look.color) : (TH.find((x) => x[0] === a.look.theme) || TH[0])[2]);
+async function copy(text, b) { try { await navigator.clipboard.writeText(text); const t = b.textContent; b.textContent = '✓ Copied'; setTimeout(() => (b.textContent = t), 1500); } catch { prompt('Copy your link:', text); } }
+function linkBar() {
+  const bar = el('div', 'linkbar'), u = el('span', 'u', '🔗 ' + shortUrl().replace('https://', ''));
+  if (status !== 'live') u.append(el('small', '', 'Works after approval'));
+  const c = btn('go sec', 'Copy', () => copy(shortUrl(), c)), sh = btn('go', 'Share', () => (navigator.share ? navigator.share({ title: a.name, text: `${a.name}: our treks`, url: shortUrl() }).catch(() => {}) : copy(shortUrl(), sh)));
+  bar.append(u, c, sh); return bar;
+}
+let qrLib;
+const loadQr = () => (qrLib ||= new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js'; sc.onload = () => ok(window.qrcode); sc.onerror = no; document.head.append(sc); }));
+async function poster(withText) {   // a print-ready poster (or just the code) in their colour; drawn on this phone, nothing is sent anywhere
+  const qrcode = await loadQr(), q = qrcode(0, 'M'); q.addData(shortUrl()); q.make();
+  const n = q.getModuleCount(), W = withText ? 1080 : 720, H = withText ? 1350 : 720, size = withText ? 560 : 640, cell = Math.floor(size / (n + 8)), qs = cell * (n + 8);
+  const c = el('canvas'), g = c.getContext('2d'); c.width = W; c.height = H; g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+  const qx = (W - qs) / 2, qy = withText ? 430 : (H - qs) / 2;
+  if (withText) {
+    g.fillStyle = accentNow(); g.fillRect(0, 0, W, 640);
+    g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = "600 34px 'Google Sans Flex', system-ui, sans-serif"; g.fillText('TREKS WITH', W / 2, 150);
+    let fs = 84; g.font = `700 ${fs}px 'Google Sans Flex', system-ui, sans-serif`; while (g.measureText(a.name).width > W - 120 && fs > 40) g.font = `700 ${(fs -= 4)}px 'Google Sans Flex', system-ui, sans-serif`;
+    g.fillText(a.name, W / 2, 250);
+    g.fillStyle = '#fff'; g.beginPath(); g.roundRect(qx - 24, qy - 24, qs + 48, qs + 48, 32); g.fill(); g.strokeStyle = '#eaecf0'; g.lineWidth = 2; g.stroke();
+  }
+  g.fillStyle = '#101828'; for (let r0 = 0; r0 < n; r0++) for (let c0 = 0; c0 < n; c0++) if (q.isDark(r0, c0)) g.fillRect(qx + (c0 + 4) * cell, qy + (r0 + 4) * cell, cell, cell);
+  if (withText) {
+    g.textAlign = 'center'; g.fillStyle = '#101828'; g.font = "600 44px 'Google Sans Flex', system-ui, sans-serif"; g.fillText('Scan to see our treks', W / 2, qy + qs + 110);
+    g.fillStyle = '#475467'; g.font = "400 34px 'Google Sans Flex', system-ui, sans-serif"; g.fillText(shortUrl().replace('https://', ''), W / 2, qy + qs + 165);
+    g.font = "400 26px 'Google Sans Flex', system-ui, sans-serif"; g.fillText('Free trek page on Treqz', W / 2, H - 50);
+  }
+  return c;
+}
+const download = (canvas, name) => canvas.toBlob((b) => { const u = URL.createObjectURL(b), l = el('a'); l.href = u; l.download = name; document.body.append(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000); });
+function sharePanel(panel) {
+  const base = slug || 'my-page';
+  // QR poster
+  const pv = el('div', 'poster'), img = el('img'), side = el('div', 'bar'); img.alt = 'Your QR poster';
+  side.append(el('b', '', 'QR poster'), el('p', 'hint', 'Print for your shop or jeep.'),
+    btn('go', '⬇ Download poster', async () => download(await poster(true), `${base}-qr-poster.png`)),
+    btn('go sec', '⬇ Download QR code only', async () => download(await poster(false), `${base}-qr.png`)));
+  pv.append(img, side);
+  poster(true).then((c) => (img.src = c.toDataURL('image/png'))).catch(() => { img.replaceWith(el('p', 'err', 'The QR code could not load. Check your internet and open this tab again.')); });
+  // WhatsApp + Instagram
+  const msg = `Namaste! See our treks, prices and dates here: ${shortUrl()}`;
+  const wa = el('a', 'go', '💬 Share on WhatsApp'); wa.href = 'https://wa.me/?text=' + encodeURIComponent(msg); wa.target = '_blank'; wa.rel = 'noopener'; wa.style.cssText = 'display:inline-flex;align-items:center;text-decoration:none';
+  const ig = el('div', 'chipg'), igc = btn('chip', 'Copy link for Instagram bio', () => copy(shortUrl(), igc));
+  ig.append(el('b', '', 'Instagram bio'), el('p', 'hint', 'Edit profile → Links → paste.'), igc);
+  const was = el('div', 'chipg'); was.append(el('b', '', 'WhatsApp'), wa);
+  // taps
+  const tp = el('div', 'chipg'), tbl = el('div'); tp.append(el('b', '', 'Taps this week and before'), tbl);
+  fetch(API + '?taps=1', { headers: { Authorization: 'Bearer ' + token } }).then((r) => r.json()).then((d) => {
+    const weeks = Object.entries(d.weeks || {}).sort().reverse().slice(0, 6);
+    if (!weeks.length) return tbl.append(el('p', 'hint', status === 'live' ? 'No taps yet. Share your link and check back.' : 'Counts start once your page is live.'));
+    const t = el('table', 'taps'), h = el('tr'); ['Week', 'WhatsApp', 'Call', 'Links'].forEach((x) => h.append(el('th', '', x))); t.append(h);
+    weeks.forEach(([w, c]) => { const tr = el('tr'); [w.replace('-W', ' · week '), c.wa, c.call, c.link].forEach((x) => tr.append(el('td', '', String(x)))); t.append(tr); });
+    tbl.append(t);
+  }).catch(() => tbl.append(el('p', 'hint', 'Could not load the counts right now.')));
+  panel.append(pv, was, ig, tp);
+}
+async function saveAll() {
+  const btn0 = dock.querySelector('.mgacts .go:last-child'); btn0.disabled = true; btn0.textContent = 'Saving…';
+  const o = profile();
+  try {
+    const r = await fetch(API, { method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body: JSON.stringify({ profile: o }) }), d = await r.json().catch(() => ({}));
+    if (!r.ok) { btn0.disabled = false; btn0.textContent = 'Save changes'; return alert(d.error || 'Could not save. Please try again.'); }
+    old = o; dirty = false; status = d.status === 'approved' ? 'live' : 'wait'; fixNote = ''; wasLive ||= d.status === 'approved';
+    flash = d.status === 'approved' ? '✓ Saved' : '✓ Sent for review';
+    manage(tab);
+  } catch { btn0.disabled = false; btn0.textContent = 'Save changes'; alert('Could not reach Treqz right now. Please try again in a while.'); }
+}
+addEventListener('beforeunload', (e) => { if (dirty) e.preventDefault(); });   // unsaved edits: the browser asks before leaving
+
+// start: needs the sign-in from /operators/edit/ (same tab)
+(async () => {
+  try { token = sessionStorage.getItem('tq-op') || ''; } catch {}
+  if (API && !token) return location.replace('/operators/edit/');   // straight to sign-in; it sends them back here
+  if (!API) {   // no server: no sign-in; the answers so far come back from this device
+    document.querySelectorAll('a[href*="signout"]').forEach((x) => x.remove());
+    try { const s = JSON.parse(localStorage.getItem(DRAFT) || 'null'); if (s) { Object.assign(a, s.a); s.answered.forEach((k) => answered.add(k)); own = !!s.own; } } catch {}
+  }
+  [treks, TI] = await Promise.all([fetch('/treks.json').then((r) => r.json()), fetch('/operators/trek-info.json').then((r) => r.json()).catch(() => ({}))]);
+  treks.sort((x, y) => x.name.localeCompare(y.name));
+  if (API) try {
+    const r = await fetch(API + '?mine=1', { headers: { Authorization: 'Bearer ' + token } }), d = await r.json().catch(() => ({}));
+    if (!r.ok && /sign in/i.test(d.error || '')) { try { sessionStorage.removeItem('tq-op'); } catch {} return location.replace('/operators/edit/'); }
+    old = d.draft?.profile || d.approved || null; slug = d.slug || '';
+    status = d.draft?.status === 'pending' ? 'wait' : d.draft?.status === 'rejected' ? 'fix' : d.approved ? 'live' : '';
+    fixNote = d.draft?.status === 'rejected' ? d.draft.reason || '' : ''; wasLive = !!d.approved;
+  } catch {}
+  if (old) {
+    Object.assign(a, { name: old.name || '', phone: old.contact?.phone || '', city: old.city || '', registered: old.registered || '', logo: old.logo || '', about: old.about || '' });
+    a.country = old.country || ([...COUNTRIES].sort((x, y) => y[2].length - x[2].length).find((c) => a.phone.startsWith(c[2]))?.[0]) || 'IN';
+    Q.filter((q) => q.g === 'biz').forEach((q) => answered.add(q.k));   // a saved page went through every company step (skipped ones too): never ask them again
+    if (old.look) a.look = { ...a.look, ...old.look };
+    if (old.links?.length) a.links = old.links;
+    a.blocks = old.blocks || a.blocks; own = !!old.ownPhotos;
+    for (const k of ['since', 'languages', 'gallery', 'video', 'faqs', 'team']) if (old[k] != null) a[k] = structuredClone(old[k]);
+  }
+  if (old?.packages?.length) { pk = structuredClone(old.packages); start(); return; }
+  if (old) note = '';
+  const nx = flow().find((q) => !answered.has(q.k));
+  nx ? ask(nx) : make();   // a draft kept on this device can already be complete
+})();
+function start() { mode = 'manage'; manage('page'); }
+</script>
+</body></html>
