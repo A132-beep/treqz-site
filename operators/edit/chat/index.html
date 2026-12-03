@@ -874,7 +874,7 @@ let cur = null, box = null, note = '', peeking = '', peekT = 0;
 const typing = (v) => { const k = cur?.k; if (!k || typeof a[k] !== 'string') return; clearTimeout(peekT);   // text answers only (name, town, about…): shown in the page as typed, kept only on Continue
   peekT = setTimeout(() => { if (cur?.k !== k) return; const old = a[k]; a[k] = v; peeking = k; live(); a[k] = old; peeking = ''; }, 120); };
 const answered = new Set();
-const DRAFT = 'tq-draft';   // no server: the answers are kept on this device, so a reload or a closed tab loses nothing
+let DRAFT = 'tq-draft';   // no server: the answers are kept on this device (one draft per Google account), so a reload or a closed tab loses nothing
 const keep = () => { if (!API) try { localStorage.setItem(DRAFT, JSON.stringify({ a, answered: [...answered], own })); } catch {} };   // photos can outgrow the browser's space: then only this visit keeps them
 // header bar: where you are; sidebar foot: whose page this is
 const crumb = (...parts) => $('#crumb').replaceChildren(...['Treqz Itinerary', ...parts].filter(Boolean).map((x) => el('span', '', x)));
@@ -1029,7 +1029,8 @@ async function submit(o, sendBtn) {   // not "btn": that name is the button help
   try {
     const first = !slug && !old?.slug, stem = (o.slug ||= 'trips-' + Math.random().toString(36).slice(2, 8)).slice(0, 37);   // a name with no Latin letters ('हिमालय ट्रेक्स') still gets an address
     if (!API) {   // no server: the finished page goes to Treqz by email (Operators.gs); Treqz checks it and publishes it. Plain-text body: no CORS preflight, which Apps Script cannot answer
-      const r = await fetch(window.TQ_SEND, { method: 'POST', body: JSON.stringify({ kind: 'submit', profile: o }) }), d = await r.json().catch(() => ({}));
+      const r = await fetch(window.TQ_SEND, { method: 'POST', body: JSON.stringify({ kind: 'submit', token, profile: o }) }), d = await r.json().catch(() => ({}));
+      if (d.signin) { try { sessionStorage.removeItem('tq-op'); } catch {} dirty = false; return location.replace('/operators/edit/?again' + (location.search.includes('nosrv') ? '&nosrv' : '')); }   // Google's sign-in lasts an hour: sign in again, the draft stays
       if (!d.ok) throw new Error('not sent');
       try { localStorage.removeItem(DRAFT); } catch {}
       const s = el('section', 'sent'), tk = el('div', 'tick', '✓'); s.append(tk, el('h2', '', 'Sent to Treqz'), el('p', '', 'We check your page and WhatsApp you when it is live.'));
@@ -1245,9 +1246,9 @@ addEventListener('beforeunload', (e) => { if (dirty) e.preventDefault(); });   /
 // start: needs the sign-in from /operators/edit/ (same tab)
 (async () => {
   try { token = sessionStorage.getItem('tq-op') || ''; } catch {}
-  if (API && !token) return location.replace('/operators/edit/');   // straight to sign-in; it sends them back here
-  if (!API) {   // no server: no sign-in; the answers so far come back from this device
-    document.querySelectorAll('a[href*="signout"]').forEach((x) => x.remove());
+  if (!token) return location.replace('/operators/edit/' + (API ? '' : location.search));   // straight to sign-in; it sends them back here
+  if (!API) {   // no server: token is Google's sign-in, checked by Operators.gs on Send; the answers so far come back from this device
+    try { DRAFT += ':' + JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).sub; } catch {}   // Google's account id, so two accounts on one phone keep apart
     try { const s = JSON.parse(localStorage.getItem(DRAFT) || 'null'); if (s) { Object.assign(a, s.a); s.answered.forEach((k) => answered.add(k)); own = !!s.own; } } catch {}
   }
   [treks, TI] = await Promise.all([fetch('/treks.json').then((r) => r.json()), fetch('/operators/trek-info.json').then((r) => r.json()).catch(() => ({}))]);

@@ -86,7 +86,7 @@
       <button class="btn" type="submit" id="asub">Sign in</button>
     </form>
     <p class="msg" id="msg" hidden></p>
-    <p class="fine">Every page is checked by Treqz before it goes live. <a href="mailto:hello@treqz.com?subject=Reset%20my%20operator%20password">Forgot password?</a> · <a href="/privacy/">Privacy</a> · <a href="/itinerary-builder/">How it works</a></p>
+    <p class="fine">Every page is checked by Treqz before it goes live. <a href="mailto:hello@treqz.com?subject=Reset%20my%20operator%20password">Forgot password?</a> · <a href="/privacy/">Privacy</a><br>Countries: <a href="https://github.com/mledoze/countries">world-countries</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>) · Towns: <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</p>
   </section>
 </main>
 
@@ -95,11 +95,16 @@
 // Operator sign-in (Google, or email + password through the operator API). A signed-in operator goes straight to the editor:
 // the session token lives only in this tab (sessionStorage 'tq-op'), and /operators/edit/chat/ reads it.
 const API = window.TQ_API;   // set in /operators/api.js
-if (!API) location.replace('/operators/edit/chat/' + location.search);   // no server: no sign-in, straight to the builder
 const CLIENT_ID = '458572792185-07592113so3ojqm0usinq3nv6eebsnbv.apps.googleusercontent.com';   // allowed origins: treqz.com, www.treqz.com, localhost:8001
 const $ = (q) => document.querySelector(q), af = $('#af'), out = new URLSearchParams(location.search).has('signout');
 const say = (t, kind = '') => { const m = $('#msg'); m.hidden = !t; m.textContent = t; m.className = 'msg ' + kind; };
-const signedIn = (token) => { try { sessionStorage.setItem('tq-op', token); } catch {} location.replace('/operators/edit/chat/'); };
+const signedIn = (token) => { try { sessionStorage.setItem('tq-op', token); } catch {} location.replace('/operators/edit/chat/' + (/[?&]nosrv\b/.test(location.search) ? '?nosrv' : '')); };   // ?nosrv: the local test of the no-server mode
+if (!API) {   // no server: Google only (the Google token is checked by Operators.gs when the page is sent); email + password needs the operator API
+  const fp = $('.fine a[href^="mailto"]'); fp.nextSibling.remove(); fp.remove();
+  document.querySelectorAll('.seg, .or, #af').forEach((x) => x.remove());
+  $('#ctitle').textContent = 'Sign in'; $('#csub').textContent = 'Continue with Google to build your itineraries. New here? The same button creates your account.';
+  if (/[?&]again\b/.test(location.search)) say('Please sign in again to send. Your page is saved.');
+}
 
 let mode = 'login';
 document.querySelectorAll('.seg button').forEach((b) => b.onclick = () => {
