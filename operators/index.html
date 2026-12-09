@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Trek Itinerary Builder for Tour Operators | Treqz</title>
+<link rel="canonical" href="https://treqz.com/operators/">
+<script src="/veil.js"></script>
+<meta name="description" content="Build a free itinerary page for every trek or trip you run: day-by-day plan, price, dates, photos and a 3D trail map. Share one link. Clients WhatsApp or call you directly. No commission.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link media="print" onload="this.media='all'" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..700&display=optional">
+<link rel="preload" as="image" href="/img/treqz/tq-op-page.webp">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareApplication","name":"Treqz Itinerary Builder","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://treqz.com/operators/","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"A free itinerary page builder for trek and tour operators, with a 3D trail map for treks in the Treqz atlas."},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is the itinerary builder really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Treqz takes no commission and sells no placement. Bookings and payments stay between you and your client."}},
+{"@type":"Question","name":"Do clients book through Treqz?","acceptedAnswer":{"@type":"Answer","text":"No. Your page shows your WhatsApp and phone number, so clients reach you directly."}},
+{"@type":"Question","name":"Can I list a trip that is not a Himalayan trek?","acceptedAnswer":{"@type":"Answer","text":"Yes. Any country, any trip. Treks in the Treqz atlas also get the 3D trail map and trail facts; other trips get your own day-by-day plan and photos."}},
+{"@type":"Question","name":"How long until my page is live?","acceptedAnswer":{"@type":"Answer","text":"Every page is checked by Treqz before it goes live. If something needs fixing, we send it back with the reason."}}]}]}</script>
+<style>
+  /* same tokens and section builds as the home page (index.html), so this page reads as part of it */
+  :where(img){height:auto}
+  :root{--h2:clamp(34px,4.6vw,66px);--g:#054634;--gd:#022d21;--c:#e5fcc9;--ink:#fff;--mute:rgba(255,255,255,.66);--line:rgba(229,252,201,.18);--pad:clamp(16px,6vw,136px);--f:'Google Sans Flex',system-ui,sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--gd);color:var(--ink);font:400 17px/1.45 var(--f);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  ::selection{background:var(--c);color:var(--g)}
+  :focus-visible{outline:2px solid var(--c);outline-offset:3px}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.035em}
+  .H{font-size:var(--h2);line-height:1.05;color:var(--c)}
+  .pad{padding-inline:var(--pad)}
+  .btn{display:inline-flex;white-space:nowrap;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:99px;background:#fff;color:var(--g);font:600 16px var(--f);border:0;cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1),background .3s}
+  .btn:hover{transform:translateY(-2px) rotate(-2deg)}
+  .btn.c{background:var(--c)}
+  main>section{transform-origin:50% 100%}
+  .trust>img,.cta>img{clip-path:inset(calc((1 - var(--rv,1)) * 22%) calc((1 - var(--rv,1)) * 24%) round calc((1 - var(--rv,1)) * 80px))}
+  /* reveal: headings rise word by word, blocks fade up */
+  .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
+  .w>span{display:inline-block;transform:translateY(105%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+  .in .w>span{transform:none}
+  .fade{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--dl,0s)}
+  .fade.in{opacity:1;transform:none}
+
+  /* 1 hero: the real page, on two phones */
+  .op{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(40px,5vw,80px);align-items:center;max-width:1440px;margin:0 auto;padding-block:clamp(120px,13vh,160px) clamp(70px,7vw,110px);overflow-x:clip}
+  .op>*{min-width:0}
+  .op h1{font-size:clamp(48px,6.6vw,96px);line-height:.98;color:var(--c)}
+  .op .lead{max-width:27em;margin:26px 0 34px;font-size:clamp(17px,1.4vw,21px);color:var(--mute)}
+  .op .alt{margin:16px 0 0;font-size:15px;color:rgba(229,252,201,.62)}
+  .stage{position:relative;height:clamp(560px,48vw,700px)}
+  .ns{position:absolute;top:0;margin:0;width:clamp(230px,20vw,300px);aspect-ratio:720/1565;border-radius:13% / 6%;overflow:hidden;box-shadow:0 0 0 8px #0b0f0d,0 0 0 9px rgba(255,255,255,.14),0 30px 60px rgba(0,0,0,.45);transform:translateY(calc((1 - var(--p,1)) * 80px)) rotate(calc(var(--r) * var(--p,1)))}
+  .ns img{width:100%;height:100%;object-fit:cover}
+  .ns.a{left:2%;top:8%;--r:-5deg}.ns.b{left:46%;--r:4deg}
+  .ns figcaption{position:absolute;padding:8px 14px;border-radius:99px;background:var(--c);color:var(--g);font-size:13px;font-weight:600;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .ns.a figcaption{left:10px;bottom:14%}.ns.b figcaption{left:10px;top:46%}
+
+  /* 2 files vs one link: a collage scene, like the home page's */
+  .scb{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,110px);align-items:center;padding-block:clamp(80px,9vw,140px);overflow-x:clip}
+  .scb .lead{margin:20px 0 0;max-width:26em;font-size:clamp(17px,1.4vw,21px);color:var(--mute)}
+  .was{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:10px}
+  .was li{display:flex;align-items:center;gap:12px;font-size:16px;color:rgba(255,255,255,.55);text-decoration:line-through;text-decoration-color:rgba(229,252,201,.55)}
+  .was li i{flex:none;display:grid;place-items:center;width:30px;height:34px;border-radius:5px;background:#b9473b;color:#fff;font:800 9px var(--f);font-style:normal}
+  .was li.now{margin-top:6px;color:var(--c);font-weight:600;text-decoration:none;word-break:break-all}
+  .was li.now i{background:var(--c);color:var(--g)}
+  .was li.now svg{width:16px;height:16px}
+
+  /* 3 what you get: same build as the home page's "Why Trust Treqz" */
+  .trust{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:clamp(640px,56vw,880px);overflow:hidden;background:#f2f8ec;color:#03342a}
+  .trust>img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+  .tp{display:flex;flex-direction:column;padding:clamp(40px,5vw,72px) clamp(24px,4vw,64px)}
+  .tp .H{color:#03342a}
+  .tp .lead{margin:16px 0 0;max-width:26em;font-size:clamp(16px,1.25vw,19px);color:rgba(3,52,42,.7)}
+  .trows{margin:auto 0 0;padding-top:40px}
+  .trows div{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:20px 0 16px;border-bottom:1px solid rgba(3,52,42,.14)}
+  .trows dt{font-weight:300;font-size:clamp(40px,4.4vw,76px);letter-spacing:-.04em;line-height:.9;white-space:nowrap;color:#0b5c45}
+  .trows dd{margin:0;max-width:15em;text-align:right;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;line-height:1.4}
+  .credit{position:absolute;left:12px;top:12px;padding:3px 10px;border-radius:99px;background:rgba(0,0,0,.45);color:#fff;font-size:11px}
+  .credit a{text-decoration:underline}
+
+  /* 4 how it works: steps beside the real page */
+  .how{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,5vw,80px);align-items:center;max-width:1440px;margin:0 auto;padding-block:clamp(90px,9vw,140px);overflow-x:clip}
+  .how>*{min-width:0}
+  .how .lead{max-width:26em;margin:22px 0 0;font-size:clamp(17px,1.4vw,21px);color:var(--mute)}
+  .pts{list-style:none;margin:34px 0 0;padding:0;display:grid;gap:16px;font-size:clamp(15px,1.15vw,17px)}
+  .pts li{display:grid;grid-template-columns:6em 1fr;gap:12px;border-top:1px solid var(--line);padding-top:14px;color:rgba(255,255,255,.85)}
+  .pts b{color:var(--c);font-weight:600}
+  .how .stage{height:clamp(520px,44vw,640px)}
+  .how .ns.a{left:24%;top:4%;--r:3deg}
+  .how .ns.a figcaption{left:auto;right:10px;top:34%;bottom:auto}
+
+  /* 5 questions */
+  .faq{display:grid;grid-template-columns:4fr 7fr;gap:clamp(30px,6vw,100px);padding-block:clamp(90px,9vw,140px)}
+  details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+  summary{display:flex;justify-content:space-between;gap:20px;padding:22px 0;cursor:pointer;list-style:none;font-size:clamp(18px,1.5vw,22px);font-weight:600}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:'+';color:var(--c);font-size:26px;line-height:1;transition:transform .3s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{margin:0 0 22px;color:var(--mute);max-width:40em}
+
+  /* 6 close: full photo, like the home page's waitlist */
+  .cta{position:relative;isolation:isolate;padding-block:clamp(110px,12vw,190px);overflow:hidden}
+  .cta>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:12% center;z-index:-1}
+  .cta::before{content:'';position:absolute;inset:0;z-index:-1;background:rgba(3,52,42,.66)}
+  .cta h2{font-size:clamp(44px,6.6vw,96px);line-height:.98;color:var(--c)}
+  .cta p{margin:20px 0 34px;max-width:30em;font-size:19px}
+  .cta .alt{margin:22px 0 0;font-size:15px}.cta .alt a{text-decoration:underline;text-underline-offset:4px}
+  footer{padding:36px var(--pad) 48px;font-size:14px;color:rgba(229,252,201,.6)}
+  footer a{color:var(--c);text-decoration:underline;text-underline-offset:3px}
+
+  @media (max-width:900px){
+    .op,.how,.scb,.faq{grid-template-columns:1fr}
+    .op{padding-top:110px}
+    .stage{height:clamp(470px,125vw,600px)}.ns{width:clamp(190px,50vw,260px)}.op .ns.b{left:auto;right:2%}
+    .trust{grid-template-columns:1fr}.trust>img{height:56vw;min-height:280px}
+    .how .ns.a{left:50%;translate:-50% 0}
+  }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.w>span,.fade{transform:none;opacity:1}}
+</style>
+<link rel="stylesheet" href="/collage.css">
+<script src="/header.js" defer></script>
+<link rel="icon" href="/favicon.ico?v=d7a48e7d" sizes="32x32"><link rel="icon" href="/favicon.svg?v=d7a48e7d" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=d7a48e7d"><meta property="og:type" content="website"><meta property="og:site_name" content="Treqz"><meta property="og:url" content="https://treqz.com/operators/"><meta property="og:title" content="Free Trek Itinerary Builder for Tour Operators | Treqz"><meta property="og:description" content="Build a free itinerary page for every trek or trip you run: day-by-day plan, price, dates, photos and a 3D trail map. Share one link. Clients WhatsApp or call you directly. No commission."><meta property="og:image" content="https://treqz.com/img/photo/hero/goechala.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@Treqzapp"><meta name="twitter:title" content="Free Trek Itinerary Builder for Tour Operators | Treqz"><meta name="twitter:description" content="Build a free itinerary page for every trek or trip you run: day-by-day plan, price, dates, photos and a 3D trail map. Share one link. Clients WhatsApp or call you directly. No commission."><meta name="twitter:image" content="https://treqz.com/img/photo/hero/goechala.webp">
+<meta name="robots" content="max-image-preview:large">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}addEventListener('load',()=>setTimeout(()=>document.head.append(Object.assign(document.createElement('script'),{src:'https://www.googletagmanager.com/gtag/js?id=G-GDJGTQJ4XM'}))));gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('config','G-GDJGTQJ4XM');</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "046eb4d3531d4d408edc25291cf3fca8"}'></script>
+<script>addEventListener('load',()=>setTimeout(()=>{!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);posthog.init('phc_mT4g42xF9JsvJqmKaqswd5xcAPQddPopuPCyQmYR4XHE',{api_host:'https://us.i.posthog.com',persistence:'memory',disable_session_recording:true,person_profiles:'identified_only'})}))</script>
+</head><body>
+<main id="main">
+
+<section class="op pad" aria-label="The itinerary builder">
+  <div>
+    <h1 class="split">Your Trips.<br> One Link.</h1>
+    <p class="lead fade" style="--dl:.3s">A free page for every trek or trip you run, with the day-by-day plan, price, dates, photos and a 3D trail map. Send one link on WhatsApp. Clients reach you directly. No commission, ever.</p>
+    <a class="btn c fade" style="--dl:.45s" href="/operators/edit/">Build your itinerary, free</a>
+    <p class="alt fade" style="--dl:.55s">Sign in with Google · any country, any currency · checked by Treqz before it goes live</p>
+  </div>
+  <div class="stage" data-p>
+    <figure class="ns a"><img src="/img/treqz/tq-op-page.webp" alt="A real Treqz operator page for the Kedarkantha winter trek: photos, trek facts and a WhatsApp button" width="720" height="1565"><figcaption>Your trek page</figcaption></figure>
+    <figure class="ns b"><img src="/img/treqz/tq-op-days.webp" alt="The same page further down: the 3D trail and the day-by-day plan" width="720" height="1565"><figcaption>3D trail and day by day</figcaption></figure>
+  </div>
+</section>
+
+<section class="scb pad" aria-label="Files or one link">
+  <div><h2 class="H split">Ten Files.<br> Or One Link.</h2>
+    <p class="lead fade">Clients ask the same five things: the plan, the price, the dates, what's included and what the trail is like. Today that's a pile of attachments. With Treqz it's one page, and you update it once.</p>
+    <ul class="was fade" style="--dl:.1s">
+      <li><i>PDF</i>Itinerary_v3_FINAL.pdf</li>
+      <li><i>PDF</i>Price list 2027.pdf</li>
+      <li><i>XLS</i>Batch dates.xlsx</li>
+      <li><i>JPG</i>route-map-scan.jpg</li>
+      <li class="now"><i><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8.5 11.5a3.5 3.5 0 0 0 5 0l2.5-2.5a3.5 3.5 0 0 0-5-5l-1 1M11.5 8.5a3.5 3.5 0 0 0-5 0L4 11a3.5 3.5 0 0 0 5 5l1-1"/></svg></i>treqz.com/operators/your-company/kedarkantha/</li>
+    </ul></div>
+  <div aria-hidden="true" class="sc s1">
+    <img loading="lazy" class="ill spark" style="--i:3" src="/img/ill/hand-drawn-ink-sparkle-with-tiny-dots.webp" alt="" width="800" height="800">
+    <div class="ph" style="--i:0"><img loading="lazy" src="/img/envato/us-four-hikers.webp" alt=""></div>
+    <img loading="lazy" class="ill sign" style="--i:1" src="/img/ill/blank-trail-direction-sign.webp" alt="" width="800" height="400">
+    <span style="--i:1">One link<br>per trip<small>plan · price · dates · 3D map</small></span>
+    <div class="pill then" style="--i:2">Then <span style="text-transform:none;font-weight:500">clients WhatsApp you</span></div>
+  </div>
+</section>
+
+<section class="trust" aria-label="What you get">
+  <img src="/img/envato/us-group-hike-peak.webp" srcset="/img/envato/us-group-hike-peak-m.webp 1000w, /img/envato/us-group-hike-peak.webp 2000w" sizes="(max-width:900px) 100vw, 50vw" alt="A trekking group walking a grassy ridge toward a peak" loading="lazy" width="2000" height="1333">
+  <span class="credit">Photo: <a href="https://unsplash.com/photos/zO0le9E7Ono" rel="noopener">Benjamin Chambon, Unsplash</a></span>
+  <div class="tp"><h2 class="H split">What You Get.</h2>
+    <p class="lead fade">A page your clients can open on any phone. Free, for any trip you run.</p>
+    <dl class="trows">
+      <div class="fade"><dt>0</dt><dd>Commission or paid ranking</dd></div>
+      <div class="fade" style="--dl:.08s"><dt>Yours</dt><dd>Your price, your dates, your words</dd></div>
+      <div class="fade" style="--dl:.16s"><dt>3D</dt><dd>Trail map for every trek in the atlas</dd></div>
+      <div class="fade" style="--dl:.24s"><dt>Direct</dt><dd>WhatsApp and call buttons, no booking engine</dd></div>
+    </dl></div>
+</section>
+
+<section class="how pad" aria-label="How it works">
+  <div><h2 class="H split">Sign In.<br> Build. Share.</h2>
+    <p class="lead fade">Answer a few questions and watch the page build as you go. Trail facts come from the Treqz atlas, each linked to its source. The rest is yours.</p>
+    <ul class="pts">
+      <li class="fade"><b>Sign in</b>With Google. No password to make, and your draft stays on your phone or laptop.</li>
+      <li class="fade" style="--dl:.08s"><b>Build</b>Trip, days, price, dates, inclusions and your photos. Any country, any currency.</li>
+      <li class="fade" style="--dl:.16s"><b>Share</b>Treqz checks every page before it goes live. Then send your link to clients.</li>
+    </ul></div>
+  <div class="stage" data-p>
+    <figure class="ns a"><img src="/img/treqz/tq-op-know.webp" alt="The sample page's trek facts, climb profile and 3D trail, filled in from the Treqz atlas" width="720" height="1565" loading="lazy"><figcaption>Filled in from the atlas</figcaption></figure>
+  </div>
+</section>
+
+<section class="faq pad" aria-label="Questions">
+  <h2 class="H split">Quick Questions.</h2>
+  <div>
+    <details open><summary>Is it really free?</summary><p>Yes. Treqz takes no commission and sells no placement. Bookings and payments stay between you and your client.</p></details>
+    <details><summary>Do clients book through Treqz?</summary><p>No. Your page shows your WhatsApp and phone number, so clients reach you directly.</p></details>
+    <details><summary>Can I list a trip that isn't a Himalayan trek?</summary><p>Yes. Any country, any trip. Treks in the Treqz atlas also get the 3D trail map and trail facts; other trips get your own day-by-day plan and photos.</p></details>
+    <details><summary>How long until my page is live?</summary><p>Every page is checked by Treqz before it goes live. If something needs fixing, we send it back with the reason.</p></details>
+    <details><summary>Whose words are on the page?</summary><p>Your name, price, dates and inclusions are yours. Trail facts (altitude, distance, camps) come from the Treqz atlas and its cited sources.</p></details>
+  </div>
+</section>
+
+<section class="cta pad" aria-label="Start building">
+  <img src="/img/treqz/tq-cta-trail.webp" alt="" loading="lazy" width="1600" height="1066">
+  <h2 class="split">Send Your<br> First Link.</h2>
+  <p class="fade">Build the page for one trip today. It's free for every trek and tour operator.</p>
+  <a class="btn c fade" href="/operators/edit/">Start building</a>
+  <p class="alt fade">Want to see one first? <a href="/operators/steps-himalaya/kedarkantha/">Open the sample Kedarkantha page</a> · Questions: <a href="mailto:hello@treqz.com">hello@treqz.com</a></p>
+</section>
+</main>
+<footer>Treqz is a free, neutral atlas of Indian treks. Operators appear with their own prices; Treqz sells nothing and takes no commission. Phone screens are the real sample page. <a href="/privacy/">Privacy</a></footer>
+<script>
+const $$ = (s) => [...document.querySelectorAll(s)];
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v) => Math.min(1, Math.max(0, v));
+/* reveal: split headings into words; reveal blocks as they scroll in (same as the home page) */
+$$('.split').forEach((el) => { el.innerHTML = el.innerHTML.split(/(<br>)/).map((p) => p === '<br>' ? p : p.trim().split(/\s+/).filter(Boolean).map((w, i) => `<span class="w"><span style="transition-delay:${i * 50}ms">${w}</span></span>`).join(' ')).join(''); });
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+$$('.split,.fade,.sc').forEach((el) => io.observe(el)); document.documentElement.classList.add('sc-js');
+/* phones settle as they scroll in; sections sink back as the next one rises; photos open from a rounded window */
+const stages = $$('[data-p]'), secs = $$('main>section'), reveal = $$('.trust,.cta');
+function frame() {
+  const vh = innerHeight, st = stages.map((s) => s.getBoundingClientRect().top), tops = secs.map((x) => x.getBoundingClientRect().top), rv = reveal.map((x) => x.getBoundingClientRect().top);
+  stages.forEach((s, i) => s.style.setProperty('--p', still ? 1 : clamp((vh - st[i]) / (vh * .75)).toFixed(3)));
+  secs.forEach((x, i) => { const n = tops[i + 1], p = n === undefined || still ? 0 : clamp((vh - n) / vh);
+    x.style.transform = p ? `scale(${1 - p * .08})` : ''; x.style.filter = p ? `brightness(${1 - p * .45})` : ''; x.style.clipPath = p ? `inset(0 round ${p * 48}px)` : ''; });
+  reveal.forEach((x, i) => x.style.setProperty('--rv', still ? 1 : clamp((vh - rv[i]) / (vh * .9)).toFixed(3)));
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body></html>
