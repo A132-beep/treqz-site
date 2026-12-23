@@ -13,12 +13,12 @@
   const S = [   // [name, link, dropdown links]
     ['Trek', '/treks/', [['All treks', '/treks/'], ['This month', `/treks-in-${month}/`], ['Guides', '/guides/'], ['Trek finder', '/free-tools/trek-finder/']]],
     ['Run', '/run/', [['How it works', '/run/#how'], ['Run clubs', '/run-clubs/'], ['Early access', '/run/#join']]],
-    ['Crew', '/crew/', [['Register your crew', '/crew/#join'], ['Brands', '/crew/#brands']]],
-    ['Blog', '/blog/', [['Running', '/blog/running/'], ['Trekking', '/blog/trek-guides/'], ['All posts', '/blog/']]],
+    ['Crew', '/crew/', [['Run club page', '/clubs/'], ['Register your crew', '/crew/#join'], ['Brands', '/crew/#brands']]],
+    ['Blog', '/blog/', [['Running', '/blog/running/'], ['Trekking', '/blog/trek-guides/'], ['For operators', '/blog/for-trek-operators/'], ['All posts', '/blog/']]],
     ['Free tools', '/free-tools/', [['5 km plan', '/free-tools/5k-running-plan/'], ['Pace calculator', '/free-tools/running-pace-calculator/'], ['Trek finder', '/free-tools/trek-finder/'], ['Club names', '/free-tools/run-club-name-generator/'], ['Itinerary builder', '/operators/']]],
     ['Contact', '/#contact', []],
   ];
-  const cur = home || p.startsWith('/privacy/') ? -1 : p.startsWith('/run') ? 1 : p.startsWith('/crew/') ? 2 : p.startsWith('/blog/') ? 3 : p.startsWith('/free-tools') ? 4 : 0;   // the trek hub also holds the guides and month pages
+  const cur = home || p.startsWith('/privacy/') ? -1 : p.startsWith('/run') ? 1 : /^\/(crew|clubs?)\//.test(p) ? 2 : p.startsWith('/blog/') ? 3 : p.startsWith('/free-tools') ? 4 : 0;   // the trek hub also holds the guides and month pages
   const bar = '<span class="tpill"></span>' + S.map(([n, h, k], i) => `<div class="ti"><a href="${h}"${i === cur ? ' aria-current="page"' : ''}>${n}</a>${k.length ? `<div class="dd">${k.map(([a, b], j) => `<a href="${b}" style="--i:${j}">${a}</a>`).join('')}</div>` : ''}</div>`).join('');
   const burger = S.map(([n, h], i) => `<a href="${h}" style="--i:${i}">${n}</a>`).join('');
   if (home) {
