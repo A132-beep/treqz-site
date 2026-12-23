@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Run Club Page: Plan Runs, Share Routes, See Who's In | Treqz</title>
+<link rel="canonical" href="https://treqz.com/clubs/">
+<script src="/veil.js"></script>
+<meta name="description" content="Make a free page for your run club. Add runs with the date, meeting point, pace groups and route map, share each one on WhatsApp, and see who's coming. Members need no app.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link media="print" onload="this.media='all'" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..700&display=optional">
+<link rel="preload" as="image" href="/img/treqz/tq-club-page.webp">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"Treqz Run Club Pages","url":"https://treqz.com/clubs/","applicationCategory":"SportsApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"A free page for a run club: runs with date, meeting point, pace groups and route map, shared on WhatsApp, with an I'm in button for members."},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Treqz sells nothing and takes no fees. Club pages are free."}},
+{"@type":"Question","name":"Do members need an app or an account?","acceptedAnswer":{"@type":"Answer","text":"No. They open the link from WhatsApp, see the run and the route, and tap I'm in with their first name."}},
+{"@type":"Question","name":"Who can see who's coming?","acceptedAnswer":{"@type":"Answer","text":"Everyone sees how many are going. Only the organiser sees their names. Treqz does not ask members for a phone number or email."}},
+{"@type":"Question","name":"How do I add the route?","acceptedAnswer":{"@type":"Answer","text":"Tap the map to draw it from the start, or import a GPX file from Strava, Garmin or Coros. Members can download it for their watch."}},
+{"@type":"Question","name":"What if the run changes?","acceptedAnswer":{"@type":"Answer","text":"Edit it or cancel it, and the same link shows Changed or Cancelled. Share it again in your group if you like."}}]}]}</script>
+<style>
+  /* same tokens and section builds as the home page (index.html), so this page reads as part of it */
+  :where(img){height:auto}
+  :root{--h2:clamp(34px,4.6vw,66px);--g:#054634;--gd:#022d21;--c:#e5fcc9;--ink:#fff;--mute:rgba(255,255,255,.66);--line:rgba(229,252,201,.18);--pad:clamp(16px,6vw,136px);--f:'Google Sans Flex',system-ui,sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--gd);color:var(--ink);font:400 17px/1.45 var(--f);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  ::selection{background:var(--c);color:var(--g)}
+  :focus-visible{outline:2px solid var(--c);outline-offset:3px}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.035em}
+  .H{font-size:var(--h2);line-height:1.05;color:var(--c)}
+  .pad{padding-inline:var(--pad)}
+  .btn{display:inline-flex;white-space:nowrap;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:99px;background:#fff;color:var(--g);font:600 16px var(--f);border:0;cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1),background .3s}
+  .btn:hover{transform:translateY(-2px) rotate(-2deg)}
+  .btn.c{background:var(--c)}
+  main>section{transform-origin:50% 100%}
+  .trust>img,.cta>img{clip-path:inset(calc((1 - var(--rv,1)) * 22%) calc((1 - var(--rv,1)) * 24%) round calc((1 - var(--rv,1)) * 80px))}
+  /* reveal: headings rise word by word, blocks fade up */
+  .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
+  .w>span{display:inline-block;transform:translateY(105%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+  .in .w>span{transform:none}
+  .fade{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--dl,0s)}
+  .fade.in{opacity:1;transform:none}
+
+  /* 1 hero: a real club page, on two phones */
+  .op{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(40px,5vw,80px);align-items:center;max-width:1440px;margin:0 auto;padding-block:clamp(120px,13vh,160px) clamp(70px,7vw,110px);overflow-x:clip}
+  .op>*{min-width:0}
+  .op h1{font-size:clamp(48px,6.6vw,96px);line-height:.98;color:var(--c)}
+  .op .lead{max-width:27em;margin:26px 0 34px;font-size:clamp(17px,1.4vw,21px);color:var(--mute)}
+  .op .alt{margin:16px 0 0;font-size:15px;color:rgba(229,252,201,.62)}
+  .stage{position:relative;height:clamp(560px,48vw,700px)}
+  .ns{position:absolute;top:0;margin:0;width:clamp(230px,20vw,300px);aspect-ratio:720/1565;border-radius:13% / 6%;overflow:hidden;box-shadow:0 0 0 8px #0b0f0d,0 0 0 9px rgba(255,255,255,.14),0 30px 60px rgba(0,0,0,.45);transform:translateY(calc((1 - var(--p,1)) * 80px)) rotate(calc(var(--r) * var(--p,1)))}
+  .ns img{width:100%;height:100%;object-fit:cover}
+  .ns.a{left:2%;top:8%;--r:-5deg}.ns.b{left:46%;--r:4deg}
+  .ns figcaption{position:absolute;padding:8px 14px;border-radius:99px;background:var(--c);color:var(--g);font-size:13px;font-weight:600;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .ns.a figcaption{left:10px;bottom:14%}.ns.b figcaption{left:10px;top:46%}
+
+  /* 2 files vs one link: a collage scene, like the home page's */
+  .scb{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,110px);align-items:center;padding-block:clamp(80px,9vw,140px);overflow-x:clip}
+  .scb .lead{margin:20px 0 0;max-width:26em;font-size:clamp(17px,1.4vw,21px);color:var(--mute)}
+  .was{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:10px}
+  .was li{display:flex;align-items:center;gap:12px;font-size:16px;color:rgba(255,255,255,.55);text-decoration:line-through;text-decoration-color:rgba(229,252,201,.55)}
+  .was li i{flex:none;display:grid;place-items:center;width:30px;height:34px;border-radius:5px;background:#b9473b;color:#fff;font:800 9px var(--f);font-style:normal}
+  .was li.now{margin-top:6px;color:var(--c);font-weight:600;text-decoration:none;word-break:break-all}
+  .was li.now i{background:var(--c);color:var(--g)}
+  .was li.now svg{width:16px;height:16px}
+
+  /* 3 what you get: same build as the home page's "Why Trust Treqz" */
+  .trust{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:clamp(640px,56vw,880px);overflow:hidden;background:#f2f8ec;color:#03342a}
+  .trust>img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+  .tp{display:flex;flex-direction:column;padding:clamp(40px,5vw,72px) clamp(24px,4vw,64px)}
+  .tp .H{color:#03342a}
+  .tp .lead{margin:16px 0 0;max-width:26em;font-size:clamp(16px,1.25vw,19px);color:rgba(3,52,42,.7)}
+  .trows{margin:auto 0 0;padding-top:40px}
+  .trows div{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:20px 0 16px;border-bottom:1px solid rgba(3,52,42,.14)}
+  .trows dt{font-weight:300;font-size:clamp(40px,4.4vw,76px);letter-spacing:-.04em;line-height:.9;white-space:nowrap;color:#0b5c45}
+  .trows dd{margin:0;max-width:15em;text-align:right;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;line-height:1.4}
+  .credit{position:absolute;left:12px;top:12px;padding:3px 10px;border-radius:99px;background:rgba(0,0,0,.45);color:#fff;font-size:11px}
+  .credit a{text-decoration:underline}
+
+  /* 4 how it works: steps beside the real page */
+  .how{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,5vw,80px);align-items:center;max-width:1440px;margin:0 auto;padding-block:clamp(90px,9vw,140px);overflow-x:clip}
+  .how>*{min-width:0}
+  .how .lead{max-width:26em;margin:22px 0 0;font-size:clamp(17px,1.4vw,21px);color:var(--mute)}
+  .pts{list-style:none;margin:34px 0 0;padding:0;display:grid;gap:16px;font-size:clamp(15px,1.15vw,17px)}
+  .pts li{display:grid;grid-template-columns:6em 1fr;gap:12px;border-top:1px solid var(--line);padding-top:14px;color:rgba(255,255,255,.85)}
+  .pts b{color:var(--c);font-weight:600}
+  .how .stage{height:clamp(520px,44vw,640px)}
+  .how .ns.a{left:24%;top:4%;--r:3deg}
+  .how .ns.a figcaption{left:auto;right:10px;top:34%;bottom:auto}
+
+  /* 5 questions */
+  .faq{display:grid;grid-template-columns:4fr 7fr;gap:clamp(30px,6vw,100px);padding-block:clamp(90px,9vw,140px)}
+  details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+  summary{display:flex;justify-content:space-between;gap:20px;padding:22px 0;cursor:pointer;list-style:none;font-size:clamp(18px,1.5vw,22px);font-weight:600}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:'+';color:var(--c);font-size:26px;line-height:1;transition:transform .3s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{margin:0 0 22px;color:var(--mute);max-width:40em}
+
+  /* 6 close: full photo, like the home page's waitlist */
+  .cta{position:relative;isolation:isolate;padding-block:clamp(110px,12vw,190px);overflow:hidden}
+  .cta>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2;scale:-1 1}
+  .cta::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(3,52,42,.9) 0%,rgba(3,52,42,.72) 45%,rgba(3,52,42,.25) 75%)}
+  .cta h2{font-size:clamp(44px,6.6vw,96px);line-height:.98;color:var(--c)}
+  .cta p{margin:20px 0 34px;max-width:30em;font-size:19px}
+  .cta .alt{margin:22px 0 0;font-size:15px}.cta .alt a{text-decoration:underline;text-underline-offset:4px}
+  footer{padding:36px var(--pad) 48px;font-size:14px;color:rgba(229,252,201,.6)}
+  footer a{color:var(--c);text-decoration:underline;text-underline-offset:3px}
+
+  @media (max-width:900px){
+    .op,.how,.scb,.faq{grid-template-columns:1fr}
+    .op{padding-top:110px}
+    .stage{height:clamp(470px,125vw,600px)}.ns{width:clamp(190px,50vw,260px)}.op .ns.b{left:auto;right:2%}
+    .trust{grid-template-columns:1fr}.trust>img{height:56vw;min-height:280px}
+    .how .ns.a{left:50%;translate:-50% 0}
+  }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.w>span,.fade{transform:none;opacity:1}}
+</style>
+<link rel="stylesheet" href="/collage.css">
+<script src="/header.js" defer></script>
+<link rel="icon" href="/favicon.ico?v=d7a48e7d" sizes="32x32"><link rel="icon" href="/favicon.svg?v=d7a48e7d" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=d7a48e7d"><meta property="og:type" content="website"><meta property="og:site_name" content="Treqz"><meta property="og:url" content="https://treqz.com/clubs/"><meta property="og:title" content="Free Run Club Page: Plan Runs, Share Routes, See Who&#x27;s In | Treqz"><meta property="og:description" content="Make a free page for your run club. Add runs with the date, meeting point, pace groups and route map, share each one on WhatsApp, and see who&#x27;s coming. Members need no app."><meta property="og:image" content="https://treqz.com/img/photo/hero/goechala.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@Treqzapp"><meta name="twitter:title" content="Free Run Club Page: Plan Runs, Share Routes, See Who&#x27;s In | Treqz"><meta name="twitter:description" content="Make a free page for your run club. Add runs with the date, meeting point, pace groups and route map, share each one on WhatsApp, and see who&#x27;s coming. Members need no app."><meta name="twitter:image" content="https://treqz.com/img/photo/hero/goechala.webp">
+<meta name="robots" content="max-image-preview:large">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}addEventListener('load',()=>setTimeout(()=>document.head.append(Object.assign(document.createElement('script'),{src:'https://www.googletagmanager.com/gtag/js?id=G-GDJGTQJ4XM'}))));gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('config','G-GDJGTQJ4XM');</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "046eb4d3531d4d408edc25291cf3fca8"}'></script>
+<script>addEventListener('load',()=>setTimeout(()=>{!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);posthog.init('phc_mT4g42xF9JsvJqmKaqswd5xcAPQddPopuPCyQmYR4XHE',{api_host:'https://us.i.posthog.com',persistence:'memory',disable_session_recording:true,person_profiles:'identified_only'})}))</script>
+<script>(()=>{const ev=(n,p)=>window.posthog&&posthog.capture(n,Object.assign({page:location.pathname},p));addEventListener('click',(e)=>{const a=e.target.closest('a,button');if(!a)return;const h=a.getAttribute('href')||'';const n=a.dataset.ev||(/instagram\.com/.test(h)?'instagram_click':/wa\.me|whatsapp/.test(h)?'whatsapp_click':a.classList.contains('me')?'signin_open':/\/operators\/edit\//.test(h)?'operator_build_click':/#waitlist|#join/.test(h)?'waitlist_open':/\/3d\//.test(h)?'fly_3d':'');if(n)ev(n,{label:a.textContent.trim().slice(0,60),href:h});},true);addEventListener('submit',(e)=>{if(e.target.querySelector('input[type=email]'))ev('signup_submit',{form:e.target.getAttribute('aria-label')||e.target.id||''});},true);window.tqEv=ev;})()</script>
+</head><body>
+<main id="main">
+
+<section class="op pad" aria-label="Run club pages">
+  <div>
+    <h1 class="split">Your Run Club.<br> One Link.</h1>
+    <p class="lead fade" style="--dl:.3s">A free page for your club. Add each run with the date, meeting point, pace groups and route map. Share it on WhatsApp, and members tap "I'm in". No app, no fees.</p>
+    <a class="btn c fade" style="--dl:.45s" href="/clubs/edit/">Make your club's page, free</a>
+    <p class="alt fade" style="--dl:.55s">Sign in with Google · members need no app or account</p>
+  </div>
+  <div class="stage" data-p>
+    <figure class="ns a"><img src="/img/treqz/tq-club-page.webp" alt="An example run club page: the club, and its next run on Sunday with the meeting point and distance" width="720" height="1565"><figcaption>Your club page</figcaption></figure>
+    <figure class="ns b"><img src="/img/treqz/tq-club-run.webp" alt="The run opened: an I'm in button, add to calendar, directions, a GPX route and the route map" width="720" height="1565"><figcaption>Route, and "I'm in"</figcaption></figure>
+  </div>
+</section>
+
+<section class="scb pad" aria-label="Messages or one link">
+  <div><h2 class="H split">Ten Messages.<br> Or One Link.</h2>
+    <p class="lead fade">Every week the group asks the same things: when, where to meet, how far, which route and who's coming. Today that's a poll, a pin, a screenshot and a long thread. With Treqz it's one link per run.</p>
+    <ul class="was fade" style="--dl:.1s">
+      <li><i>POLL</i>Sunday run? Vote yes or no</li>
+      <li><i>PIN</i>Meeting point location</li>
+      <li><i>JPG</i>route-screenshot.jpg</li>
+      <li><i>CHAT</i>"What pace is the 6:30 group?"</li>
+      <li class="now"><i><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8.5 11.5a3.5 3.5 0 0 0 5 0l2.5-2.5a3.5 3.5 0 0 0-5-5l-1 1M11.5 8.5a3.5 3.5 0 0 0-5 0L4 11a3.5 3.5 0 0 0 5 5l1-1"/></svg></i>treqz.com/club/?c=your-club</li>
+    </ul></div>
+  <div aria-hidden="true" class="sc s1">
+    <img loading="lazy" class="ill spark" style="--i:3" src="/img/ill/hand-drawn-ink-sparkle-with-tiny-dots.webp" alt="" width="800" height="800">
+    <div class="ph" style="--i:0"><img loading="lazy" src="/img/envato/us-road-runners-m.webp" alt=""></div>
+    <img loading="lazy" class="ill sign" style="--i:1" src="/img/ill/blank-trail-direction-sign.webp" alt="" width="800" height="400">
+    <span style="--i:1">One link<br>per run<small>when · where · route · who's in</small></span>
+    <div class="pill then" style="--i:2">Then <span style="text-transform:none;font-weight:500">members tap I'm in</span></div>
+  </div>
+</section>
+
+<section class="trust" aria-label="What your club gets">
+  <img src="/img/envato/us-river-group-run.webp" srcset="/img/envato/us-river-group-run-m.webp 1000w, /img/envato/us-river-group-run.webp 2000w" sizes="(max-width:900px) 100vw, 50vw" alt="A group running along a river path in the evening" loading="lazy" width="2000" height="1334">
+  <span class="credit">Photo: <a href="https://unsplash.com/photos/k27fjLXCuuo" rel="noopener">Joshua Tsu, Unsplash</a></span>
+  <div class="tp"><h2 class="H split">What You Get.</h2>
+    <p class="lead fade">A page your members can open on any phone, for every run you organise. Free.</p>
+    <dl class="trows">
+      <div class="fade"><dt>0</dt><dd>Fees, ads or paid features</dd></div>
+      <div class="fade" style="--dl:.08s"><dt>No app</dt><dd>Members open a link and tap I'm in</dd></div>
+      <div class="fade" style="--dl:.16s"><dt>GPX</dt><dd>The route for any watch, plus directions to the start</dd></div>
+      <div class="fade" style="--dl:.24s"><dt>Weekly</dt><dd>One form fills the next 4, 8 or 12 weeks</dd></div>
+    </dl></div>
+</section>
+
+<section class="how pad" aria-label="How it works">
+  <div><h2 class="H split">Sign In.<br> Add Runs. Share.</h2>
+    <p class="lead fade">Make the club once. Then each run takes a minute: draw the route on the map, or import it from Strava, Garmin or Coros.</p>
+    <ul class="pts">
+      <li class="fade"><b>Sign in</b>With Google. Add the club's name, city, Instagram and the organiser's WhatsApp.</li>
+      <li class="fade" style="--dl:.08s"><b>Add runs</b>Date, start time, meeting point, distance, pace groups and the route.</li>
+      <li class="fade" style="--dl:.16s"><b>Share</b>One tap writes the WhatsApp message for your group, with the link to that run.</li>
+      <li class="fade" style="--dl:.24s"><b>See who's in</b>You see names; everyone else sees the count. Move or cancel a run and the link shows it.</li>
+    </ul></div>
+  <div class="stage" data-p>
+    <figure class="ns a"><img src="/img/treqz/tq-club-admin.webp" alt="The organiser's view: upcoming runs with who's going, and buttons to share on WhatsApp, edit or cancel" width="720" height="1565" loading="lazy"><figcaption>Only you see the names</figcaption></figure>
+  </div>
+</section>
+
+<section class="faq pad" aria-label="Questions">
+  <h2 class="H split">Quick Questions.</h2>
+  <div>
+    <details open><summary>Is it free?</summary><p>Yes. Treqz sells nothing and takes no fees. Club pages are free.</p></details>
+    <details><summary>Do members need an app or an account?</summary><p>No. They open the link from WhatsApp, see the run and the route, and tap I'm in with their first name.</p></details>
+    <details><summary>Who can see who's coming?</summary><p>Everyone sees how many are going. Only the organiser sees their names. Treqz does not ask members for a phone number or email.</p></details>
+    <details><summary>How do I add the route?</summary><p>Tap the map to draw it from the start, or import a GPX file from Strava, Garmin or Coros. Members can download it for their watch.</p></details>
+    <details><summary>What if the run changes?</summary><p>Edit it or cancel it, and the same link shows Changed or Cancelled. Share it again in your group if you like.</p></details>
+  </div>
+</section>
+
+<section class="cta pad" aria-label="Start your club page">
+  <img src="/img/envato/us-golden-hour-run.webp" alt="" loading="lazy" width="2000" height="1333">
+  <h2 class="split">Post Your<br> First Run.</h2>
+  <p class="fade">Make your club's page and share Sunday's run today. Free for every run club.</p>
+  <a class="btn c fade" href="/clubs/edit/">Start now</a>
+  <p class="alt fade">Need a name first? <a href="/free-tools/run-club-name-generator/">Run club name generator</a> · Questions: <a href="mailto:hello@treqz.com">hello@treqz.com</a></p>
+</section>
+</main>
+<footer>Treqz is a free running and trekking app for India. Club pages are made by the clubs themselves; Treqz sells nothing. Phone screens show an example club. Photos: <a href="https://unsplash.com/photos/k27fjLXCuuo" rel="noopener">Joshua Tsu</a> and <a href="https://unsplash.com/photos/a6FHROHuQ9o" rel="noopener">McCarthy Beckan</a>, Unsplash. <a href="/privacy/">Privacy</a></footer>
+<script>
+const $$ = (s) => [...document.querySelectorAll(s)];
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v) => Math.min(1, Math.max(0, v));
+/* reveal: split headings into words; reveal blocks as they scroll in (same as the home page) */
+$$('.split').forEach((el) => { el.innerHTML = el.innerHTML.split(/(<br>)/).map((p) => p === '<br>' ? p : p.trim().split(/\s+/).filter(Boolean).map((w, i) => `<span class="w"><span style="transition-delay:${i * 50}ms">${w}</span></span>`).join(' ')).join(''); });
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+$$('.split,.fade,.sc').forEach((el) => io.observe(el)); document.documentElement.classList.add('sc-js');
+/* phones settle as they scroll in; sections sink back as the next one rises; photos open from a rounded window */
+const stages = $$('[data-p]'), secs = $$('main>section'), reveal = $$('.trust,.cta');
+function frame() {
+  const vh = innerHeight, st = stages.map((s) => s.getBoundingClientRect().top), tops = secs.map((x) => x.getBoundingClientRect().top), rv = reveal.map((x) => x.getBoundingClientRect().top);
+  stages.forEach((s, i) => s.style.setProperty('--p', still ? 1 : clamp((vh - st[i]) / (vh * .75)).toFixed(3)));
+  secs.forEach((x, i) => { const n = tops[i + 1], p = n === undefined || still ? 0 : clamp((vh - n) / vh);
+    x.style.transform = p ? `scale(${1 - p * .08})` : ''; x.style.filter = p ? `brightness(${1 - p * .45})` : ''; x.style.clipPath = p ? `inset(0 round ${p * 48}px)` : ''; });
+  reveal.forEach((x, i) => x.style.setProperty('--rv', still ? 1 : clamp((vh - rv[i]) / (vh * .9)).toFixed(3)));
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body></html>

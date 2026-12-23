@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Run club | Treqz</title>
+<link rel="canonical" href="https://treqz.com/club/">
+<meta name="robots" content="noindex">
+<meta name="description" content="Upcoming runs, meeting points and routes for this run club. Tap I'm in to join a run.">
+<script src="/veil.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..700&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  .mhead .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .mhead .chips a,.mhead .chips span{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:99px;background:rgba(0,0,0,.35);border:1px solid rgba(229,252,201,.3);color:#fff;font-size:14px;font-weight:600}
+  .runs{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:14px}
+  .run{border:1px solid var(--line);border-radius:20px;background:var(--panel);overflow:hidden}
+  .run>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;width:100%;padding:18px 22px;cursor:pointer}
+  .run>button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  .cal{display:grid;place-items:center;width:62px;height:66px;border-radius:14px;background:var(--accent);color:#03342a;line-height:1.05;text-align:center}
+  .cal b{font-size:24px}.cal small{font-size:12px;font-weight:700;text-transform:uppercase}
+  .run h2{margin:0;font-size:clamp(19px,1.8vw,24px)}.run .sub{margin:4px 0 0;color:var(--mute);font-size:15px}
+  .run .n{font-size:14px;color:var(--accent);font-weight:600;white-space:nowrap}
+  .run.off{opacity:.6}.tag{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:99px;background:#ffb4a8;color:#3b0d06;font-size:12px;font-weight:700;vertical-align:3px}
+  .tag.ch{background:var(--accent);color:#03342a}
+  .det{display:grid;grid-template-columns:1fr 1.2fr;gap:22px;padding:0 22px 22px}
+  .det dl{margin:0;display:grid;gap:10px}.det dt{font-size:13px;color:var(--mute)}.det dd{margin:0;font-size:16px}
+  .rmap{height:320px;border-radius:16px;z-index:0}
+  .join{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.join input{flex:1 1 160px;height:52px;padding:0 18px;border:1px solid rgba(255,255,255,.18);border-radius:99px;background:rgba(255,255,255,.05);color:#fff;font:500 16px 'Google Sans Flex',system-ui}
+  .more{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.more a,.more button{height:40px;padding:0 16px;font-size:14px}
+  .msg{margin:10px 0 0;font-size:15px;color:var(--accent)}.msg.bad{color:#ffb4a8}.msg:empty{display:none}
+  .empty{margin:40px 0;padding:28px;border:1px dashed var(--line);border-radius:20px;color:var(--mute)}
+  @media (max-width:760px){.det{grid-template-columns:1fr}.run>button{grid-template-columns:auto 1fr}.run .n{grid-column:2}}
+</style>
+<script src="/header.js" defer></script><link rel="icon" href="/favicon.ico?v=d7a48e7d" sizes="32x32"><link rel="icon" href="/favicon.svg?v=d7a48e7d" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=d7a48e7d"><meta property="og:type" content="website"><meta property="og:site_name" content="Treqz"><meta property="og:url" content="https://treqz.com/club/"><meta property="og:title" content="Run club | Treqz"><meta property="og:description" content="Upcoming runs, meeting points and routes for this run club. Tap I&#x27;m in to join a run."><meta property="og:image" content="https://treqz.com/img/photo/hero/goechala.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@Treqzapp"><meta name="twitter:title" content="Run club | Treqz"><meta name="twitter:description" content="Upcoming runs, meeting points and routes for this run club. Tap I&#x27;m in to join a run."><meta name="twitter:image" content="https://treqz.com/img/photo/hero/goechala.webp">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}addEventListener('load',()=>setTimeout(()=>document.head.append(Object.assign(document.createElement('script'),{src:'https://www.googletagmanager.com/gtag/js?id=G-GDJGTQJ4XM'}))));gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('config','G-GDJGTQJ4XM');</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "046eb4d3531d4d408edc25291cf3fca8"}'></script>
+<script>addEventListener('load',()=>setTimeout(()=>{!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);posthog.init('phc_mT4g42xF9JsvJqmKaqswd5xcAPQddPopuPCyQmYR4XHE',{api_host:'https://us.i.posthog.com',persistence:'memory',disable_session_recording:true,person_profiles:'identified_only'})}))</script>
+<script>(()=>{const ev=(n,p)=>window.posthog&&posthog.capture(n,Object.assign({page:location.pathname},p));addEventListener('click',(e)=>{const a=e.target.closest('a,button');if(!a)return;const h=a.getAttribute('href')||'';const n=a.dataset.ev||(/instagram\.com/.test(h)?'instagram_click':/wa\.me|whatsapp/.test(h)?'whatsapp_click':a.classList.contains('me')?'signin_open':/\/operators\/edit\//.test(h)?'operator_build_click':/#waitlist|#join/.test(h)?'waitlist_open':/\/3d\//.test(h)?'fly_3d':'');if(n)ev(n,{label:a.textContent.trim().slice(0,60),href:h});},true);addEventListener('submit',(e)=>{if(e.target.querySelector('input[type=email]'))ev('signup_submit',{form:e.target.getAttribute('aria-label')||e.target.id||''});},true);window.tqEv=ev;})()</script>
+</head><body>
+<header class="mhead sm" style="--m:url(/img/treqz/tq-team-8.webp);--d:url(/img/treqz/tq-team-8.webp)"><div class="wrap">
+  <div class="crumb"><a class="logo" href="/"><img src="/img/logo-cream.svg" alt="Treqz" width="82" height="22"></a> · <a href="/clubs/">Run club pages</a> · <span id="crumb">Club</span></div>
+  <h1 id="name">Loading the club…</h1>
+  <p id="about"></p><div class="chips" id="chips"></div>
+</div></header>
+<main class="wrap" id="main"><ul class="runs" id="runs" aria-live="polite"></ul>
+<section style="margin:60px 0 80px"><div class="toolcta"><div><h2>Run a club? Make its page.</h2><p>Free run club pages from Treqz: add runs with routes, share them on WhatsApp, and see who's coming.</p></div><a class="btn" href="/clubs/">Make your club's page</a></div></section></main>
+<footer class="wrap">Club pages are made by the clubs themselves. Treqz is free and sells nothing. Something wrong with this page? <a href="mailto:hello@treqz.com?subject=Club%20page%20report" style="text-decoration:underline">Report it</a> · <a href="/privacy/" style="text-decoration:underline">Privacy</a></footer>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/clubs/clubs.js"></script>
+<script>
+const $ = (q) => document.querySelector(q), E = TQC.esc, q = new URLSearchParams(location.search), C = q.get('c') || '';
+const dev = localStorage.getItem('tq-dev') || ('d' + crypto.randomUUID().replace(/-/g, '')); localStorage.setItem('tq-dev', dev);   // one random id per phone: lets you take back your "I'm in"
+const mine = JSON.parse(localStorage.getItem('tq-going') || '{}'), keep = () => localStorage.setItem('tq-going', JSON.stringify(mine));
+let club, runs = [], open = q.get('s'), map;
+const PV = q.has('preview');   // inside the club editor: the organiser's answers arrive by postMessage, and nothing is sent
+
+async function load(d) {
+  if (!d) try { d = await clubsApi({ get: C }); } catch { d = { error: 1 }; }
+  if (!d.club && (!C || d.gone || d.error)) { $('#name').textContent = d.error && C ? 'Could not load this club.' : 'This club page is not here.'; $('#about').textContent = d.error && C ? 'Check your connection and refresh.' : 'The link may be wrong, or the club took the page down.'; return; }
+  club = d.club; runs = d.runs || []; if (PV && d.open !== undefined) open = d.open;
+  document.title = `${club.name}: run club in ${club.city} | Treqz`; $('#crumb').textContent = club.name; $('#name').textContent = club.name; $('#about').textContent = club.about || (club.city ? `A run club in ${club.city}.` : '');
+  $('#chips').innerHTML = [club.city && `<span>${E(club.city)}</span>`, club.women && '<span>Women only</span>', club.insta && `<a href="https://instagram.com/${E(club.insta)}" rel="noopener">Instagram @${E(club.insta)}</a>`,
+    club.wa && `<a href="https://wa.me/${E(club.wa)}" rel="noopener">WhatsApp the organiser</a>`].filter(Boolean).join('');
+  if (!runs.some((r) => r.id === open)) open = (runs.find((r) => !r.cancelled) || runs[0])?.id;
+  render();
+}
+function render() {
+  if (!runs.length) { $('#runs').innerHTML = '<li class="empty">No runs on the calendar right now. Follow the club on Instagram or WhatsApp the organiser to hear about the next one.</li>'; return; }
+  $('#runs').innerHTML = runs.map((r) => { const d = new Date(r.date + 'T00:00'), on = r.id === open;
+    return `<li class="run${r.cancelled ? ' off' : ''}" data-id="${E(r.id)}"><button type="button" aria-expanded="${on}">
+      <span class="cal"><small>${d.toLocaleDateString('en-IN', { weekday: 'short' })}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString('en-IN', { month: 'short' })}</small></span>
+      <span><h2>${E(r.title)}${r.cancelled ? '<span class="tag">Cancelled</span>' : r.changed ? '<span class="tag ch">Changed</span>' : ''}</h2><p class="sub">${[TQC.time(r.time), r.meet, r.km ? r.km + ' km' : ''].filter(Boolean).map(E).join(' · ')}</p></span>
+      <span class="n">${r.going} going</span></button>${on ? detail(r) : ''}</li>`; }).join('');
+  const r = runs.find((x) => x.id === open); if (!r) return;
+  map?.remove(); map = null;
+  if (r.route?.length) { map = TQC.map($('.rmap'), r.route); const l = L.polyline(r.route, { color: '#03342a', weight: 5 }).addTo(map);
+    L.circleMarker(r.route[0], { radius: 8, color: '#03342a', fillColor: '#e5fcc9', fillOpacity: 1 }).addTo(map).bindTooltip('Start'); map.fitBounds(l.getBounds(), { padding: [20, 20] }); }
+}
+function detail(r) {
+  const s = r.route?.[0], going = mine[r.id];
+  return `<div class="det"><div><dl>
+    <div><dt>When</dt><dd>${E(TQC.day(r.date))}, ${E(TQC.time(r.time))}</dd></div>
+    ${r.meet ? `<div><dt>Meeting point</dt><dd>${E(r.meet)}</dd></div>` : ''}
+    ${r.km ? `<div><dt>Distance</dt><dd>${E(r.km)} km</dd></div>` : ''}${r.paces ? `<div><dt>Pace groups</dt><dd>${E(r.paces)}</dd></div>` : ''}
+    ${r.notes ? `<div><dt>Notes</dt><dd>${E(r.notes)}</dd></div>` : ''}</dl>
+    ${r.cancelled ? '<p class="msg bad">This run is cancelled.</p>' : going
+      ? `<p class="msg">You're in as ${E(going)}. See you there.</p><div class="join"><button class="btn o" data-do="out" type="button">I can't make it</button></div>`
+      : `<form class="join" data-do="in"><input name="name" maxlength="40" placeholder="Your first name" aria-label="Your first name" required autocomplete="given-name"><button class="btn c" type="submit">I'm in</button></form>`}
+    <p class="msg" id="jmsg"></p>
+    <div class="more"><button class="btn o" data-do="ics" type="button">Add to calendar</button>
+    ${s ? `<a class="btn o" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${s[0]},${s[1]}">Directions to the start</a><button class="btn o" data-do="gpx" type="button">Route for my watch (GPX)</button>` : ''}
+    <a class="btn o" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(TQC.wa(club, r, C))}">Share on WhatsApp</a></div></div>
+    ${r.route?.length ? '<div class="rmap" role="img" aria-label="Route map"></div>' : '<div class="empty" style="margin:0">The club has not added a route map for this run.</div>'}</div>`;
+}
+$('#runs').addEventListener('click', async (e) => {
+  const li = e.target.closest('.run'); if (!li) return; const r = runs.find((x) => x.id === li.dataset.id);
+  if (e.target.closest('.run>button')) { open = open === r.id ? null : r.id; if (!PV) history.replaceState(null, '', `?c=${encodeURIComponent(C)}${open ? '&s=' + open : ''}`); render(); return; }
+  const act = e.target.closest('[data-do]')?.dataset.do; if (PV && act) return;
+  if (act === 'ics') TQC.save(`${r.title}.ics`, 'text/calendar', TQC.ics(club, r, C));
+  if (act === 'gpx') TQC.save(`${r.title}.gpx`, 'application/gpx+xml', TQC.gpx(r));
+  if (act === 'out') { const d = await clubsApi({ a: 'unrsvp', c: C, s: r.id, dev }); if (d.ok) { delete mine[r.id]; keep(); r.going = d.going; render(); } else $('#jmsg').textContent = d.error || 'Try again.'; }
+});
+$('#runs').addEventListener('submit', async (e) => {
+  e.preventDefault(); if (PV) return; const f = e.target, r = runs.find((x) => x.id === f.closest('.run').dataset.id), name = f.elements.name.value.trim(); if (!name) return;
+  f.querySelector('button').disabled = true; let d; try { d = await clubsApi({ a: 'rsvp', c: C, s: r.id, name, dev }); } catch { d = { error: 'Could not reach Treqz. Try again.' }; }
+  if (!d.ok) { f.querySelector('button').disabled = false; $('#jmsg').className = 'msg bad'; $('#jmsg').textContent = d.error; return; }
+  mine[r.id] = name; keep(); r.going = d.going; render();
+});
+if (PV) addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.club) load(e.data); }); else load();
+</script>
+</body></html>
