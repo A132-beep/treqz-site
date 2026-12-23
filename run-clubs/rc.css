@@ -1,0 +1,78 @@
+/* Run club pages only (tools/run_pages.py): photo hero, stat row, week board, club cards, spot and city tiles. Tokens come from pages.css. */
+.rh{position:relative;isolation:isolate;min-height:min(88vh,860px);display:flex;align-items:flex-end;padding-block:clamp(120px,14vw,180px) clamp(40px,6vw,72px);overflow:hidden}
+.rh>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.rh::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(2,45,33,.35) 0%,rgba(2,45,33,.55) 45%,var(--gd) 100%)}
+.rh h1{font-size:clamp(48px,8vw,120px);line-height:.95;color:var(--c);max-width:10em}
+.rh .lead{color:rgba(255,255,255,.86);max-width:38em}
+.crumb{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;font-size:14px;color:rgba(255,255,255,.75)}.crumb a{text-decoration:underline;text-underline-offset:3px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:32px;max-width:900px}
+.stat{padding:16px 18px;border-radius:18px;background:rgba(2,45,33,.62);backdrop-filter:blur(10px);border:1px solid var(--line)}
+.stat b{display:block;font-size:clamp(26px,2.6vw,36px);line-height:1;color:var(--c);letter-spacing:-.03em}.stat span{display:block;margin-top:6px;font-size:13px;color:var(--mute)}
+.ic{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* week board: doubles as the day filter */
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:36px}
+.week button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:118px;padding:14px;border-radius:18px;background:var(--g);border:1px solid transparent;color:#fff;font:inherit;text-align:left;cursor:pointer;transition:background .25s,border-color .25s,transform .25s}
+.week button:hover{transform:translateY(-2px);border-color:var(--line)}
+.week button b{font-size:15px;color:var(--mute);font-weight:600}.week button strong{font-size:34px;line-height:1;color:var(--c);letter-spacing:-.03em}
+.week button small{font-size:12.5px;line-height:1.35;color:var(--mute)}
+.week button[aria-pressed=true]{background:var(--c);color:var(--g)}.week button[aria-pressed=true] *{color:var(--g)}
+.week button.z{opacity:.45}
+.fbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:20px}
+.fbar button{height:40px;padding:0 16px;border-radius:99px;border:1px solid rgba(229,252,201,.45);background:none;color:var(--c);font:500 14px var(--f);cursor:pointer}
+.fbar button[aria-pressed=true]{background:var(--c);color:var(--g)}
+.fbar output{margin-left:auto;font-size:14px;color:var(--mute)}
+
+/* club cards */
+.clubs{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;margin-top:28px}
+.club{display:flex;flex-direction:column;gap:14px;padding:24px;border-radius:24px;background:var(--g);border:1px solid rgba(229,252,201,.08);scroll-margin-top:96px;transition:border-color .3s,transform .3s}
+.club:hover{border-color:var(--line);transform:translateY(-3px)}
+.club[hidden]{display:none}
+.club header{display:flex;gap:14px;align-items:center}
+.mono{display:grid;place-items:center;width:52px;height:52px;flex:none;border-radius:16px;background:hsl(var(--h) 45% 78%);color:var(--gd);font-weight:700;font-size:18px;letter-spacing:-.02em}
+.club h3{font-size:22px;line-height:1.1}
+.pin{display:flex;gap:6px;align-items:flex-start;margin:6px 0 0;font-size:14px;color:var(--mute);line-height:1.35}.pin .ic{margin-top:2px}
+.wk{display:flex;gap:5px}.wk i{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.06);font:600 12px var(--f);font-style:normal;color:rgba(255,255,255,.4)}
+.wk i.on{background:var(--c);color:var(--g)}
+.when{margin:0;font-size:15px;line-height:1.45}.when b{color:var(--c);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{padding:5px 11px;border-radius:99px;background:rgba(229,252,201,.12);color:var(--c);font-size:12.5px;font-weight:600}
+.note{margin:0;font-size:14.5px;color:var(--mute);line-height:1.5}
+.join{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.join .btn{height:42px;padding:0 18px;font-size:14.5px}
+.src{margin:0;font-size:12.5px;color:rgba(255,255,255,.5)}.src a{text-decoration:underline}
+.empty{display:none;margin-top:28px;padding:28px;border-radius:24px;border:1px dashed var(--line);color:var(--mute);text-align:center}
+
+/* tiles: spots, treks, cities, guide */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:32px}
+.spot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px;border-radius:18px;background:var(--g);font-weight:600;transition:background .25s}
+.spot small{display:block;font-weight:400;font-size:13px;color:var(--mute)}.spot:hover{background:#0a5a43}
+.spot .ic{color:var(--c);width:20px;height:20px}
+.pc{position:relative;display:block;border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:var(--g);isolation:isolate}
+.pc img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.pc:hover img{transform:scale(1.05)}
+.pc::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 40%,rgba(2,45,33,.92))}
+.pc div{position:absolute;inset:auto 0 0;padding:20px 22px}.pc h3{font-size:clamp(22px,2vw,28px);color:#fff}.pc p{margin:6px 0 0;font-size:14px;color:rgba(255,255,255,.8)}
+.pc .cr{position:absolute;top:12px;left:14px;right:14px;font-size:11px;color:rgba(255,255,255,.75);text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.pcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:36px}
+.gd{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px}
+.gd article{padding:26px 28px;border-radius:24px;background:var(--g)}.gd h3{font-size:22px;color:var(--c)}
+.gd p{margin:12px 0 0;font-size:15.5px;line-height:1.6;color:rgba(255,255,255,.78)}
+.srcs{margin-top:20px;font-size:13px;color:var(--mute)}.srcs a{text-decoration:underline;margin-right:14px}
+.near{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.near output{font-size:14px;color:var(--mute)}
+
+@media(max-width:820px){
+  .rh{min-height:auto}.stats{grid-template-columns:1fr 1fr}
+  .week{gap:5px}.week button{min-height:0;padding:10px 4px;align-items:center;text-align:center;border-radius:14px}
+  .week button strong{font-size:22px}.week button small{display:none}.week button b{font-size:12px}
+  .clubs{grid-template-columns:1fr}.gd{grid-template-columns:1fr}.pcs{grid-template-columns:1fr 1fr}.pc{aspect-ratio:3/4}
+  .fbar output{margin-left:0;width:100%}
+}
+.pcs.t4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pcs.cities{grid-template-columns:repeat(4,minmax(0,1fr))}.pcs.cities .pc{aspect-ratio:4/3}
+@media(max-width:1000px){.pcs.t4,.pcs.cities{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#pick{appearance:none;-webkit-appearance:none;background:rgba(2,45,33,.5)}#pick option{color:#fff;background:var(--gd)}
+img.mx{transform:scaleX(-1);object-position:35% 50%}.pc:hover img.mx{transform:scaleX(-1) scale(1.05)}
+@media(max-width:600px){.pcs.cities .pc,.pcs.t4 .pc{aspect-ratio:4/5}.pc .sp{display:none}.pc div{padding:14px 16px}.pc h3{font-size:20px}.pc p{font-size:13px}}
+.pc h3{overflow-wrap:anywhere}
