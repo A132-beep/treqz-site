@@ -6,8 +6,69 @@
 <meta name="description" content="Make a free 5K (5 km) running plan: 6, 8 or 10 weeks, 3 or 4 days a week, from first run to 5 km. Print it or save it as a PDF.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..700&display=optional" rel="stylesheet">
-<link rel="stylesheet" href="../../site.css">
-<script src="/header.js" defer></script><link rel="icon" href="/favicon.ico?v=d7a48e7d" sizes="32x32"><link rel="icon" href="/favicon.svg?v=d7a48e7d" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=d7a48e7d"><meta property="og:type" content="website"><meta property="og:site_name" content="Treqz"><meta property="og:url" content="https://treqz.com/free-tools/5k-running-plan/"><meta property="og:title" content="5K Running Plan for Beginners: Free Plan Maker | Treqz"><meta property="og:description" content="Make a free 5K (5 km) running plan: 6, 8 or 10 weeks, 3 or 4 days a week, from first run to 5 km. Print it or save it as a PDF."><meta property="og:image" content="https://treqz.com/img/treqz/tq-team-9.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@Treqzapp"><meta name="twitter:title" content="5K Running Plan for Beginners: Free Plan Maker | Treqz"><meta name="twitter:description" content="Make a free 5K (5 km) running plan: 6, 8 or 10 weeks, 3 or 4 days a week, from first run to 5 km. Print it or save it as a PDF."><meta name="twitter:image" content="https://treqz.com/img/treqz/tq-team-9.webp">
+<link rel="stylesheet" href="../../hub.css">
+<script src="/header.js" defer></script><style>
+/* 5K plan page: own layout on top of hub.css. The plan is a cream "training sheet" so it prints cleanly. */
+.k-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,4vw,72px);align-items:center;padding-block:clamp(110px,12vw,170px) clamp(48px,6vw,90px)}
+.k-hero .crumb{font-size:14px;color:var(--dim);margin-bottom:28px}.k-hero .crumb a:hover{color:#fff}
+.k-hero h1{font-size:clamp(52px,8vw,128px);line-height:.92;letter-spacing:-.05em}
+.k-hero h1 small{display:block;font-size:clamp(14px,1.1vw,16px);letter-spacing:.14em;text-transform:uppercase;color:var(--c);font-weight:600;margin-bottom:22px}
+.k-hero h1 em{font-style:normal;color:var(--c)}
+.say{margin-top:36px;font-size:clamp(22px,2.3vw,32px);line-height:1.6;letter-spacing:-.02em;font-weight:500;max-width:22em}
+.say select{appearance:none;font:inherit;color:var(--c);background:none;border:0;border-bottom:2px dashed rgba(229,252,201,.55);padding:0 26px 0 2px;cursor:pointer;
+  background-image:linear-gradient(45deg,transparent 50%,var(--c) 50%),linear-gradient(135deg,var(--c) 50%,transparent 50%);background-position:calc(100% - 12px) 55%,calc(100% - 6px) 55%;background-size:6px 6px;background-repeat:no-repeat}
+.say select:hover,.say select:focus-visible{border-bottom-style:solid;outline:none}.say select option{color:#000}
+.k-hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.k-ph{position:relative;border-radius:36px;overflow:hidden;aspect-ratio:4/5}
+.k-ph img{width:100%;height:100%;object-fit:cover;animation:kb 18s ease-out both}@keyframes kb{from{scale:1.12}to{scale:1}}
+.k-ph .float{position:absolute;left:18px;right:18px;bottom:44px;padding:18px 20px;border-radius:22px;background:rgba(2,45,33,.72);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line)}
+.k-ph .float b{display:flex;justify-content:space-between;font-size:15px}.k-ph .float b span{color:var(--c)}
+.k-ph .float .bar{margin-top:12px;height:14px}
+.sheet{position:relative;border-radius:36px;background:var(--c);color:var(--g);padding:clamp(24px,4vw,64px)}
+.sheet .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px 40px;padding-bottom:28px;border-bottom:1.5px solid rgba(5,70,52,.18)}
+.sheet h2{color:var(--g)}.sheet .eyebrow{color:var(--g)}
+.psum{display:flex;flex-wrap:wrap;gap:12px 40px}.psum b{display:block;font-size:clamp(30px,3.2vw,46px);line-height:1;letter-spacing:-.04em}.psum span{font-size:14px;color:var(--g2)}
+.weeks{display:grid;gap:8px;margin-top:28px}
+.wkd{border-radius:18px;background:#fff;box-shadow:0 1px 0 rgba(5,70,52,.08)}
+.wkd summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:96px 1fr 230px 24px;gap:22px;align-items:center;padding:16px 22px}
+.wkd summary::-webkit-details-marker{display:none}
+.wkd summary:after{content:"+";font-size:22px;line-height:1;color:var(--g2);transition:rotate .3s}.wkd[open] summary:after{rotate:45deg}
+.wkd .n{font-size:15px;font-weight:700}.wkd .n small{display:block;font-weight:400;font-size:13px;color:var(--g2)}
+.wkd .t{font-size:15px;font-weight:600}.wkd .t small{display:block;font-weight:400;font-size:13px;color:var(--g2)}
+.sheet .bar{display:flex;height:26px;border-radius:8px;overflow:hidden;gap:2px}
+.sheet .bar i{display:block}.sheet .bar .r{background:var(--g)}.sheet .bar .w{background:rgba(5,70,52,.22)}.sheet .bar .wu{background:rgba(5,70,52,.08)}
+.wkd ol{margin:0;padding:4px 22px 20px 140px;display:grid;gap:8px;font-size:15px;color:var(--g2)}
+.wkd.goal{background:var(--g);color:#fff}.wkd.goal .n small,.wkd.goal .t small,.wkd.goal ol{color:var(--c)}.wkd.goal summary:after{color:var(--c)}
+.wkd.goal .bar .r{background:var(--c)}.wkd.goal .bar .wu{background:rgba(229,252,201,.25)}
+.sheet .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;align-items:center;margin-top:24px}
+.lg{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--g2)}.lg span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px;background:var(--k)}
+.sheet .btn{background:var(--g);color:var(--c)}.sheet .btn.o{background:none;color:var(--g);box-shadow:inset 0 0 0 1.5px var(--g)}
+.sheet .note{margin-top:18px;font-size:14px;color:var(--g2);max-width:60em}
+.anat{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.anat>div{border-radius:32px;background:var(--g);padding:clamp(24px,3.5vw,52px)}
+.anat h3{font-size:clamp(24px,2.4vw,34px)}.anat p{color:var(--mute);margin-top:10px}
+.parts{display:grid;grid-template-columns:5fr 14fr 5fr;gap:6px;margin-top:36px}
+.parts div{height:86px;border-radius:14px;padding:12px 14px;font-size:14px;font-weight:600;display:flex;flex-direction:column;justify-content:end}
+.parts small{font-weight:400;opacity:.8}
+.parts .wu{background:rgba(255,255,255,.08)}.parts .mid{background:var(--c);color:var(--g)}
+.ladder{display:flex;align-items:end;gap:6px;height:220px;margin-top:36px}
+.ladder i{flex:1;position:relative;border-radius:8px 8px 3px 3px;background:rgba(255,255,255,.14);transition:background .4s}
+.ladder i.from{background:var(--c)}
+.ladder b{position:absolute;left:0;right:0;top:-24px;text-align:center;font-size:13px;color:var(--mute)}
+.ladder+.lx{display:flex;justify-content:space-between;margin-top:10px;font-size:13px;color:var(--dim)}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rule{border-radius:28px;overflow:hidden;background:var(--g)}
+.rule .im{position:relative;aspect-ratio:4/3}.rule .im img{width:100%;height:100%;object-fit:cover}
+.rule .bd{padding:24px 26px 30px}.rule .no{font-size:56px;line-height:1;font-weight:700;letter-spacing:-.05em;color:var(--c)}
+.rule h3{font-size:24px;margin-top:10px}.rule p{color:var(--mute);margin-top:8px}
+.qa{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,80px);align-items:start}.qa .head{position:sticky;top:110px}
+@media (max-width:980px){.k-hero,.anat,.qa{grid-template-columns:1fr}.k-ph{aspect-ratio:16/11}.qa .head{position:static}.rules{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){
+  .wkd summary{grid-template-columns:1fr 24px;gap:10px 14px}.wkd .bar{grid-column:1/-1;order:3}.wkd .t{grid-column:1/-1;order:4}.wkd summary:after{grid-row:1;grid-column:2}
+  .wkd ol{padding:0 18px 18px 36px}.rules{grid-template-columns:1fr}.ladder{height:160px}.parts div{height:96px;font-size:13px;padding:10px}}
+@media print{header:not(.k-hero),.k-hero,footer,.noprint,section:not(#plan),.veil{display:none!important}body{background:#fff}.sheet{padding:0;background:#fff}.wkd{box-shadow:inset 0 0 0 1px #ccc}.wkd[open] ol,.wkd ol{display:grid}}
+</style>
+<link rel="icon" href="/favicon.ico?v=d7a48e7d" sizes="32x32"><link rel="icon" href="/favicon.svg?v=d7a48e7d" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=d7a48e7d"><meta property="og:type" content="website"><meta property="og:site_name" content="Treqz"><meta property="og:url" content="https://treqz.com/free-tools/5k-running-plan/"><meta property="og:title" content="5K Running Plan for Beginners: Free Plan Maker | Treqz"><meta property="og:description" content="Make a free 5K (5 km) running plan: 6, 8 or 10 weeks, 3 or 4 days a week, from first run to 5 km. Print it or save it as a PDF."><meta property="og:image" content="https://treqz.com/img/treqz/tq-team-9.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@Treqzapp"><meta name="twitter:title" content="5K Running Plan for Beginners: Free Plan Maker | Treqz"><meta name="twitter:description" content="Make a free 5K (5 km) running plan: 6, 8 or 10 weeks, 3 or 4 days a week, from first run to 5 km. Print it or save it as a PDF."><meta name="twitter:image" content="https://treqz.com/img/treqz/tq-team-9.webp">
 <meta name="robots" content="max-image-preview:large">
 <script type="application/ld+json" id="ld">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Treqz", "item": "https://treqz.com/"}, {"@type": "ListItem", "position": 2, "name": "Free tools", "item": "https://treqz.com/free-tools/"}, {"@type": "ListItem", "position": 3, "name": "5K Running Plan for Beginners", "item": "https://treqz.com/free-tools/5k-running-plan/"}]}, {"@type": "WebPage", "name": "5K Running Plan for Beginners: Free Plan Maker | Treqz", "url": "https://treqz.com/free-tools/5k-running-plan/", "description": "Make a free 5K (5 km) running plan: 6, 8 or 10 weeks, 3 or 4 days a week, from first run to 5 km. Print it or save it as a PDF.", "isPartOf": {"@type": "WebSite", "name": "Treqz", "url": "https://treqz.com/"}, "about": {"@type": "Thing", "name": "Running and trekking in India"}}]}</script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}addEventListener('load',()=>setTimeout(()=>document.head.append(Object.assign(document.createElement('script'),{src:'https://www.googletagmanager.com/gtag/js?id=G-GDJGTQJ4XM'}))));gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('config','G-GDJGTQJ4XM');</script>
@@ -15,47 +76,84 @@
 <script>addEventListener('load',()=>setTimeout(()=>{!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);posthog.init('phc_mT4g42xF9JsvJqmKaqswd5xcAPQddPopuPCyQmYR4XHE',{api_host:'https://us.i.posthog.com',persistence:'memory',disable_session_recording:true,person_profiles:'identified_only'})}))</script>
 <script>(()=>{const ev=(n,p)=>window.posthog&&posthog.capture(n,Object.assign({page:location.pathname},p));addEventListener('click',(e)=>{const a=e.target.closest('a,button');if(!a)return;const h=a.getAttribute('href')||'';const n=a.dataset.ev||(/instagram\.com/.test(h)?'instagram_click':/wa\.me|whatsapp/.test(h)?'whatsapp_click':a.classList.contains('me')?'signin_open':/\/operators\/edit\//.test(h)?'operator_build_click':/#waitlist|#join/.test(h)?'waitlist_open':/\/3d\//.test(h)?'fly_3d':'');if(n)ev(n,{label:a.textContent.trim().slice(0,60),href:h});},true);addEventListener('submit',(e)=>{if(e.target.querySelector('input[type=email]'))ev('signup_submit',{form:e.target.getAttribute('aria-label')||e.target.id||''});},true);window.tqEv=ev;})()</script>
 </head><body>
-<header class="mhead sm" style="--m:url(/img/treqz/tq-th-park-run.webp);--d:url(/img/treqz/tq-th-park-run.webp)"><div class="wrap">
-  <div class="crumb"><a class="logo" href="/"><img src="/img/logo-cream.svg" alt="Treqz" width="82" height="22"></a> · <a href="/free-tools/">Free tools</a> · 5 km plan</div>
-  <h1>5 km Running Plan for Beginners</h1>
-  <p>A 5K is a 5 km run, and this is how most people get there: short runs with walking breaks that grow every week. Pick your level and your weeks, and print the plan.</p>
-</div></header>
-<main class="wrap">
-<section id="tool"><div class="tool"><form id="f">
-<label>Your level<select id="level"><option value="new">I have never run</option><option value="some">I can jog about 5 minutes</option><option value="jog">I can jog about 10 minutes</option></select></label>
-<label>Weeks<select id="weeks"><option value="6">6 weeks</option><option value="8" selected>8 weeks</option><option value="10">10 weeks</option></select></label>
-<label>Days a week<select id="days"><option value="3" selected>3 days</option><option value="4">4 days</option></select></label>
-<button class="btn c" type="submit">Make my plan</button></form>
-<div class="out" id="out" aria-live="polite"></div>
-<div class="acts noprint"><button class="btn o" id="print" type="button">Print or save as PDF</button><button class="btn o" id="copy" type="button">Copy as text</button></div></div></section>
-<section><h2>How this works</h2><p class="lead">The plan climbs a ladder of run lengths: 1, 2, 3, 5, 8, 10, 12, 15, 20, 25 and then 30 minutes without stopping, which is about 5 km at an easy pace for most people. If you can already jog 5 or 10 minutes you start higher up. Every session starts and ends with a 5 minute walk. Your last week ends with a 5 km run.</p></section>
-<section><div class="toolcta"><div><h2>Track every run in Treqz Run.</h2><p>Follow this plan in the app, claim the streets you run, and keep a streak. Treqz Run opens soon.</p></div><a class="btn" href="../../run/#join">Join the waitlist</a></div></section>
-<section><h2>Quick questions</h2><div class="faq"><details><summary>What is a 5K?</summary><p>5K means 5 kilometres, about 3.1 miles. Many people also write it as 5 km. A first 5K usually takes beginners 30 to 45 minutes.</p></details><details><summary>How long does it take to go from zero to 5 km?</summary><p>Most beginner plans take 6 to 10 weeks with 3 sessions a week. This tool makes 6, 8 or 10 week plans.</p></details><details><summary>Can I walk during the run?</summary><p>Yes. The early weeks are run and walk intervals, and the walking breaks get shorter as you build up.</p></details><details><summary>What if I miss a session or a week?</summary><p>Repeat the week you missed rather than skipping ahead. Do not double up sessions to catch up.</p></details><details><summary>Is this medical advice?</summary><p>No. If you have a health condition, are pregnant, or have not exercised in a long time, check with a doctor first. Stop and rest if you feel chest pain, dizziness or sharp pain.</p></details></div></section>
-<section><h2>More free tools</h2><div class="grid"><a class="tc tx" href="../running-pace-calculator/"><div class="bd"><h3>Running pace calculator</h3><p class="meta">Enter a distance and a time to get your pace per km, your speed, and estimated 5K, 10K, half and full marathon times.</p></div></a><a class="tc tx" href="../run-club-name-generator/"><div class="bd"><h3>Run club name generator</h3><p class="meta">Get name ideas for your running group: fun, calm or women-only, with your city in the name if you like.</p></div></a><a class="tc tx" href="../trek-finder/"><div class="bd"><h3>Trek finder</h3><p class="meta">Pick your month, your days and your level. We match you to treks from the Treqz atlas, each with a 3D route.</p></div></a></div></section>
+<header class="k-hero pad"><div>
+<nav class="crumb" aria-label="Breadcrumb"><a href="/">Treqz</a> / <a href="/free-tools/">Free tools</a> / <span aria-current="page">5 km plan</span></nav>
+<h1><small>5 km running plan for beginners</small>From the sofa <em>to 5 km.</em></h1>
+<form class="say" id="f">Right now I <label class="sr" for="level">Your level</label><select id="level"><option value="new">have never run</option><option value="some">can jog for 5 minutes</option><option value="jog">can jog for 10 minutes</option></select>.
+I can run <label class="sr" for="days">Days a week</label><select id="days"><option value="3" selected>3 days</option><option value="4">4 days</option></select> a week, for <label class="sr" for="weeks">Weeks</label><select id="weeks"><option value="6">6 weeks</option><option value="8" selected>8 weeks</option><option value="10">10 weeks</option></select>.</form>
+<div class="acts"><a class="btn" href="#plan">See my plan</a><a class="btn o" href="#how">How it works</a></div>
+<p class="fine">Free. No sign-up. Runs in your browser, nothing is saved.</p></div>
+<div class="k-ph"><img src="/img/envato/us-golden-hour-run.webp" alt="A woman running in golden-hour light" fetchpriority="high"><span class="cr">McCarthy Beckan / Unsplash</span>
+<div class="float" aria-hidden="true"><b>Week 1 <span id="w1"></span></b><div class="bar" id="b1"></div><b style="margin-top:14px">Last week <span>Run 5 km</span></b></div></div></header>
+
+<section class="pad" id="plan"><div class="sheet">
+<div class="top"><div><span class="eyebrow">Your plan</span><h2>Week by week.</h2></div><div class="psum" id="sum" aria-live="polite"></div></div>
+<div class="weeks" id="out"></div>
+<div class="foot"><div class="lg"><span style="--k:var(--g)">Run</span><span style="--k:rgba(5,70,52,.22)">Walk</span><span style="--k:rgba(5,70,52,.08)">5 min warm-up and cool-down walk</span></div>
+<div class="acts noprint" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="print" type="button">Print or save as PDF</button><button class="btn o" id="copy" type="button">Copy as text</button></div></div>
+<p class="note" id="note"></p></div></section>
+
+<section class="sec pad" id="how"><div class="head rv"><div><span class="eyebrow">How this works</span><h2>Small runs that <em>grow every week.</em></h2></div></div>
+<div class="anat">
+<div class="rv"><h3>Every session</h3><p>Warm up with a 5 minute walk, run and walk in turns, then cool down with a 5 minute walk.</p>
+<div class="parts" aria-hidden="true"><div class="wu">Walk<small>5 min</small></div><div class="mid">Run + walk<small>repeat</small></div><div class="wu">Walk<small>5 min</small></div></div></div>
+<div class="rv"><h3>Every week</h3><p>The plan climbs a ladder of run lengths: 1, 2, 3, 5, 8, 10, 12, 15, 20, 25 and then 30 minutes without stopping, which is about 5 km at an easy pace for most people. If you can already jog 5 or 10 minutes you start higher up.</p>
+<div class="ladder" id="ladder" aria-hidden="true"></div><div class="lx"><span>1 min</span><span>Minutes of running in one go</span><span>30 min</span></div></div></div></section>
+
+<section class="sec pad"><div class="head rv"><div><span class="eyebrow">Three rules</span><h2>What gets people <em>to 5 km.</em></h2></div></div>
+<div class="rules">
+<div class="rule rv"><div class="im"><img src="/img/envato/us-running-shoes.webp" alt="" loading="lazy"><span class="cr">sporlab / Unsplash</span></div><div class="bd"><span class="no">01</span><h3>Go easy</h3><p>Run at a pace where you can still talk in short sentences. If you can't, slow down or walk.</p></div></div>
+<div class="rule rv"><div class="im"><img src="/img/envato/us-two-runners.webp" alt="" loading="lazy"><span class="cr">Urban Vintage / Unsplash</span></div><div class="bd"><span class="no">02</span><h3>Rest between runs</h3><p>Leave at least one day between sessions, for example Monday, Wednesday and Saturday.</p></div></div>
+<div class="rule rv"><div class="im"><img src="/img/envato/us-road-silhouette.webp" alt="" loading="lazy"><span class="cr">lucas Favre / Unsplash</span></div><div class="bd"><span class="no">03</span><h3>Repeat, don't skip</h3><p>If a week feels too hard, do it again. Missed one? Repeat it rather than doubling up.</p></div></div></div></section>
+
+<section class="sec pad"><div class="band rv"><div class="ph"><img src="/img/envato/us-river-group-run.webp" alt="A group running along a river" loading="lazy"><span class="cr">Joshua Tsu / Unsplash</span></div>
+<div class="tx"><span class="eyebrow">Don't run alone</span><h2>Run it with <em>a club.</em></h2><p class="lead">Many run clubs have a beginner or walk-run group. Find one in your city, or track every run in Treqz Run when it opens.</p>
+<div class="acts"><a class="btn" href="/run-clubs/">Find a run club</a><a class="btn o" href="/run/#join">Join the Treqz Run waitlist</a></div></div></div></section>
+
+<section class="sec pad"><div class="qa"><div class="head rv"><div><span class="eyebrow">Quick questions</span><h2>Before you <em>start.</em></h2></div></div><div class="faq rv"><details><summary>What is a 5K?</summary><p>5K means 5 kilometres, about 3.1 miles. Many people also write it as 5 km. A first 5K usually takes beginners 30 to 45 minutes.</p></details><details><summary>How long does it take to go from zero to 5 km?</summary><p>Most beginner plans take 6 to 10 weeks with 3 sessions a week. This tool makes 6, 8 or 10 week plans.</p></details><details><summary>Can I walk during the run?</summary><p>Yes. The early weeks are run and walk intervals, and the walking breaks get shorter as you build up.</p></details><details><summary>What if I miss a session or a week?</summary><p>Repeat the week you missed rather than skipping ahead. Do not double up sessions to catch up.</p></details><details><summary>Is this medical advice?</summary><p>No. If you have a health condition, are pregnant, or have not exercised in a long time, check with a doctor first. Stop and rest if you feel chest pain, dizziness or sharp pain.</p></details></div></div></section>
+
+<section class="sec pad"><div class="head rv"><div><span class="eyebrow">More free tools</span><h2>Keep <em>going.</em></h2></div><a class="more" href="/free-tools/">All free tools</a></div><div class="grid rv" style="--n:3">
+<a class="card" href="../running-pace-calculator/"><h3>Running pace calculator</h3><p>Enter a distance and a time to get your pace per km, your speed, and estimated 5K, 10K, half and full marathon times.</p></a>
+<a class="card" href="../run-club-name-generator/"><h3>Run club name generator</h3><p>Get name ideas for your running group: fun, calm or women-only, with your city in the name if you like.</p></a>
+<a class="card" href="../trek-finder/"><h3>Trek finder</h3><p>Pick your month, your days and your level. We match you to treks from the Treqz atlas, each with a 3D route.</p></a></div></section>
 <script src="/free-tools/tools.js"></script>
 <script>
 const $ = (s) => document.querySelector(s), out = $('#out');
 const compact = (s) => s.goal ? 'Goal: run 5 km (about 30 to 40 min)' : s.reps === 1 ? `Run ${s.run} min without stopping` : `${s.reps} x (run ${s.run} + walk ${s.walk} min)`;
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const seg = (c, n) => { const i = el('i', c); i.style.flex = n; return i; };
+const bar = (s) => { const b = el('div', 'bar'); b.append(seg('wu', 5)); if (s.goal) b.append(seg('r', s.run)); else for (let k = 0; k < s.reps; k++) { b.append(seg('r', s.run)); if (s.walk) b.append(seg('w', s.walk)); } b.append(seg('wu', 5)); return b; };
+TQ.LADDER.forEach((m) => { const i = el('i'); i.dataset.m = m; i.style.height = (m / 30 * 100) + '%'; i.append(el('b', '', m)); $('#ladder').append(i); });
 let current = [];
 function render() {
   current = TQ.plan5k({ weeks: +$('#weeks').value, days: +$('#days').value, level: $('#level').value });
-  const days = current[0].sessions.length;
-  const t = document.createElement('table'), head = t.createTHead().insertRow();
-  ['Week', ...Array.from({ length: days }, (_, i) => 'Session ' + (i + 1))].forEach((x) => { const th = document.createElement('th'); th.textContent = x; head.appendChild(th); });
-  const body = t.createTBody();
-  current.forEach((w) => { const r = body.insertRow(); r.insertCell().textContent = w.week; w.sessions.forEach((s) => { r.insertCell().textContent = compact(s) + ' (' + s.total + ' min with the walks)'; }); });
-  const p = document.createElement('p'); p.className = 'note';
-  p.textContent = 'Every session starts and ends with a 5 minute walk. Rest at least one day between sessions, for example Monday, Wednesday and Saturday. Run at a pace where you can still talk in short sentences. If a week feels too hard, repeat it. Check with a doctor first if you have a health condition or have not exercised in a long time.';
-  out.textContent = ''; out.append(t, p);
+  const last = current.length;
+  out.textContent = '';
+  current.forEach((w) => {
+    const goal = w.week === last, s = goal ? w.sessions[w.sessions.length - 1] : w.sessions[0];   // a week's sessions match, except the extra easier 4th day and the goal run
+    const d = el('details', 'wkd' + (goal ? ' goal' : '')), sm = el('summary');
+    const n = el('span', 'n', 'Week ' + w.week); n.append(el('small', '', goal ? 'Goal week' : w.sessions.length + ' sessions'));
+    const t = el('span', 't', compact(s)); t.append(el('small', '', s.total + ' min with the walks'));
+    sm.append(n, bar(s), t);
+    const ol = el('ol'); w.sessions.forEach((x) => ol.append(el('li', '', TQ.describe(x))));
+    d.append(sm, ol); out.append(d);
+  });
+  const all = current.flatMap((w) => w.sessions), runMin = all.reduce((a, x) => a + (x.goal ? x.run : x.reps * x.run), 0);
+  $('#sum').textContent = '';
+  [[last, 'weeks'], [all.length, 'sessions'], [Math.round(runMin / 60) + ' h', 'of running in all'], ['5 km', 'in week ' + last]].forEach(([v, k]) => { const c = el('div'); c.append(el('b', '', v), el('span', '', k)); $('#sum').append(c); });
+  const s1 = current[0].sessions[0]; $('#w1').textContent = compact(s1); $('#b1').replaceWith(Object.assign(bar(s1), { id: 'b1' }));
+  const start = TQ.LADDER[{ new: 0, some: 3, jog: 5 }[$('#level').value]];
+  document.querySelectorAll('#ladder i').forEach((i) => i.classList.toggle('from', +i.dataset.m >= start));
+  $('#note').textContent = 'Every session starts and ends with a 5 minute walk. Rest at least one day between sessions, for example Monday, Wednesday and Saturday. Run at a pace where you can still talk in short sentences. If a week feels too hard, repeat it. Check with a doctor first if you have a health condition or have not exercised in a long time.';
 }
+['#level', '#days', '#weeks'].forEach((x) => $(x).addEventListener('change', render));
 $('#f').addEventListener('submit', (e) => { e.preventDefault(); render(); });
-$('#print').addEventListener('click', () => print());
+$('#print').addEventListener('click', () => { document.querySelectorAll('.wkd').forEach((d) => d.open = true); print(); });
 $('#copy').addEventListener('click', async () => {
   const txt = '5 km running plan (treqz.com/free-tools/5k-running-plan/)\n' + current.map((w) => 'Week ' + w.week + '\n' + w.sessions.map((s, i) => '  Session ' + (i + 1) + ': ' + TQ.describe(s)).join('\n')).join('\n');
   try { await navigator.clipboard.writeText(txt); $('#copy').textContent = 'Copied'; } catch { $('#copy').textContent = 'Copy failed'; }
 });
 render();
 </script>
-</main>
-<footer class="wrap">Free tools from Treqz, the free running and trekking app for India. They run in your browser: nothing you type is saved or sent. Trek data comes from each trek's cited sources. <a href="/privacy/" style="text-decoration:underline">Privacy</a></footer>
+<footer class="pad">Free tools from Treqz, the free running and trekking app for India. They run in your browser: nothing you type is saved or sent. Photos: Unsplash, under its licence. <a href="/privacy/" style="text-decoration:underline">Privacy</a></footer>
 </body></html>

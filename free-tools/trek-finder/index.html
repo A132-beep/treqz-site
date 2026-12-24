@@ -6,7 +6,7 @@
 <meta name="description" content="Free trek finder for India: pick your month, how many days you have and how hard you want it, and get matching treks with 3D routes.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..700&display=optional" rel="stylesheet">
-<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../hub.css">
 <script src="/header.js" defer></script><link rel="icon" href="/favicon.ico?v=d7a48e7d" sizes="32x32"><link rel="icon" href="/favicon.svg?v=d7a48e7d" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=d7a48e7d"><meta property="og:type" content="website"><meta property="og:site_name" content="Treqz"><meta property="og:url" content="https://treqz.com/free-tools/trek-finder/"><meta property="og:title" content="Trek Finder: Which Trek in India Suits You? | Treqz"><meta property="og:description" content="Free trek finder for India: pick your month, how many days you have and how hard you want it, and get matching treks with 3D routes."><meta property="og:image" content="https://treqz.com/img/treqz/tq-team-9.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@Treqzapp"><meta name="twitter:title" content="Trek Finder: Which Trek in India Suits You? | Treqz"><meta name="twitter:description" content="Free trek finder for India: pick your month, how many days you have and how hard you want it, and get matching treks with 3D routes."><meta name="twitter:image" content="https://treqz.com/img/treqz/tq-team-9.webp">
 <meta name="robots" content="max-image-preview:large">
 <script type="application/ld+json" id="ld">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Treqz", "item": "https://treqz.com/"}, {"@type": "ListItem", "position": 2, "name": "Free tools", "item": "https://treqz.com/free-tools/"}, {"@type": "ListItem", "position": 3, "name": "Trek Finder", "item": "https://treqz.com/free-tools/trek-finder/"}]}, {"@type": "WebPage", "name": "Trek Finder: Which Trek in India Suits You? | Treqz", "url": "https://treqz.com/free-tools/trek-finder/", "description": "Free trek finder for India: pick your month, how many days you have and how hard you want it, and get matching treks with 3D routes.", "isPartOf": {"@type": "WebSite", "name": "Treqz", "url": "https://treqz.com/"}, "about": {"@type": "Thing", "name": "Running and trekking in India"}}]}</script>
@@ -15,49 +15,66 @@
 <script>addEventListener('load',()=>setTimeout(()=>{!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);posthog.init('phc_mT4g42xF9JsvJqmKaqswd5xcAPQddPopuPCyQmYR4XHE',{api_host:'https://us.i.posthog.com',persistence:'memory',disable_session_recording:true,person_profiles:'identified_only'})}))</script>
 <script>(()=>{const ev=(n,p)=>window.posthog&&posthog.capture(n,Object.assign({page:location.pathname},p));addEventListener('click',(e)=>{const a=e.target.closest('a,button');if(!a)return;const h=a.getAttribute('href')||'';const n=a.dataset.ev||(/instagram\.com/.test(h)?'instagram_click':/wa\.me|whatsapp/.test(h)?'whatsapp_click':a.classList.contains('me')?'signin_open':/\/operators\/edit\//.test(h)?'operator_build_click':/#waitlist|#join/.test(h)?'waitlist_open':/\/3d\//.test(h)?'fly_3d':'');if(n)ev(n,{label:a.textContent.trim().slice(0,60),href:h});},true);addEventListener('submit',(e)=>{if(e.target.querySelector('input[type=email]'))ev('signup_submit',{form:e.target.getAttribute('aria-label')||e.target.id||''});},true);window.tqEv=ev;})()</script>
 </head><body>
-<header class="mhead sm" style="--m:url(/img/envato/ridge-sunrise.webp);--d:url(/img/envato/ridge-sunrise.webp)"><div class="wrap">
-  <div class="crumb"><a class="logo" href="/"><img src="/img/logo-cream.svg" alt="Treqz" width="82" height="22"></a> · <a href="/free-tools/">Free tools</a> · Trek finder</div>
-  <h1>Which Trek in India Is Right for You?</h1>
-  <p>Tell us when you can go, how many days you have and how hard you want it. We pick treks from the Treqz atlas whose sources call that month a good one.</p>
-</div></header>
-<main class="wrap">
-<section id="tool"><div class="tool"><form id="f">
-<label>Month you can go<select id="month"></select></label>
-<label>Days you have<select id="days"><option value="2">Up to 2 days</option><option value="3">Up to 3 days</option><option value="5" selected>Up to 5 days</option><option value="8">Up to 8 days</option><option value="99">Any</option></select></label>
-<label>How hard<select id="level"><option value="beginner">Easy, for beginners</option><option value="moderate">Up to moderate</option><option value="hard">Any, including hard</option></select></label>
-<label>Region<select id="region"><option value="">Anywhere in India</option><option>Uttarakhand</option><option>Himachal</option><option>Kashmir &amp; Ladakh</option><option>Western Ghats</option><option>Sikkim &amp; Darjeeling</option><option>Northeast</option></select></label>
-<button class="btn c" type="submit">Find treks</button></form>
-<div class="out" id="out" aria-live="polite"></div></div>
-<p class="note">Free. No sign-up. Runs in your browser, nothing is saved.</p></section>
-<section><h2>How this works</h2><p class="lead">Each trek in the atlas lists the months its sources call best and possible. We keep treks that fit your days and level, rank &quot;best month&quot; ahead of &quot;possible month&quot;, and then show easier and shorter treks first. Difficulty grades come from each trek&#x27;s own cited sources, so check the trek page for permits, cost and gear before you plan.</p></section>
-<section><div class="toolcta"><div><h2>Fly the trek before you walk it.</h2><p>Every trek in the atlas is rebuilt in 3D from real terrain. Open a result and fly the route camp by camp.</p></div><a class="btn" href="../../treks/">Explore all 59 treks</a></div></section>
-<section><h2>Quick questions</h2><div class="faq"><details><summary>How are the treks ranked?</summary><p>Treks whose sources call your month one of the best come first, then treks where it is only possible. Within each group, easier and shorter treks come first.</p></details><details><summary>Why do I see no treks?</summary><p>Try more days or a harder level. A few months, such as peak monsoon, have few good options.</p></details><details><summary>Does this replace the trek page?</summary><p>No. Open a result for the day-by-day plan, cost, permits and operators, each linked to its source.</p></details></div></section>
-<section><h2>More free tools</h2><div class="grid"><a class="tc tx" href="../5k-running-plan/"><div class="bd"><h3>5 km running plan</h3><p class="meta">Make a 6 to 10 week plan that takes you from your first run to 5 km. Print it or save it as a PDF.</p></div></a><a class="tc tx" href="../running-pace-calculator/"><div class="bd"><h3>Running pace calculator</h3><p class="meta">Enter a distance and a time to get your pace per km, your speed, and estimated 5K, 10K, half and full marathon times.</p></div></a><a class="tc tx" href="../run-club-name-generator/"><div class="bd"><h3>Run club name generator</h3><p class="meta">Get name ideas for your running group: fun, calm or women-only, with your city in the name if you like.</p></div></a></div></section>
+<header class="hero pad" style="min-height:min(84vh,820px);padding-bottom:150px"><img src="/img/envato/map-reading.webp" alt="A trekker reading a map in the mountains" fetchpriority="high"><span class="cr" style="bottom:110px">Reading a map in the mountains / Envato</span><div class="in">
+<nav class="crumb" aria-label="Breadcrumb"><a href="/">Treqz</a> / <a href="/free-tools/">Free tools</a> / <span aria-current="page">Trek finder</span></nav>
+<h1>Which Trek in India Is <em>Right for You?</em></h1>
+<p class="lead">Tell us when you can go, how many days you have and how hard you want it. We pick treks from the Treqz atlas whose sources call that month a good one.</p></div></header>
+<section class="pad" id="tool"><form class="finder" id="f"><input type="hidden" id="month">
+<div class="fld"><label id="ml">Month you can go</label></div>
+<div class="mpick" role="group" aria-labelledby="ml" style="margin-top:0"><button type="button" data-m="1" aria-pressed="false" aria-label="January">Jan</button><button type="button" data-m="2" aria-pressed="false" aria-label="February">Feb</button><button type="button" data-m="3" aria-pressed="false" aria-label="March">Mar</button><button type="button" data-m="4" aria-pressed="false" aria-label="April">Apr</button><button type="button" data-m="5" aria-pressed="false" aria-label="May">May</button><button type="button" data-m="6" aria-pressed="false" aria-label="June">Jun</button><button type="button" data-m="7" aria-pressed="false" aria-label="July">Jul</button><button type="button" data-m="8" aria-pressed="false" aria-label="August">Aug</button><button type="button" data-m="9" aria-pressed="false" aria-label="September">Sep</button><button type="button" data-m="10" aria-pressed="false" aria-label="October">Oct</button><button type="button" data-m="11" aria-pressed="false" aria-label="November">Nov</button><button type="button" data-m="12" aria-pressed="false" aria-label="December">Dec</button></div>
+<div class="f" style="margin-top:18px"><div class="fld"><label for="days">Days you have</label><select id="days"><option value="2">Up to 2 days</option><option value="3">Up to 3 days</option><option value="5" selected>Up to 5 days</option><option value="8">Up to 8 days</option><option value="99">Any</option></select></div><div class="fld"><label for="level">How hard</label><select id="level"><option value="beginner">Easy, for beginners</option><option value="moderate">Up to moderate</option><option value="hard">Any, including hard</option></select></div><div class="fld"><label for="region">Region</label><select id="region"><option value="">Anywhere in India</option><option>Uttarakhand</option><option>Himachal</option><option>Kashmir &amp; Ladakh</option><option>Western Ghats</option><option>Sikkim &amp; Darjeeling</option><option>Northeast</option></select></div><button class="btn" type="submit">Find treks</button></div>
+<p class="fine" style="font-size:13px">Free. No sign-up. Runs in your browser, nothing is saved.</p></form></section>
+<section class="sec pad" style="padding-top:clamp(48px,6vw,80px)"><div class="head"><div><span class="eyebrow">Treks for <span id="rmon"></span></span><h2>Your <em>best matches.</em></h2></div><a class="more" id="rall" href="/guides/">All treks</a></div>
+<div class="res out" id="out" aria-live="polite"></div></section>
+<section class="sec pad"><div class="head rv"><div><span class="eyebrow">How this works</span><h2>Three questions. <em>No guesswork.</em></h2></div></div>
+<div class="steps rv" style="--n:3"><div class="step"><h3>Pick your month</h3><p>Each trek in the atlas lists the months its sources call best and possible. "Best month" ranks ahead of "possible month".</p></div>
+<div class="step"><h3>Set days and level</h3><p>We keep treks that fit your days and level, then show easier and shorter treks first.</p></div>
+<div class="step"><h3>Check the trek page</h3><p>Difficulty grades come from each trek's own cited sources, so check the trek page for permits, cost and gear before you plan.</p></div></div></section>
+<section class="sec pad"><div class="band rv"><div class="ph"><img src="/img/envato/tents-star-trails.webp" alt="Tents under star trails" loading="lazy"><span class="cr">Tents under star trails / Envato</span></div>
+<div class="tx"><span class="eyebrow">Fly it first</span><h2>Fly the trek <em>before you walk it.</em></h2><p class="lead">Every trek in the atlas is rebuilt in 3D from real terrain. Open a result and fly the route camp by camp.</p><div class="acts"><a class="btn" href="/treks/">Explore all 59 treks</a></div></div></div></section>
+<section class="sec pad"><div class="head rv"><div><span class="eyebrow">Or browse</span><h2>Start from <em>a season.</em></h2></div><a class="more" href="/guides/">All guides</a></div>
+<div class="tiles" style="--n:4;--h:340px">
+<a class="tile rv" href="/winter-treks-in-india/"><img src="/img/envato/snow-camp-night.webp" alt="" loading="lazy"><span class="go">→</span><h3>Winter</h3><p>Winter treks in India</p></a>
+<a class="tile rv" href="/monsoon-treks-in-india/"><img src="/img/envato/sahyadri.webp" alt="" loading="lazy"><span class="go">→</span><h3>Monsoon</h3><p>Monsoon treks in India</p></a>
+<a class="tile rv" href="/weekend-treks-in-india/"><img src="/img/envato/kullu-camp.webp" alt="" loading="lazy"><span class="go">→</span><h3>Weekend</h3><p>1 to 2 days</p></a>
+<a class="tile rv" href="/high-altitude-treks-in-india/"><img src="/img/envato/ladakh.webp" alt="" loading="lazy"><span class="go">→</span><h3>High altitude</h3><p>Above 4,500 m</p></a></div></section>
+<section class="sec pad"><div class="head rv"><div><span class="eyebrow">Quick questions</span><h2>Good to <em>know.</em></h2></div></div><div class="faq rv"><details><summary>How are the treks ranked?</summary><p>Treks whose sources call your month one of the best come first, then treks where it is only possible. Within each group, easier and shorter treks come first.</p></details><details><summary>Why do I see no treks?</summary><p>Try more days or a harder level. A few months, such as peak monsoon, have few good options.</p></details><details><summary>Does this replace the trek page?</summary><p>No. Open a result for the day-by-day plan, cost, permits and operators, each linked to its source.</p></details></div></section>
+<section class="sec pad"><div class="head rv"><div><span class="eyebrow">More free tools</span><h2>Keep <em>going.</em></h2></div><a class="more" href="/free-tools/">All free tools</a></div><div class="grid rv" style="--n:3">
+<a class="card" href="../5k-running-plan/"><h3>5 km running plan</h3><p>Make a 6 to 10 week plan that takes you from your first run to 5 km. Print it or save it as a PDF.</p></a>
+<a class="card" href="../running-pace-calculator/"><h3>Running pace calculator</h3><p>Enter a distance and a time to get your pace per km, your speed, and estimated 5K, 10K, half and full marathon times.</p></a>
+<a class="card" href="../run-club-name-generator/"><h3>Run club name generator</h3><p>Get name ideas for your running group: fun, calm or women-only, with your city in the name if you like.</p></a></div></section>
 <script src="/free-tools/tools.js"></script>
 <script>
 const $ = (s) => document.querySelector(s), out = $('#out');
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-MONTHS.forEach((m, i) => { const o = document.createElement('option'); o.value = i + 1; o.textContent = m; $('#month').appendChild(o); });
-$('#month').value = new Date().getMonth() + 1;
+const pickMonth = (m) => { $('#month').value = m; document.querySelectorAll('.mpick button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.m === m)); };
+pickMonth(new Date().getMonth() + 1);
 let treks;
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 async function render() {
+  const m = +$('#month').value;
+  $('#rmon').textContent = MONTHS[m - 1]; $('#rall').href = '/treks-in-' + MONTHS[m - 1].toLowerCase() + '/'; $('#rall').textContent = 'All ' + MONTHS[m - 1] + ' treks';
   out.textContent = 'Finding treks...';
   try { treks ||= await (await fetch('/treks.json')).json(); } catch { out.textContent = 'Could not load the trek list. Reload the page and try again.'; return; }
-  const found = TQ.findTreks(treks, { month: +$('#month').value, maxDays: +$('#days').value, level: $('#level').value, region: $('#region').value }, 9);
+  const found = TQ.findTreks(treks, { month: m, maxDays: +$('#days').value, level: $('#level').value, region: $('#region').value }, 9);
   if (!found.length) { out.textContent = 'No treks match. Try more days or a harder level.'; return; }
-  const ul = document.createElement('ul'); ul.className = 'tcards';
+  out.textContent = '';
   found.forEach((t) => {
-    const li = document.createElement('li'), a = document.createElement('a'); a.href = '/' + t.id + '/';
-    const b = document.createElement('b'); b.textContent = t.name + ' trek';
-    const s1 = document.createElement('span'); s1.textContent = [t.days + (t.days > 1 ? ' days' : ' day'), t.altText, TQ.DIFF[t.diff]].filter(Boolean).join(' · ');
-    const s2 = document.createElement('span'); s2.textContent = t.region + ' · ' + t.fit;
-    a.append(b, s1, s2); li.appendChild(a); ul.appendChild(li);
+    const a = el('a', 'tk'); a.href = '/' + t.id + '/';
+    const ph = el('div', 'ph'), img = el('img'); img.src = t.photo ? '/img/photo/' + t.id + '.webp' : '/img/' + t.id + '.webp'; img.alt = t.name; img.loading = 'lazy';
+    ph.append(img, el('span', 'badge', t.fit === 'best month' ? 'Best month' : 'Possible month'), el('span', 'cr', t.photo ? t.photo.by + ' / Wikimedia Commons' : '3D render, Treqz'));
+    const bd = el('div', 'bd'), meta = el('div', 'meta');
+    [t.days + (t.days > 1 ? ' days' : ' day'), t.altText, t.region].filter(Boolean).forEach((x) => meta.append(el('span', '', x)));
+    const row = el('div', 'row'), d = el('span', '', TQ.DIFF[t.diff] + ' '), dots = el('span', 'diffd');
+    for (let i = 1; i <= 5; i++) dots.append(el('i', i <= t.diff ? 'on' : ''));
+    d.append(dots); row.append(d, el('span', 'fly', 'Fly it in 3D →'));
+    bd.append(el('h3', '', t.name), meta, row); a.append(ph, bd); out.append(a);
   });
-  out.textContent = ''; out.appendChild(ul);
 }
+document.querySelectorAll('.mpick button').forEach((b) => b.addEventListener('click', () => { pickMonth(+b.dataset.m); render(); }));
+['#days', '#level', '#region'].forEach((x) => $(x).addEventListener('change', render));
 $('#f').addEventListener('submit', (e) => { e.preventDefault(); render(); });
 render();
 </script>
-</main>
-<footer class="wrap">Free tools from Treqz, the free running and trekking app for India. They run in your browser: nothing you type is saved or sent. Trek data comes from each trek's cited sources. <a href="/privacy/" style="text-decoration:underline">Privacy</a></footer>
+<footer class="pad">Free tools from Treqz, the free running and trekking app for India. They run in your browser: nothing you type is saved or sent. Trek data comes from each trek's cited sources. Trek photos: Wikimedia Commons, credited on each card. <a href="/privacy/" style="text-decoration:underline">Privacy</a></footer>
 </body></html>
