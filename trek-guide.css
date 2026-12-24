@@ -162,3 +162,6 @@ html.lenis{height:auto;scroll-behavior:auto}.lenis-stopped{overflow:hidden}
 .withsc.pk a{color:var(--c);font-weight:600}
 @media (max-width:900px){.withsc{grid-template-columns:1fr}}
 .wint h3{margin:34px 0 0;font-size:22px}.wint .note{margin-top:10px}   /* the winter block under the month grid on winter-season treks */
+/* quick answer (trek_guides.py): the self-contained summary search snippets and AI answers quote */
+.ov .ans{grid-column:1/-1;margin:0;max-width:62em;padding:20px 24px;border-radius:18px;border:1px solid var(--l);background:rgba(229,252,201,.05);font-size:clamp(16px,1.3vw,18px);line-height:1.6;color:rgba(255,255,255,.86)}
+.ov .ans b{display:block;margin-bottom:6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}

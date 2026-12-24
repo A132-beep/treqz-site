@@ -76,7 +76,21 @@ Distance, days on the trail, highest point, difficulty, best months and the pric
 
 ## Running
 - [Treqz Run](https://treqz.com/run/): territory running; close a loop on foot to claim the hexagon tiles of your city
-- [Run clubs](https://treqz.com/run-clubs/)
+- [Run clubs in India](https://treqz.com/run-clubs/): 92 run clubs in 12 cities, each linked to its source
+<!-- runclubs:start -->
+- [Run clubs in Delhi](https://treqz.com/run-clubs/delhi/): 9 clubs in Delhi NCR, including Daud-E-Dilli, Delhi Run Collective, New Delhi Road Runners. Busiest day: Sunday (4 of 9 clubs). Meeting spots include Nehru Park, Jahanpanah Forest, Connaught Place. Checked 24 Oct 2026.
+- [Run clubs in Mumbai](https://treqz.com/run-clubs/mumbai/): 12 clubs in Mumbai, Navi Mumbai and Thane, including Bombay Running, Mumbai Road Runners, Pudhe Chala Mumbai. Busiest day: Sunday (10 of 12 clubs). Meeting spots include Bandra, Carter Road, Marine Drive. Checked 24 Oct 2026.
+- [Run clubs in Bengaluru](https://treqz.com/run-clubs/bengaluru/): 12 clubs in Bengaluru, including Daud Run Club, Cubbon Run, PaceX Run Club. Busiest day: Sunday (8 of 12 clubs). Meeting spots include Cubbon Park, Lalbagh, Koramangala. Checked 24 Oct 2026.
+- [Run clubs in Hyderabad](https://treqz.com/run-clubs/hyderabad/): 7 clubs in Hyderabad and Secunderabad, including Hyderabad Runners Society, LB Nagar Runners, Run'Rave. Busiest day: Sunday (7 of 7 clubs). Meeting spots include Gachibowli, KBR Park, Jubilee Hills. Checked 24 Oct 2026.
+- [Run clubs in Pune](https://treqz.com/run-clubs/pune/): 7 clubs in Pune and Pimpri-Chinchwad, including Alpha Run Club, Western Ghats Running, Unbound Run Club. Busiest day: Sunday (6 of 7 clubs). Meeting spots include Baner, Koregaon Park, FC Road. Checked 24 Oct 2026.
+- [Run clubs in Chennai](https://treqz.com/run-clubs/chennai/): 7 clubs in Chennai, including VAMOS Run Club, Bessie Flyers, Bat Club. Busiest day: Sunday (6 of 7 clubs). Meeting spots include Besant Nagar, Elliot's Beach, Anna Nagar. Checked 24 Oct 2026.
+- [Run clubs in Kochi](https://treqz.com/run-clubs/kochi/): 5 clubs in Kochi, including Kochi Run Club, Dawnage Run Club, EndorphinKrew. Busiest day: Saturday and Sunday (4 of 5 clubs each). Meeting spots include Panampilly Nagar, Fort Kochi, Kakkanad. Checked 4 Nov 2026.
+- [Run clubs in Coimbatore](https://treqz.com/run-clubs/coimbatore/): 5 clubs in Coimbatore, including CRC, paceHer Run Club, Tez Run Club. Busiest day: Sunday (4 of 5 clubs). Meeting spots include Saibaba Colony, Race Course, Kumaraswamy Lake. Checked 4 Nov 2026.
+- [Run clubs in Ahmedabad](https://treqz.com/run-clubs/ahmedabad/): 8 clubs in Ahmedabad and Gandhinagar, including Run Crew Run Club, RunandRoast, AAVJO. Busiest day: Sunday (6 of 8 clubs). Meeting spots include Navrangpura, Thaltej, the Riverfront. Checked 23 Dec 2026.
+- [Run clubs in Kolkata](https://treqz.com/run-clubs/kolkata/): 7 clubs in Kolkata and New Town, including Calcutta Run Club, Runraw, 365 Represent. Busiest day: Sunday (5 of 7 clubs). Meeting spots include Rabindra Sarovar, Eco Park, Elliot Park. Checked 23 Dec 2026.
+- [Run clubs in Jaipur](https://treqz.com/run-clubs/jaipur/): 7 clubs in Jaipur, including Jaipur Runners Club, Real Arc Club, JOSHH Run Club. Busiest day: Sunday (6 of 7 clubs). Meeting spots include Central Park, Patrika Gate, Jawahar Circle. Checked 23 Dec 2026.
+- [Run clubs in Surat](https://treqz.com/run-clubs/surat/): 6 clubs in Surat, including Awaken Circle, Hydra Run Club, FRC Surat. Busiest day: Saturday and Sunday (2 of 6 clubs each). Meeting spots include Vesu, Dumas Road, Piplod. Checked 23 Dec 2026.
+<!-- runclubs:end -->
 
 ## Free tools
 - [Free tools](https://treqz.com/free-tools/): trek finder, running pace calculator, 5 km plan, run club name generator
