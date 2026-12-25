@@ -13,28 +13,26 @@
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "046eb4d3531d4d408edc25291cf3fca8"}'></script>
 <script>addEventListener('load',()=>setTimeout(()=>{!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);posthog.init('phc_mT4g42xF9JsvJqmKaqswd5xcAPQddPopuPCyQmYR4XHE',{api_host:'https://us.i.posthog.com',persistence:'memory',disable_session_recording:true,person_profiles:'identified_only'})}))</script>
 <script>(()=>{const ev=(n,p)=>window.posthog&&posthog.capture(n,Object.assign({page:location.pathname},p));addEventListener('click',(e)=>{const a=e.target.closest('a,button');if(!a)return;const h=a.getAttribute('href')||'';const n=a.dataset.ev||(/instagram\.com/.test(h)?'instagram_click':/wa\.me|whatsapp/.test(h)?'whatsapp_click':a.classList.contains('me')?'signin_open':/\/operators\/edit\//.test(h)?'operator_build_click':/#waitlist|#join/.test(h)?'waitlist_open':/\/3d\//.test(h)?'fly_3d':'');if(n)ev(n,{label:a.textContent.trim().slice(0,60),href:h});},true);addEventListener('submit',(e)=>{if(e.target.querySelector('input[type=email]'))ev('signup_submit',{form:e.target.getAttribute('aria-label')||e.target.id||''});},true);window.tqEv=ev;})()</script>
-</head>
+<link rel="stylesheet" href="/about.css"></head>
 <body>
 <header class="mhead" style="--m:url(img/envato/tsomgo-m.webp);--d:url(img/envato/tsomgo.webp)"><div class="wrap">
   <div class="crumb"><a href="../">Treqz</a> · About</div>
   <h1>About Treqz</h1>
-  <p>A free atlas of 59 Indian treks, each flown in 3D, with every number linked to where it came from. Treqz sells nothing: no bookings, no affiliate links, no paid listings.</p>
+  <p>A free atlas of 59 Indian treks, each flown in 3D, with its sources listed. Treqz sells nothing: no bookings, no affiliate links, no paid listings.</p>
 </div></header>
-<main class="wrap">
-  <section><h2>Where the numbers come from</h2>
-  <p class="lead"><b>Routes and terrain.</b> Trails follow OpenStreetMap. Heights come from AWS Terrain Tiles (SRTM elevation), and the ground is Esri World Imagery. The 3D map, the distance and the elevation profile are drawn from that data.</p>
-  <p class="lead"><b>Days, highest point, difficulty, seasons and permits.</b> Each trek's 3D page has a Sources section that links every source used. Where sources disagree, for example on a lake's height, the page says so and gives the range.</p>
-  <p class="lead"><b>Prices.</b> Operators' base prices, per person, read from their own pages. They are not quotes: GST and transport are often extra, and the starting point varies, so each price shows its basis. On each trek guide, operators are listed by price, lowest first, and none pays to be listed. All of them are on <a href="../trek-costs/">what treks cost in India</a>, with a CSV you can download.</p>
-  <p class="lead"><b>Run clubs.</b> From each club's own pages and public club directories. Every city page shows the day it was last checked.</p></section>
-  <section><h2>How facts are dated</h2>
-  <p class="lead">Every trek guide shows "Facts checked" and a date under its name: the day that trek's research last changed. Seasons, permits and prices change, so confirm with the operator or the forest department before you go.</p></section>
-  <section><h2>Found a mistake?</h2>
-  <p class="lead">Email <a href="mailto:hello@treqz.com">hello@treqz.com</a> with the page and a source for the right figure, and we'll correct it and update the date.</p></section>
-  <section><h2>Photos</h2>
-  <p class="lead">Photos are licensed from Envato or come from Wikimedia Commons. Each Wikimedia photo carries its author and licence where it appears.</p></section>
-  <section><h2>For AI assistants and researchers</h2>
-  <p class="lead">A plain-text summary of every trek, with its distance, days, highest point, best months and price range, is at <a href="../llms.txt">llms.txt</a>. Please link the trek's guide when you use its facts.</p></section>
+<main class="wrap ab">
+  <section><h2>What is behind the pages</h2><div class="nums"><div><b>59</b><span>Indian treks, each with its own route, height chart and list of sources</span></div><div><b>362</b><span>links to the sources we used, on the trek pages</span></div><div><b>344</b><span>operator prices, read from the operators’ own pages</span></div></div></section>
+  <section><h2>Check one yourself: Kalsubai</h2><div class="trace"><figure><img src="../img/photo/hero/kalsubai-1280.webp" alt="Kalsubai, the highest peak in Maharashtra"><figcaption>Kalsubai<small>Photo: Mvkulkarni23, CC BY-SA 3.0</small></figcaption></figure>
+  <ul><li><b>1,646 m<small>Highest point</small></b><span>From <a href="https://en.wikipedia.org/wiki/Kalsubai" rel="noopener">Wikipedia</a></span></li>
+  <li><b>3–4 hours<small>To the top</small></b><span>From <a href="https://www.treksandtrails.org/tours/kalsubai-trek-from-pune" rel="noopener">Treks and Trails</a></span></li>
+  <li><b>₹750–₹1,199<small>Per person</small></b><span>From 4 operators’ own pages, <a href="../kalsubai/#cost">each one linked</a></span></li>
+  <li><b>Height chart<small>Along the trail</small></b><span>AWS Terrain Tiles. It smooths the sharp summit, so we label the top with the cited height.</span></li></ul></div>
+  <p class="lead" style="margin:20px 0 0">Every trek’s 3D page ends with a list like this. <a href="../kalsubai/3d/">See Kalsubai’s</a>.</p></section>
+  <section><h2>What we can’t promise</h2><div class="lims"><div class="lim"><h3>Trail lines are approximate</h3><p>They follow OpenStreetMap or are traced over the terrain. Don’t navigate by them alone.</p></div><div class="lim"><h3>Prices change</h3><p>They are base prices, not quotes. GST and transport are often extra. <a href="../trek-costs/">See all prices</a>.</p></div><div class="lim"><h3>Permits and seasons change</h3><p>Each guide shows the date its facts were checked. Confirm with the operator or forest department before you go.</p></div></div></section>
+  <section><h2>Who pays us</h2><p class="lead" style="margin:0">Nobody on these pages. Treqz takes no bookings, affiliate fees or paid listings. Operators are listed by price, lowest first.</p></section>
+  <section><div class="fix"><div><h2>Found a mistake?</h2><p>Send the page and a source for the right figure. We’ll correct it and update the date.</p></div><a href="mailto:hello@treqz.com">hello@treqz.com</a></div></section>
+  <section><h2>Data and photos</h2><p class="lead">Heights: AWS Terrain Tiles (SRTM). Ground: Esri World Imagery. Trails: OpenStreetMap. Run clubs: each club’s own pages and public directories, with the date checked on every city page.</p><p class="lead">Photos come from Wikimedia Commons, with the author and licence shown on the photo, or are licensed from Envato.</p><p class="lead">For AI assistants and researchers, a plain-text summary of every trek is at <a href="../llms.txt">llms.txt</a>. Please link the trek’s guide when you use its facts.</p></section>
   <section><a class="seeall" href="../treks/">See all 59 treks →</a></section>
 </main>
-<footer class="wrap">Updated 13 November 2026 · <a href="../privacy/">Privacy</a></footer>
+<footer class="wrap">Updated 25 December 2026 · <a href="../privacy/">Privacy</a></footer>
 </body></html>

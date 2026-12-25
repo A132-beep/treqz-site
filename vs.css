@@ -1,0 +1,33 @@
+/* Comparison pages: both treks' own photos up top, then height, season and price as pictures. */
+.vs{--a:#3b8fd9;--b:#d9772f}
+.vsh{position:relative;padding:0 0 8px}
+.vsp{display:grid;grid-template-columns:1fr 1fr;gap:4px;height:min(62svh,560px)}
+.vsp a{position:relative;overflow:hidden;color:#fff;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;padding:22px var(--pad)}
+.vsp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}.vsp a:hover img{transform:scale(1.04)}
+.vsp a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,36,25,.6),transparent 30%,transparent 50%,rgba(2,36,25,.88))}
+.vsp a>*:not(img){position:relative;z-index:1}
+.vsp b{font-size:clamp(22px,3vw,42px);line-height:1.05;letter-spacing:-.03em}.vsp span{font-weight:600;color:var(--accent);margin-top:6px}
+.vsp small{margin-top:8px;font-size:11px;color:rgba(255,255,255,.8)}
+.vsh h1{font-size:clamp(34px,5vw,68px);letter-spacing:-.035em;line-height:1.02;margin:32px 0 10px;text-wrap:balance}.vsh .crumb{font-size:14px;margin-top:24px;color:var(--mute)}
+.vsh .lead{margin-bottom:0}
+.vs section{padding-top:clamp(44px,6vw,80px)}.vs h2{font-size:clamp(28px,3.4vw,46px)}
+.pan{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}
+.key{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0 0 14px;font-weight:600}.key i,.srow i,.src i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:9px;background:var(--a)}.key .b i,.srow.b i,.src .b i{background:var(--b)}
+.key small{font-weight:400;color:var(--mute);margin-left:6px}
+.prof{position:relative;touch-action:pan-y}.prof svg{display:block;width:100%;height:auto;overflow:visible}
+.prof text{fill:rgba(255,255,255,.62);font:500 12px 'Google Sans Flex',system-ui,sans-serif}.prof .gr{stroke:rgba(255,255,255,.09)}
+.prof .l{fill:none;stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}.prof .la{stroke:var(--a)}.prof .lb{stroke:var(--b)}.prof .fa{fill:var(--a);opacity:.14}.prof .fb{fill:var(--b);opacity:.12}
+.prof circle{stroke:var(--panel);stroke-width:2}
+.tip{position:absolute;top:0;pointer-events:none;background:#fff;color:#03342a;border-radius:10px;padding:8px 12px;font-size:13px;line-height:1.5;white-space:nowrap;transform:translateX(-50%)}.tip[hidden]{display:none}
+.note{font-size:13.5px;color:var(--mute);margin:14px 0 0;max-width:70ch}
+.srow{display:grid;grid-template-columns:minmax(110px,190px) 1fr;gap:16px;align-items:center;margin:0 0 10px;font-weight:600}
+.mon{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}.mon span{display:grid;place-items:center;height:42px;border-radius:7px;font-size:12px;font-weight:600;color:rgba(255,255,255,.5);background:rgba(255,255,255,.04)}
+.mon .y{background:var(--a);color:#021a12}.srow.b .mon .y{background:var(--b)}.mon .m{color:#fff;box-shadow:inset 0 0 0 2px var(--a)}.srow.b .mon .m{box-shadow:inset 0 0 0 2px var(--b)}
+.bar{position:relative;height:58px}.bar::before{content:"";position:absolute;left:0;right:0;top:12px;height:2px;background:var(--line)}
+.bar u{position:absolute;top:6px;height:14px;border-radius:5px;background:var(--a);min-width:8px}.srow.b .bar u{background:var(--b)}
+.bar em{position:absolute;top:2px;width:4px;height:22px;border-radius:2px;background:#fff;box-shadow:0 0 0 2px var(--panel);transform:translateX(-2px)}
+.bar small{position:absolute;top:32px;left:0;white-space:nowrap;font-weight:500;color:var(--mute)}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pick .pan{border-top:4px solid var(--a)}.pick .pan.b{border-top-color:var(--b)}.pick p{margin:0;font-size:17px}.pick a{color:var(--accent)}
+.src{display:grid;grid-template-columns:1fr 1fr;gap:16px}.src h3{margin:0 0 4px;font-size:20px}.src ul{margin:12px 0 0;padding:0;list-style:none}.src li{padding:9px 0;border-top:1px solid var(--line);font-size:14.5px;overflow-wrap:anywhere}.src a{color:var(--accent)}.src small{color:var(--mute)}
+@media(max-width:640px){.pick,.src{grid-template-columns:1fr}.srow{grid-template-columns:1fr;gap:6px;margin-bottom:18px}.pan{padding:16px 14px}.mon span{height:36px;font-size:10px}.vsp{height:52svh}.vsp a{padding:14px}.prof text{font-size:22px}}
+@media(max-width:640px){.vs .cmp{table-layout:fixed;font-size:14px}.vs .cmp :is(th,td){padding:12px 8px;overflow-wrap:anywhere}.vs .cmp tbody th{white-space:normal}.vs .cmp thead th{font-size:15px}.vs .cmp thead th:first-child{width:27%}}
