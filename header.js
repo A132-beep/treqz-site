@@ -24,7 +24,7 @@
   if (home) {
     d.querySelector('.tnav').innerHTML = bar; d.querySelector('#menu nav').innerHTML = burger;
   } else {
-    const join = d.getElementById('join'), cta = join ? [d.body.dataset.cta || 'Get early access', '#join'] : ['Download App', '/#waitlist'];
+    const join = d.getElementById('join'), cta = join ? [d.body.dataset.cta || 'Get early access', '#join'] : ['Join waitlist', '/#waitlist'];
     const link = d.createElement('link'); link.rel = 'stylesheet'; link.href = '/header.css'; d.head.append(link);
     d.body.insertAdjacentHTML('afterbegin', `<a class="skip" href="#main">Skip to content</a><header class="hd"><a class="logo" href="/" aria-label="Treqz home"><img src="/img/treqz-cream.svg" alt="Treqz" width="187" height="40"></a>
 <nav class="tnav" aria-label="Main">${bar}</nav>
