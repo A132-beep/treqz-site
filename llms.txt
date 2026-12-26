@@ -92,6 +92,10 @@ Distance, days on the trail, highest point, difficulty, best months and the pric
 - [Run clubs in Surat](https://treqz.com/run-clubs/surat/): 6 clubs in Surat, including Awaken Circle, Hydra Run Club, FRC Surat. Busiest day: Saturday and Sunday (2 of 6 clubs each). Meeting spots include Vesu, Dumas Road, Piplod. Checked 23 Dec 2026.
 <!-- runclubs:end -->
 
+## Game
+- [Last Bus from Kedarkantha](https://treqz.com/kedarkantha-game/): a free 3D running game by Treqz. Run from the Kedarkantha summit down to Sankri against five runners for one of the last three bus seats. Four ways to play: today's race (new every day, three tries), full trek, explore, and friends (up to 10 people in a room). Works in a phone or computer browser, no install, no account, ₹0. The trail shape comes from OpenStreetMap; distances are squeezed, so it is not a map.
+- [Play it](https://play.treqz.com/): opens the game
+
 ## Free tools
 - [Free tools](https://treqz.com/free-tools/): trek finder, running pace calculator, 5 km plan, run club name generator
 
