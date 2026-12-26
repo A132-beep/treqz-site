@@ -236,6 +236,26 @@
   .scb .lead{margin:20px 0 28px;max-width:26em;font-size:clamp(17px,1.4vw,21px);color:var(--mute)}
   .scb .sc .cr{font-size:1.5cqw}
   @media (max-width:900px){.scb{grid-template-columns:1fr}.scb.r>.sc{order:0}}
+  /* the game, as a bus ticket: --n is the punched notch at each end of the tear line */
+  .game{padding-block:clamp(70px,8vw,130px);overflow-x:clip}
+  .tkt{--p:#fbf3dd;--n:clamp(11px,1.1vw,18px);--r:clamp(18px,1.8vw,30px);display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,23vw,400px);rotate:-1.2deg;color:#1d1d1b;filter:drop-shadow(0 24px 40px rgba(0,0,0,.3))}
+  .t-main,.t-stub{background:var(--p)}
+  .t-main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);overflow:hidden;border-radius:var(--r) 0 0 var(--r);-webkit-mask:radial-gradient(circle at 100% 0,transparent var(--n),#000 calc(var(--n) + .5px)) 0 0/100% 51% no-repeat,radial-gradient(circle at 100% 100%,transparent var(--n),#000 calc(var(--n) + .5px)) 0 100%/100% 51% no-repeat;mask:radial-gradient(circle at 100% 0,transparent var(--n),#000 calc(var(--n) + .5px)) 0 0/100% 51% no-repeat,radial-gradient(circle at 100% 100%,transparent var(--n),#000 calc(var(--n) + .5px)) 0 100%/100% 51% no-repeat}
+  .t-main img{width:100%;height:100%;object-fit:cover;object-position:46% 50%}
+  .t-in{padding:clamp(24px,3vw,56px)}
+  .t-in h2{font-size:clamp(38px,3.7vw,72px);line-height:.98;letter-spacing:-.045em;color:#b3361f}
+  .t-in p{margin:clamp(14px,1.2vw,22px) 0 0;font-size:clamp(16px,1.2vw,21px);line-height:1.4;color:#4b4538;text-wrap:pretty}
+  .t-in dl{display:grid;grid-template-columns:auto 1fr;gap:clamp(14px,1.3vw,24px) clamp(28px,3vw,60px);margin:clamp(22px,2.2vw,42px) 0 0}
+  .t-in dt,.t-stub div{font-size:clamp(14px,1vw,17px);color:#6b6252}
+  .t-in dd{margin:2px 0 0;font-weight:650;font-size:clamp(18px,1.5vw,27px);line-height:1.15;letter-spacing:-.02em}
+  .t-stub{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:clamp(24px,2.4vw,44px);border-radius:0 var(--r) var(--r) 0;-webkit-mask:radial-gradient(circle at 0 0,transparent var(--n),#000 calc(var(--n) + .5px)) 0 0/100% 51% no-repeat,radial-gradient(circle at 0 100%,transparent var(--n),#000 calc(var(--n) + .5px)) 0 100%/100% 51% no-repeat;mask:radial-gradient(circle at 0 0,transparent var(--n),#000 calc(var(--n) + .5px)) 0 0/100% 51% no-repeat,radial-gradient(circle at 0 100%,transparent var(--n),#000 calc(var(--n) + .5px)) 0 100%/100% 51% no-repeat}
+  .t-stub::before{content:'';position:absolute;left:0;top:calc(var(--n) + 8px);bottom:calc(var(--n) + 8px);border-left:3px dashed #a3936c}
+  .t-stub b{display:block;margin-top:4px;font-size:clamp(34px,3.3vw,60px);line-height:1;letter-spacing:-.03em;color:#1d1d1b;font-variant-numeric:tabular-nums}
+  .t-stub .btn{justify-content:center;height:clamp(54px,4.2vw,74px);padding:0 16px;background:#f0a91f;color:#1d1d1b;font-size:clamp(17px,1.3vw,22px)}
+  @media (max-width:900px){.tkt,.t-main{grid-template-columns:minmax(0,1fr)}.t-main img{height:auto;aspect-ratio:16/10}
+    .t-main{border-radius:var(--r) var(--r) 0 0;-webkit-mask-image:radial-gradient(circle at 0 100%,transparent var(--n),#000 calc(var(--n) + .5px)),radial-gradient(circle at 100% 100%,transparent var(--n),#000 calc(var(--n) + .5px));mask-image:radial-gradient(circle at 0 100%,transparent var(--n),#000 calc(var(--n) + .5px)),radial-gradient(circle at 100% 100%,transparent var(--n),#000 calc(var(--n) + .5px));-webkit-mask-size:51% 100%;mask-size:51% 100%;-webkit-mask-position:0 0,100% 0;mask-position:0 0,100% 0}
+    .t-stub{gap:20px;border-radius:0 0 var(--r) var(--r);-webkit-mask-image:radial-gradient(circle at 0 0,transparent var(--n),#000 calc(var(--n) + .5px)),radial-gradient(circle at 100% 0,transparent var(--n),#000 calc(var(--n) + .5px));mask-image:radial-gradient(circle at 0 0,transparent var(--n),#000 calc(var(--n) + .5px)),radial-gradient(circle at 100% 0,transparent var(--n),#000 calc(var(--n) + .5px));-webkit-mask-size:51% 100%;mask-size:51% 100%;-webkit-mask-position:0 0,100% 0;mask-position:0 0,100% 0}
+    .t-stub::before{left:calc(var(--n) + 8px);right:calc(var(--n) + 8px);top:0;bottom:auto;border-left:0;border-top:3px dashed #a3936c}}
 </style>
 <link rel="stylesheet" href="collage.css">
 <link rel="icon" href="/favicon.ico?v=d7a48e7d" sizes="32x32"><link rel="icon" href="/favicon.svg?v=d7a48e7d" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=d7a48e7d"><meta property="og:type" content="website"><meta property="og:site_name" content="Treqz"><meta property="og:url" content="https://treqz.com/"><meta property="og:title" content="Treqz: running and trekking app for India"><meta property="og:description" content="Free running and trekking app for India. Track runs and treks, claim your city on the map, compete with friends and earn rewards. Fly 59 treks in 3D."><meta property="og:image" content="https://treqz.com/img/treqz/tq-team-9.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@Treqzapp"><meta name="twitter:title" content="Treqz: running and trekking app for India"><meta name="twitter:description" content="Free running and trekking app for India. Track runs and treks, claim your city on the map, compete with friends and earn rewards. Fly 59 treks in 3D."><meta name="twitter:image" content="https://treqz.com/img/treqz/tq-team-9.webp">
@@ -353,6 +373,15 @@
       <div class="pill pa" style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Sankri<small>Start · 1,950 m</small></span></div>
       <div class="pill pb" style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Summit<small>Kedarkantha · 3,810 m</small></span></div>
     </div>
+</section>
+
+<section class="game pad" id="game" aria-label="The Kedarkantha game">
+  <div class="tkt fade">
+    <div class="t-main"><img loading="lazy" src="img/treqz/tq-game-kedarkantha.webp" alt="Runners from the game on the snowy Kedarkantha summit, under prayer flags" width="1920" height="1080">
+      <div class="t-in"><h2>Last Bus from Kedarkantha</h2><p>A free 3D running game. Avalanches, mules and chai stops, all the way down.</p>
+        <dl><div><dt>From</dt><dd>Summit</dd></div><div><dt>To</dt><dd>Sankri</dd></div><div><dt>Fare</dt><dd>₹0</dd></div><div><dt>Seats</dt><dd>You and friends</dd></div></dl></div></div>
+    <div class="t-stub"><div>Next race in<b id="nextrace"></b></div><a class="btn" href="https://play.treqz.com/" data-ev="play_game">Play the game</a></div>
+  </div>
 </section>
 
 <section class="nosig pad" id="nosig" aria-label="No signal? No stress.">
@@ -484,6 +513,11 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 $$('.split').forEach((el) => { el.innerHTML = el.innerHTML.split(/(<br>)/).map((p) => p === '<br>' ? p : p.trim().split(/\s+/).filter(Boolean).map((w, i) => `<span class="w"><span style="transition-delay:${i * 50}ms">${w}</span></span>`).join(' ')).join(''); });
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
 $$('.split,.fade,.sc').forEach((el) => io.observe(el)); document.documentElement.classList.add('sc-js');
+
+/* the game starts a new race at midnight, in the player's own time */
+const tick = () => { const n = new Date(), t = Math.max(0, (new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1) - n) / 1000 | 0), p = (x) => String(x).padStart(2, '0');
+  $('#nextrace').textContent = `${p(t / 3600 | 0)}:${p((t / 60 | 0) % 60)}:${p(t % 60)}`; };
+tick(); setInterval(tick, 1000);
 
 /* scenes: photo ring turns, slogan rides the road, athletes drift, screens fan out, trail draws */
 const row = $('#row'), slogan = $('#slogan'), stage = $('#stage');
