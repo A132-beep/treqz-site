@@ -66,7 +66,7 @@ h3{font-size:22px;letter-spacing:-.02em;margin:0 0 14px}
 @keyframes pulse{50%{stroke-opacity:.15}}
 .tmap figcaption{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;font-size:12px;color:var(--m)}.tmap figcaption b{color:#fff;font-size:14px;font-weight:600}
 .chs{display:grid;gap:14px}
-.ch{transition:border-color .4s,opacity .4s;opacity:.55}.ch.on{opacity:1;border-color:rgba(229,252,201,.45)}
+.ch{transition:border-color .4s,opacity .4s;}.ch.on{border-color:var(--c)}.ch:not(.on) .dn b{color:rgba(229,252,201,.7)}
 .ch{padding:22px 22px 24px;border-radius:22px;background:var(--deep);border:1px solid var(--l)}
 .dn{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;font-size:12px;color:var(--m)}
 .dn b{font-size:44px;line-height:.9;font-weight:300;letter-spacing:-.05em;color:var(--c)}
@@ -93,7 +93,8 @@ h3{font-size:22px;letter-spacing:-.02em;margin:0 0 14px}
 .k span{font-size:26px}.k b{display:block;margin:10px 0 6px;font-size:18px}.k p{margin:0 0 10px;font-size:14px;color:var(--m)}.k a{font-size:12px;color:var(--c)}
 
 .faq details{border-top:1px solid var(--l);padding:16px 0;max-width:900px}
-.faq summary{font-size:18px;font-weight:600;cursor:pointer;list-style:none}.faq summary::after{content:" +";color:var(--c)}.faq details[open] summary::after{content:" –"}
+.faq summary{display:flex;justify-content:space-between;gap:20px;font-size:18px;font-weight:600;cursor:pointer;list-style:none}.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:24px;height:24px;text-align:center;font-size:24px;line-height:24px;color:var(--c)}.faq details[open] summary::after{rotate:45deg}
 .faq p{margin:8px 0 0;color:var(--m)}
 
 .rel{padding-block:clamp(32px,4vw,56px);border-top:1px solid var(--l)}.rel h2{font-size:clamp(22px,2.4vw,32px);margin:0 0 14px;color:var(--c)}.rel p{margin:0;line-height:2;color:var(--m)}.rel a{color:#fff;text-decoration:underline;text-decoration-color:rgba(229,252,201,.4);text-underline-offset:3px}.rel a:hover{color:var(--c)}
@@ -105,10 +106,12 @@ footer{padding-block:40px;border-top:1px solid var(--l);color:var(--m);font-size
 @media (max-width:900px){
   .hero{grid-template-columns:1fr;grid-template-rows:auto;padding-top:96px}   /* phones: photo, then name, then numbers */
   .hero>img{grid-column:1;grid-row:1;height:44svh}.ht{grid-row:2}.glass{grid-row:3;grid-template-columns:1fr 1fr}
+  .hero h1{font-size:min(44px,10vw)}   /* the longest names (Agasthyarkoodam) still fit */
   .credit{top:calc(96px + 44svh - 26px);bottom:auto}
   .fly{grid-column:1/-1;justify-self:stretch;justify-content:center}
   .ov,.costs{grid-template-columns:1fr}.no{width:40px;height:40px;font-size:18px}
-  .rt{grid-template-columns:1fr}.tmap{top:128px;z-index:3}.tmap svg{height:34svh}.tmap figcaption span{display:none}   /* phones: a short map pinned on top */
+  .rt{grid-template-columns:1fr}.tmap{top:70px;z-index:3}.tmap svg{height:180px}.tmap figcaption{padding:8px 14px}.tmap figcaption span{display:none}   /* phones: a short map pinned on top */
+  html{scroll-padding-top:76px}body:has(.jump) .hd{position:absolute}.jump{top:0}   /* the section bar takes the header's place, so the text keeps most of the screen */
   .months{grid-template-columns:repeat(6,1fr)}.m{height:96px;padding:10px}
   .know{grid-template-columns:1fr}
   .nr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * var(--pad));padding-inline:var(--pad);scrollbar-width:none}.nr .tk{flex:0 0 70vw;scroll-snap-align:start}
@@ -132,7 +135,6 @@ html.lenis{height:auto;scroll-behavior:auto}.lenis-stopped{overflow:hidden}
   /* scroll reveals (the script adds .in as each part comes into view) */
   .anim :is(.sh,.ov,.ch,.m,.costs,.op,.k,.faq details,.note,.near h2,.tk){opacity:0;translate:0 26px;transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),translate .9s cubic-bezier(.2,.7,.2,1) var(--d,0s),border-color .4s,background .3s}
   .anim :is(.sh,.ov,.ch,.m,.costs,.op,.k,.faq details,.note,.near h2,.tk).in{opacity:1;translate:0}
-  .anim .ch:not(.on).in{opacity:.55}   /* the stop list keeps its dimmed, not-yet-read state */
   .anim .no{transition:scale .6s cubic-bezier(.3,1.6,.4,1) .15s}.anim .sh:not(.in) .no{scale:.4}
   .anim .m:not(.in){translate:0 18px;scale:.94}
   .anim .elev .prof>svg:first-child{clip-path:inset(0 100% 0 0);transition:clip-path 1.8s cubic-bezier(.6,0,.2,1) .2s}   /* the climb draws left to right */
@@ -150,7 +152,7 @@ html.lenis{height:auto;scroll-behavior:auto}.lenis-stopped{overflow:hidden}
   .jump a i{transition:background .3s,color .3s}.jump a.on i{background:var(--bg);color:var(--c);border-color:var(--bg)}
   .faq details::details-content{block-size:0;overflow:hidden;transition:block-size .45s cubic-bezier(.2,.7,.2,1),content-visibility .45s allow-discrete}
   .faq details[open]::details-content{block-size:auto}
-  .faq summary::after{display:inline-block;transition:rotate .35s}.faq details[open] summary::after{rotate:180deg}
+  .faq summary::after{transition:rotate .35s}
 }
 
 /* a block with a collage scene beside it (collage.css): When to go, What to pack */
@@ -161,6 +163,7 @@ html.lenis{height:auto;scroll-behavior:auto}.lenis-stopped{overflow:hidden}
 .withsc.pk p{margin:0 0 16px;max-width:34em;color:var(--m)}
 .withsc.pk a{color:var(--c);font-weight:600}
 @media (max-width:900px){.withsc{grid-template-columns:1fr}}
+@media (max-width:600px){.withsc .months{grid-template-columns:repeat(4,minmax(0,1fr))}.m{height:84px}}   /* "Possible" needs 57px */
 .wint h3{margin:34px 0 0;font-size:22px}.wint .note{margin-top:10px}   /* the winter block under the month grid on winter-season treks */
 /* quick answer (trek_guides.py): the self-contained summary search snippets and AI answers quote */
 .ov .ans{grid-column:1/-1;margin:0;max-width:62em;padding:20px 24px;border-radius:18px;border:1px solid var(--l);background:rgba(229,252,201,.05);font-size:clamp(16px,1.3vw,18px);line-height:1.6;color:rgba(255,255,255,.86)}

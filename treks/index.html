@@ -53,8 +53,8 @@
   a:hover .ph img{transform:scale(1.05)}
 
   /* reveal: headings rise word by word, blocks fade up, as each section scrolls in */
-  .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
-  .w>span{display:inline-block;transform:translateY(105%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+  .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.2em;margin-bottom:-.12em}   /* room for the tail of a y or g */
+  .w>span{display:inline-block;transform:translateY(125%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
   .in .w>span{transform:none}
   .fade{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
   .fade.in,.in .fade{opacity:1;transform:none}
@@ -93,6 +93,7 @@
   .find.on .fld::before{opacity:0}
   .fld b{display:block;font-size:12px;font-weight:600;letter-spacing:-.02em}
   .fld span,.fld input{display:block;width:100%;border:0;background:none;padding:2px 0 0;font:500 14px var(--f);color:#51606a;outline:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  @media (max-width:767px){.fld input{font-size:16px}}   /* iOS zooms the page on smaller fields */
   .fld input::placeholder{color:#8a979e}
   .fld .set{color:var(--bg);font-weight:600}
   .go{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;height:52px;min-width:52px;padding:0 16px;border-radius:80px;border:0;background:var(--accent);color:var(--bg);font:600 15px var(--f);cursor:pointer;transition:padding .4s cubic-bezier(.2,.8,.2,1),transform .2s}
@@ -228,6 +229,7 @@
   .mapui h2{margin:18px 0 14px}
   .mapui .rlist{margin-top:auto}
   .dot{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(229,252,201,.16),0 0 18px 4px rgba(229,252,201,.4);transform:scale(var(--k,1));transition:transform .3s}
+  .dot::after{content:'';position:absolute;inset:-7px;border-radius:50%}   /* a 24px tap area round the 10px dot */
   .dot:hover,.dot:focus-visible{transform:scale(calc(var(--k,1) * 1.8));outline:none}
   .dot b{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:0;white-space:nowrap;font-weight:600;font-size:11px;letter-spacing:-.02em;background:var(--bg);padding:3px 7px;border-radius:5px;transition:opacity .2s;pointer-events:none}
   .dot.w b{left:auto;right:14px}   /* eastern dots label to the left */
@@ -336,11 +338,11 @@
 <nav class="trail" id="trail" aria-label="Page progress"><svg viewBox="0 0 40 260" aria-hidden="true"><path class="tb" d="M20 255 C4 230 36 210 18 185 C4 165 36 145 20 120 C6 98 36 78 20 55 C8 38 30 20 22 5"/><path class="td" id="trD" d="M20 255 C4 230 36 210 18 185 C4 165 36 145 20 120 C6 98 36 78 20 55 C8 38 30 20 22 5"/><g id="trC"></g><circle id="trH" r="4.5"/></svg><span class="ttag" id="trT"></span></nav>
 <main>
 <section class="intro" aria-label="Treqz">
-  <div class="bgw"><video autoplay muted loop playsinline poster="img/envato/ridge.webp" aria-label="A hiker walking along a snowy mountain ridge"><source src="img/envato/ridge-m.mp4" type="video/mp4" media="(max-width:767px)"><source src="img/envato/ridge-4k.mp4" type='video/mp4; codecs="hvc1"' media="(min-width:1280px) and (min-resolution:1.5dppx), (min-width:2200px)"><source src="img/envato/ridge.mp4" type="video/mp4"></video></div>
+  <div class="bgw"><video autoplay muted loop playsinline poster="img/envato/ridge.webp" aria-label="A hiker walking along a snowy mountain ridge"><source src="img/envato/ridge-web.mp4" type="video/mp4" media="(min-width:768px)"></video></div>
   <div class="t">
     <a class="offline fade" href="kedarkantha/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.2-2.8M19 13a10 10 0 0 0-3-2.2M2 9.5a15 15 0 0 1 4.5-2.8M22 9.5A15 15 0 0 0 12 5.5"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg><span class="lg">No signal? Save the map offline · now on Kedarkantha</span><span class="sm">Offline maps · now on Kedarkantha</span></a>
     <h1 class="split">Fly the trail before you walk it.</h1>
-    <p class="fade" style="--dl:.45s">Every trail in India, flown in 3D before you walk it.</p>
+    <p class="fade" style="--dl:.45s">See the route in 3D first. Starting with 59 treks in India.</p>
     <form class="find fade" id="find" style="--dl:.6s" role="search">
       <span class="thumb" id="thumb" aria-hidden="true"></span>
       <label class="fld" data-f="where"><b>Where</b><input id="fWhere" placeholder="Trek, region or peak" autocomplete="off" aria-controls="pop" aria-expanded="false"></label>
@@ -376,7 +378,7 @@
 <section class="light about" id="about">
   <div class="amedia" aria-hidden="true">
     <figure style="--i:0"><img src="img/envato/camp.webp" alt="" loading="lazy"><figcaption class="cap">Camp in the Himalaya · Photo: Barefoot_traveller / Envato</figcaption></figure>
-    <figure style="--i:1"><img src="img/envato/photographer.webp" alt="" loading="lazy"><figcaption class="cap">In the Himalaya · Photo: Dmitry_Rukhlenko / Envato</figcaption></figure>
+    <figure style="--i:1"><img src="img/envato/photographer-sm.webp" alt="" loading="lazy"><figcaption class="cap">In the Himalaya · Photo: Dmitry_Rukhlenko / Envato</figcaption></figure>
     <figure style="--i:2"><img src="img/envato/thangsing.webp" alt="" loading="lazy"><figcaption class="cap">Thangsing, Sikkim · Photo: ImageSourceCur / Envato</figcaption></figure>
   </div>
   <div class="apan">
@@ -396,9 +398,9 @@
 
 <section class="combine" id="plan">
   <div class="stick">
-    <figure class="pf on"><img src="img/envato/lahaul-snow.webp" alt="" loading="lazy"><figcaption class="cap">Lahaul, Himachal · Photo: Dmitry_Rukhlenko / Envato</figcaption></figure>
-    <figure class="pf"><img src="img/envato/spiti.webp" alt="" loading="lazy"><figcaption class="cap">Spiti valley, Himachal · Photo: Dmitry_Rukhlenko / Envato</figcaption></figure>
-    <figure class="pf"><img src="img/envato/kedarnath.webp" alt="" loading="lazy"><figcaption class="cap">Kedarnath, Uttarakhand · Photo: wirestock / Envato</figcaption></figure>
+    <figure class="pf on"><img src="img/envato/lahaul-snow-sm.webp" alt="" loading="lazy"><figcaption class="cap">Lahaul, Himachal · Photo: Dmitry_Rukhlenko / Envato</figcaption></figure>
+    <figure class="pf"><img src="img/envato/spiti-sm.webp" alt="" loading="lazy"><figcaption class="cap">Spiti valley, Himachal · Photo: Dmitry_Rukhlenko / Envato</figcaption></figure>
+    <figure class="pf"><img src="img/envato/kedarnath-sm.webp" alt="" loading="lazy"><figcaption class="cap">Kedarnath, Uttarakhand · Photo: wirestock / Envato</figcaption></figure>
     <figure class="pf"><img src="img/envato/dhauladhar.webp" alt="" loading="lazy"><figcaption class="cap">Dhauladhar range, Himachal · Photo: YamanKumarPhotography / Envato</figcaption></figure>
     <div><h2>Plan it in one place</h2><span class="roll" id="roll"><span>+Month</span><span>+Route in 3D</span><span>+Permits</span><span>+Operators</span></span>
       <p class="lead">Pick when you can go, fly the trail, check the rules, then compare who runs it. No sign-up.</p></div>
@@ -428,14 +430,14 @@
 </section>
 
 <div class="banner">
-  <div class="ph"><img src="img/envato/ladakh-2.webp" alt="" loading="lazy"><span class="cap" style="top:12px;bottom:auto">Ladakh · Photo: Moderngolf_9 / Envato</span></div>
+  <div class="ph"><img src="img/envato/ladakh-2-sm.webp" alt="" loading="lazy"><span class="cap" style="top:12px;bottom:auto">Ladakh · Photo: Moderngolf_9 / Envato</span></div>
   <div class="t"><h2 style="font-size:clamp(28px,3.4vw,48px)">Follow the trail</h2><a class="pill light" href="https://www.instagram.com/treqz_india/" target="_blank" rel="noopener">@treqz_india <i>↗</i></a></div>
 </div>
 
 <!-- seo:start -->
 <section id="atlas" class="pad"><div class="wrap">
-  <h2>Every Trek in India, by Region</h2>
-  <p class="lead">Treqz is a free atlas of trekking in India. Each of these 59 treks is rebuilt in 3D from satellite elevation data and imagery, so you can fly the route camp by camp before you go: Himalayan winter summits, high passes and glacier walks, monsoon ridges in the Western Ghats and the root bridges of Meghalaya. Trek pages give the day-by-day itinerary, best months, cost, permits, gear and operators, each linked to its source. We don't run treks or take commissions.</p>
+  <h2>Treks in India, by Region</h2>
+  <p class="lead">Treqz is a free trekking atlas, starting with India. Each of these 59 treks is rebuilt in 3D from satellite elevation data and imagery, so you can fly the route camp by camp before you go: Himalayan winter summits, high passes and glacier walks, monsoon ridges in the Western Ghats and the root bridges of Meghalaya. Trek pages give the day-by-day itinerary, best months, cost, permits, gear and operators, each linked to its source. We don't run treks or take commissions.</p>
   <p class="guides"><b>Most searched treks</b>: <a href="triund/">Triund</a> · <a href="kedarkantha/">Kedarkantha</a> · <a href="hamptapass/">Hampta Pass</a> · <a href="valleyofflowers/">Valley of Flowers</a> · <a href="brahmatal/">Brahmatal</a> · <a href="harkidun/">Har Ki Dun</a> · <a href="sandakphu/">Sandakphu</a> · <a href="chadar/">Chadar</a> · <a href="roopkund/">Roopkund</a></p>
   <p class="guides"><b>Uttarakhand</b>: <a href="kedarkantha/">Kedarkantha</a> · <a href="brahmatal/">Brahmatal</a> · <a href="dayara/">Dayara Bugyal</a> · <a href="harkidun/">Har Ki Dun</a> · <a href="nagtibba/">Nag Tibba</a> · <a href="chopta/">Chopta Chandrashila</a> · <a href="kuaripass/">Kuari Pass</a> · <a href="valleyofflowers/">Valley of Flowers</a> · <a href="roopkund/">Roopkund</a> · <a href="pangarchulla/">Pangarchulla</a> · <a href="alibedni/">Ali–Bedni Bugyal</a> · <a href="balipass/">Bali Pass</a> · <a href="phulara/">Phulara Ridge</a> · <a href="kedartal/">Kedartal</a> · <a href="gaumukh/">Gaumukh Tapovan</a> · <a href="pindari/">Pindari Glacier</a> · <a href="kafni/">Kafni Glacier</a> · <a href="panchachuli/">Panchachuli Base</a> · <a href="madmaheshwar/">Madmaheshwar</a> · <a href="dodital/">Dodital</a> · <a href="satopanth/">Satopanth Tal</a></p>
   <p class="guides"><b>Himachal</b>: <a href="triund/">Triund</a> · <a href="hamptapass/">Hampta Pass</a> · <a href="bhrigu/">Bhrigu Lake</a> · <a href="beaskund/">Beas Kund</a> · <a href="pinparvati/">Pin Parvati Pass</a> · <a href="rupin/">Rupin Pass</a> · <a href="buranghati/">Buran Ghati</a> · <a href="kareri/">Kareri Lake</a> · <a href="prashar/">Prashar Lake</a> · <a href="sarpass/">Sar Pass</a> · <a href="kheerganga/">Kheerganga</a> · <a href="indrahar/">Indrahar Pass</a></p>
@@ -451,7 +453,7 @@
 <!-- seo:end -->
 </main>
 <footer class="wrap">
-  <div><img src="img/logo-cream.svg" alt="Treqz" width="105" height="28" style="height:28px;width:auto;margin-bottom:14px"><p class="mute" style="margin:0;line-height:1.5">A free, neutral atlas of trekking in India.</p></div>
+  <div><img src="img/logo-cream.svg" alt="Treqz" width="105" height="28" style="height:28px;width:auto;margin-bottom:14px"><p class="mute" style="margin:0;line-height:1.5">A free, neutral trekking atlas.</p></div>
   <div class="big"><a href="guides/">Guides</a><a href="treks-in-october/" id="fMonth">Months</a><a href="https://www.instagram.com/treqz_india/" target="_blank" rel="noopener">Instagram</a></div>
   <div class="mute" style="line-height:1.8"><a href="treks-in-uttarakhand/">Uttarakhand</a><br><a href="treks-in-himachal/">Himachal Pradesh</a><br><a href="treks-in-kashmir-and-ladakh/">Kashmir and Ladakh</a><br><a href="treks-in-sikkim-and-darjeeling/">Sikkim and Darjeeling</a><br><a href="treks-in-northeast-india/">Northeast India</a><br><a href="treks-in-western-ghats/">Western Ghats</a><br><a href="dholkal/">Central India</a></div>
   <div class="fine">

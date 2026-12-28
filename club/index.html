@@ -38,7 +38,7 @@
 <script>(()=>{const ev=(n,p)=>window.posthog&&posthog.capture(n,Object.assign({page:location.pathname},p));addEventListener('click',(e)=>{const a=e.target.closest('a,button');if(!a)return;const h=a.getAttribute('href')||'';const n=a.dataset.ev||(/instagram\.com/.test(h)?'instagram_click':/wa\.me|whatsapp/.test(h)?'whatsapp_click':a.classList.contains('me')?'signin_open':/\/operators\/edit\//.test(h)?'operator_build_click':/#waitlist|#join/.test(h)?'waitlist_open':/\/3d\//.test(h)?'fly_3d':'');if(n)ev(n,{label:a.textContent.trim().slice(0,60),href:h});},true);addEventListener('submit',(e)=>{if(e.target.querySelector('input[type=email]'))ev('signup_submit',{form:e.target.getAttribute('aria-label')||e.target.id||''});},true);window.tqEv=ev;})()</script>
 </head><body>
 <header class="mhead sm" style="--m:url(/img/treqz/tq-team-8.webp);--d:url(/img/treqz/tq-team-8.webp)"><div class="wrap">
-  <div class="crumb"><a class="logo" href="/"><img src="/img/logo-cream.svg" alt="Treqz" width="82" height="22"></a> · <a href="/clubs/">Run club pages</a> · <span id="crumb">Club</span></div>
+  <div class="crumb"><a class="logo" href="/"><img src="/img/logo-cream.svg" alt="Treqz" width="82" height="22"></a><a href="/clubs/">Run club pages</a> · <span id="crumb">Club</span></div>
   <h1 id="name">Loading the club…</h1>
   <p id="about"></p><div class="chips" id="chips"></div>
 </div></header>

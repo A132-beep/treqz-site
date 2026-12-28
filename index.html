@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Treqz: running and trekking app for India</title>
+<title>Treqz: free running and trekking app</title>
 <link rel="canonical" href="https://treqz.com/">
 <script src="/veil.js"></script>
-<meta name="description" content="Free running and trekking app for India. Track runs and treks, claim your city on the map, compete with friends and earn rewards. Fly 59 treks in 3D.">
+<meta name="description" content="Free running and trekking app. Track runs and treks, claim your city on the map, compete with friends and earn rewards. Fly treks in 3D, starting with 59 in India.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link media="print" onload="this.media='all'" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..700&display=swap">
 <link rel="stylesheet" href="header.css">
@@ -31,13 +31,13 @@
 
   /* reveal: headings rise word by word, blocks fade up */
   .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
-  .w>span{display:inline-block;transform:translateY(105%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+  .w>span{display:inline-block;transform:translateY(125%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
   .in .w>span{transform:none}
   .fade{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--dl,0s)}
   .fade.in{opacity:1;transform:none}
 
   /* header, hero and quest follow Figma frame 7:49 (1920 wide); calc(N * var(--u)) is N Figma px */
-  .top{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;height:max(64px,calc(126 * var(--u)));padding-inline:max(16px,9vw)}
+  .top{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;height:max(64px,calc(126 * var(--u)));padding-inline:var(--pad)}
   .top .logo img{height:max(24px,calc(40 * var(--u)));width:auto}
   /* menu: a burger next to Download App opens a dropdown (header.css; native popover: Esc and outside-click close it) */
   .top .acts{display:flex;align-items:center;gap:10px}
@@ -51,7 +51,8 @@
   .hero-t .chip{display:inline-flex;align-items:center;height:max(32px,calc(62 * var(--u)));padding:0 max(14px,calc(24 * var(--u)));border:1px solid rgba(255,255,255,.5);border-radius:99px;font-size:max(13px,calc(18 * var(--u)))}
   .hero-t h1{font-size:clamp(44px,6.6vw,96px);line-height:.98;margin-top:calc(35 * var(--u))}
   .hero-t p{max-width:calc(930 * var(--u));margin:calc(25 * var(--u)) auto 0;font-size:max(15px,calc(26 * var(--u)));line-height:1.65;color:rgba(255,255,255,.9)}
-  .hero-t .btn{height:max(46px,calc(76 * var(--u)));padding:0 max(22px,calc(34 * var(--u)));margin-top:calc(39 * var(--u));font-size:max(15px,calc(22 * var(--u)))}
+  .hero-t .btn{height:max(46px,calc(76 * var(--u)));padding:0 max(22px,calc(34 * var(--u)));font-size:max(15px,calc(22 * var(--u)))}
+  .hero-t .two{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:max(18px,calc(39 * var(--u)))}
   .hq .s{position:absolute;top:0;left:50%;width:calc(1920 * var(--u));height:100%;margin-left:calc(-960 * var(--u))}   /* the Figma stage, centred */
   .hq .s>*{position:absolute}
   /* photo drum: cards on the outside of a slowly turning cylinder; three face us at a time, the middle one nearest */
@@ -259,9 +260,9 @@
     .t-stub::before{left:calc(var(--n) + 8px);right:calc(var(--n) + 8px);top:0;bottom:auto;border-left:0;border-top:3px dashed #a3936c}}
 </style>
 <link rel="stylesheet" href="collage.css">
-<link rel="icon" href="/favicon.ico?v=d7a48e7d" sizes="32x32"><link rel="icon" href="/favicon.svg?v=d7a48e7d" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=d7a48e7d"><meta property="og:type" content="website"><meta property="og:site_name" content="Treqz"><meta property="og:url" content="https://treqz.com/"><meta property="og:title" content="Treqz: running and trekking app for India"><meta property="og:description" content="Free running and trekking app for India. Track runs and treks, claim your city on the map, compete with friends and earn rewards. Fly 59 treks in 3D."><meta property="og:image" content="https://treqz.com/img/treqz/tq-team-9.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@Treqzapp"><meta name="twitter:title" content="Treqz: running and trekking app for India"><meta name="twitter:description" content="Free running and trekking app for India. Track runs and treks, claim your city on the map, compete with friends and earn rewards. Fly 59 treks in 3D."><meta name="twitter:image" content="https://treqz.com/img/treqz/tq-team-9.webp">
+<link rel="icon" href="/favicon.ico?v=d7a48e7d" sizes="32x32"><link rel="icon" href="/favicon.svg?v=d7a48e7d" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=d7a48e7d"><meta property="og:type" content="website"><meta property="og:site_name" content="Treqz"><meta property="og:url" content="https://treqz.com/"><meta property="og:title" content="Treqz: free running and trekking app"><meta property="og:description" content="Free running and trekking app. Track runs and treks, claim your city on the map, compete with friends and earn rewards. Fly treks in 3D, starting with 59 in India."><meta property="og:image" content="https://treqz.com/img/treqz/tq-team-9.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@Treqzapp"><meta name="twitter:title" content="Treqz: free running and trekking app"><meta name="twitter:description" content="Free running and trekking app. Track runs and treks, claim your city on the map, compete with friends and earn rewards. Fly treks in 3D, starting with 59 in India."><meta name="twitter:image" content="https://treqz.com/img/treqz/tq-team-9.webp">
 <meta name="robots" content="max-image-preview:large">
-<script type="application/ld+json" id="ld">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Treqz", "alternateName": ["Treqz app", "Treqz India"], "url": "https://treqz.com/", "publisher": {"@id": "https://treqz.com/#org"}}, {"@type": "Organization", "@id": "https://treqz.com/#org", "name": "Treqz", "alternateName": ["Treqz app", "Treqz India"], "url": "https://treqz.com/", "description": "Treqz is a free running and trekking app for India: track runs and treks, claim your city, join run clubs and explore 59 treks in 3D.", "logo": "https://treqz.com/apple-touch-icon.png", "sameAs": ["https://www.instagram.com/treqz_india/", "https://www.youtube.com/channel/UC7kwG8cpucpZbCAl3PGgKtQ", "https://www.reddit.com/user/Treqzapp/", "https://www.facebook.com/profile.php?id=61596242961719", "https://x.com/Treqzapp"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Treqz?", "acceptedAnswer": {"@type": "Answer", "text": "A free app for trekking and running. It tracks your activity, lets you compete with friends, and rewards you for getting outside. The 3D trek atlas is already live on this site."}}, {"@type": "Question", "name": "Do I need to be a trekker?", "acceptedAnswer": {"@type": "Answer", "text": "No. Runs and walks in your city count too. Treks are just the big quests."}}, {"@type": "Question", "name": "Is it really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Treqz is free to use. An optional Pro plan will add extras."}}, {"@type": "Question", "name": "Do you sell treks?", "acceptedAnswer": {"@type": "Answer", "text": "No. We don't sell treks, take bookings or earn commissions, and no operator pays for a listing or a ranking."}}, {"@type": "Question", "name": "When can I get the app?", "acceptedAnswer": {"@type": "Answer", "text": "We're building it now: iPhone and Apple Watch first, then Android. Join the waitlist and you'll hear the day it launches."}}]}]}</script>
+<script type="application/ld+json" id="ld">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Treqz", "alternateName": ["Treqz app", "Treqz India"], "url": "https://treqz.com/", "publisher": {"@id": "https://treqz.com/#org"}}, {"@type": "Organization", "@id": "https://treqz.com/#org", "name": "Treqz", "alternateName": ["Treqz app", "Treqz India"], "url": "https://treqz.com/", "description": "Treqz is a free running and trekking app: track runs and treks, claim your city, join run clubs and explore treks in 3D.", "logo": "https://treqz.com/apple-touch-icon.png", "sameAs": ["https://www.instagram.com/treqz_india/", "https://www.youtube.com/channel/UC7kwG8cpucpZbCAl3PGgKtQ", "https://www.reddit.com/user/Treqzapp/", "https://www.facebook.com/profile.php?id=61596242961719", "https://x.com/Treqzapp"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Treqz?", "acceptedAnswer": {"@type": "Answer", "text": "A free app for trekking and running. It tracks your activity, lets you compete with friends, and rewards you for getting outside. The 3D trek atlas is already live on this site."}}, {"@type": "Question", "name": "Do I need to be a trekker?", "acceptedAnswer": {"@type": "Answer", "text": "No. Runs and walks in your city count too. Treks are just the big quests."}}, {"@type": "Question", "name": "Is it really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Treqz is free to use. An optional Pro plan will add extras."}}, {"@type": "Question", "name": "Do you sell treks?", "acceptedAnswer": {"@type": "Answer", "text": "No. We don't sell treks, take bookings or earn commissions, and no operator pays for a listing or a ranking."}}, {"@type": "Question", "name": "When can I get the app?", "acceptedAnswer": {"@type": "Answer", "text": "We're building it now: iPhone and Apple Watch first, then Android. Join the waitlist and you'll hear the day it launches."}}]}]}</script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}addEventListener('load',()=>setTimeout(()=>document.head.append(Object.assign(document.createElement('script'),{src:'https://www.googletagmanager.com/gtag/js?id=G-GDJGTQJ4XM'}))));gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('config','G-GDJGTQJ4XM');</script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "046eb4d3531d4d408edc25291cf3fca8"}'></script>
 <script>addEventListener('load',()=>setTimeout(()=>{if(location.hostname!='treqz.com')return;!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);posthog.init('phc_mT4g42xF9JsvJqmKaqswd5xcAPQddPopuPCyQmYR4XHE',{api_host:'https://us.i.posthog.com',persistence:/^(Europe|Atlantic|Arctic)\/|Nicosia|Famagusta|Ceuta|^$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||'')?'memory':'localStorage',disable_session_recording:true,person_profiles:'identified_only'})}))</script>
@@ -280,16 +281,16 @@
     <a href="treks/" style="--i:0">Trek</a><a href="run/" style="--i:1">Run</a><a href="crew/" style="--i:2">Crew</a>
     <a href="blog/" style="--i:3">Blog</a><a href="#contact" style="--i:4">Contact</a>
   </nav>
-  <p>The outdoor app for India. Free, works with no network.</p>
+  <p>The outdoor app for the world. Free, works with no network.</p>
 </div>
 
 <main id="main">
 <section class="hq" aria-label="Treqz">
   <div class="hero-t">
-    <span class="chip fade">The outdoor app for India</span>
+    <span class="chip fade">The outdoor app for the world</span>
     <h1 class="split">Trek. Run. Get<br> Rewarded.</h1>
     <p class="fade" style="--dl:.4s">Treqz is a free app that tracks your treks and runs, lets you compete with friends, and gives you real rewards for getting outside.</p>
-    <a class="btn fade" style="--dl:.55s" href="#waitlist">Join the waitlist</a>
+    <div class="two fade" style="--dl:.55s"><a class="btn c" href="treks/">Explore treks in 3D</a><a class="btn o" href="#waitlist">Join the waitlist</a></div>
   </div>
   <div class="s">
     <div class="strip" aria-hidden="true"><div class="row" id="row">
@@ -312,9 +313,9 @@
 
 <section class="three" id="run" aria-label="One app. Three things.">
   <div class="tw">
-    <div class="bgs" aria-hidden="true"><img class="on" src="img/treqz/tq-three-trek.jpg" alt="" loading="lazy" width="1600" height="1066"><img src="img/treqz/tq-three-turf.jpg" alt="" loading="lazy" width="1600" height="1066"><img src="img/treqz/tq-three-squad.jpg" alt="" loading="lazy" width="1600" height="1071"></div>
+    <div class="bgs" aria-hidden="true"><img class="on" src="img/treqz/tq-three-trek-sm.webp" alt="" loading="lazy" width="1600" height="1066"><img src="img/treqz/tq-three-turf-sm.webp" alt="" loading="lazy" width="1600" height="1066"><img src="img/treqz/tq-three-squad-sm.webp" alt="" loading="lazy" width="1600" height="1071"></div>
     <h2 class="split">One App.<br> Three Things.</h2>
-    <a class="qc on" href="treks/" data-k="0"><span class="tag live">Live now</span><h3>Find Your Trek <i>→</i></h3><div class="meta"><span><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 3l4-2 6 2 4-2v12l-4 2-6-2-4 2zm4 0v9.6m6-8V14" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>59 treks in 3D</span><span><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm.8 7.3V4H7.2v5h4V7.3z"/></svg>Best months</span><span><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1l2.1 4.5 4.9.6-3.6 3.4.9 4.9L8 12l-4.3 2.4.9-4.9L1 6.1l4.9-.6z"/></svg>Permits</span></div><p>See 59 Indian treks in 3D, with honest info on difficulty, best months and permits.</p></a>
+    <a class="qc on" href="treks/" data-k="0"><span class="tag live">Live now</span><h3>Find Your Trek <i>→</i></h3><div class="meta"><span><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 3l4-2 6 2 4-2v12l-4 2-6-2-4 2zm4 0v9.6m6-8V14" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Treks in 3D</span><span><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm.8 7.3V4H7.2v5h4V7.3z"/></svg>Best months</span><span><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1l2.1 4.5 4.9.6-3.6 3.4.9 4.9L8 12l-4.3 2.4.9-4.9L1 6.1l4.9-.6z"/></svg>Permits</span></div><p>See treks in 3D, starting with 59 in India, with honest info on difficulty, best months and permits.</p></a>
     <div class="qc" data-k="1"><span class="tag">Coming soon</span><h3>Claim Your Turf <i>→</i></h3><div class="meta"><span><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 3l4-2 6 2 4-2v12l-4 2-6-2-4 2zm4 0v9.6m6-8V14" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Claim turf</span><span><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm.8 7.3V4H7.2v5h4V7.3z"/></svg>Race previews</span><span><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1l2.1 4.5 4.9.6-3.6 3.4.9 4.9L8 12l-4.3 2.4.9-4.9L1 6.1l4.9-.6z"/></svg>Earn Peaks</span></div><p>Run or walk a loop and the ground inside becomes your crew's turf. Train for your next trek, find races with 3D course previews, and earn Peaks for showing up.</p></div>
     <div class="qc" data-k="2"><span class="tag">Coming soon</span><h3>Meet Your Sweat Squad <i>→</i></h3><div class="meta"><span><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 3l4-2 6 2 4-2v12l-4 2-6-2-4 2zm4 0v9.6m6-8V14" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Friends</span><span><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm.8 7.3V4H7.2v5h4V7.3z"/></svg>Weekly races</span><span><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1l2.1 4.5 4.9.6-3.6 3.4.9 4.9L8 12l-4.3 2.4.9-4.9L1 6.1l4.9-.6z"/></svg>Real rewards</span></div><p>Every kilometre earns Peaks. Compete with friends and spend them on real rewards.</p></div>
     <div class="ph3" aria-hidden="true"><img class="on" src="img/treqz/tq-app-trek.webp" alt="" loading="lazy" width="720" height="1565"><img src="img/treqz/tq-app-turf.webp" alt="" loading="lazy" width="720" height="1565"><img src="img/treqz/tq-app-squad.webp" alt="" loading="lazy" width="720" height="1565"></div>
@@ -352,7 +353,7 @@
 </section>
 
 <section class="trust" aria-label="Why trust Treqz">
-  <img src="img/treqz/tq-trust-run.webp" srcset="img/treqz/tq-trust-run-m.webp 1000w, img/treqz/tq-trust-run.webp 2000w" sizes="(max-width:900px) 100vw, 50vw" alt="Friends running together along a seaside promenade" loading="lazy" width="2000" height="1333">
+  <img src="img/treqz/tq-trust-run-sm.webp" srcset="img/treqz/tq-trust-run-m.webp 1000w, img/treqz/tq-trust-run.webp 2000w" sizes="(max-width:900px) 100vw, 50vw" alt="Friends running together along a seaside promenade" loading="lazy" width="2000" height="1333">
   <div class="tp"><h2 class="H split">Why Trust Treqz.</h2>
     <p class="lead fade">Neutral, sourced, and built from real terrain.</p>
     <dl class="trows">
@@ -404,16 +405,16 @@
     <a class="btn fade" href="kedarkantha/">See the Kedarkantha guide</a></div>
   <div aria-hidden="true" class="sc s1">
       <img loading="lazy" class="ill spark" style="--i:3" src="img/ill/hand-drawn-ink-sparkle-with-tiny-dots.webp" alt="" width="800" height="800">
-      <div class="ph" style="--i:0"><img loading="lazy" src="img/envato/us-four-hikers.webp" alt="Four friends walking a forest trail"></div>
+      <div class="ph" style="--i:0"><img loading="lazy" src="img/envato/us-four-hikers-sm.webp" alt="Four friends walking a forest trail"></div>
       <img loading="lazy" class="ill sign" style="--i:1" src="img/ill/blank-trail-direction-sign.webp" alt="" width="800" height="400">
       <span style="--i:1">Now · climb to<br>Juda ka Talab<small>2,773 m · day 2 of 5</small></span>
       <div class="pill then" style="--i:2">Then <span style="text-transform:none;font-weight:500">Base Camp · 3,413 m</span></div>
     </div>
 </section>
 
-<section class="india pad" aria-label="Built for India's outdoors">
+<section class="india pad" aria-label="Built for the outdoors">
   <img class="cut" src="img/treqz/tq-cut-trekker-she.webp" alt="" loading="lazy" width="959" height="1100">
-  <h2 class="H split">Built for India's Outdoors.</h2>
+  <h2 class="H split">Built for the Outdoors.</h2>
   <div class="feats">
     <div class="feat fade"><svg viewBox="0 0 44 44" fill="none" stroke="#054634" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l32 32M16 30a8 8 0 0 1 12 0M10 23a17 17 0 0 1 8-5M34 23a17 17 0 0 0-5-3.6M4 16a26 26 0 0 1 8-4.5M40 16a26 26 0 0 0-17-6.4"/><circle cx="22" cy="36" r="1.6" fill="#054634"/></svg><h3>Works With No Network</h3><p>Made for Himalayan trails where phones lose signal.</p></div>
     <div class="feat fade" style="--dl:.1s"><svg viewBox="0 0 44 44" fill="none" stroke="#054634" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 6v32M10 38h24M6 14h32M6 14l-4 12a6 6 0 0 0 8 0zM38 14l-4 12a6 6 0 0 0 8 0z"/></svg><h3>Honest and Independent</h3><p>We don't sell treks, and no one can pay to rank higher.</p></div>
@@ -422,7 +423,7 @@
 </section>
 
 <section class="teams" id="teams" aria-label="For teams">
-  <div class="sphere" id="sphere" aria-hidden="true"><img src="img/treqz/tq-teams.webp" alt="" loading="lazy" data-t="0deg" width="1600" height="1066"><img src="img/treqz/tq-team-1.webp" alt="" loading="lazy" data-t="22.5deg" width="720" height="720"><img src="img/treqz/tq-team-2.webp" alt="" loading="lazy" data-t="45deg" width="720" height="720"><img src="img/treqz/tq-team-3.webp" alt="" loading="lazy" data-t="67.5deg" width="720" height="720"><img src="img/treqz/tq-team-4.webp" alt="" loading="lazy" data-t="90deg" width="720" height="720"><img src="img/treqz/tq-team-5.webp" alt="" loading="lazy" data-t="112.5deg" width="720" height="720"><img src="img/treqz/tq-team-6.webp" alt="" loading="lazy" data-t="135deg" width="720" height="720"><img src="img/treqz/tq-team-7.webp" alt="" loading="lazy" data-t="157.5deg" width="720" height="720"><img src="img/treqz/tq-team-8.webp" alt="" loading="lazy" data-t="180deg" width="720" height="720"><img src="img/treqz/tq-team-9.webp" alt="" loading="lazy" data-t="202.5deg" width="720" height="720"><img src="img/treqz/tq-team-10.webp" alt="" loading="lazy" data-t="225deg" width="720" height="720"><img src="img/treqz/tq-team-11.webp" alt="" loading="lazy" data-t="247.5deg" width="720" height="720"><img src="img/treqz/tq-team-12.webp" alt="" loading="lazy" data-t="270deg" width="720" height="720"><img src="img/treqz/tq-team-13.webp" alt="" loading="lazy" data-t="292.5deg" width="720" height="720"><img src="img/treqz/tq-team-14.webp" alt="" loading="lazy" data-t="315deg" width="720" height="720"><img src="img/treqz/tq-team-15.webp" alt="" loading="lazy" data-t="337.5deg" width="720" height="720"></div>
+  <div class="sphere" id="sphere" aria-hidden="true"><img src="img/treqz/tq-teams.webp" alt="" loading="lazy" data-t="0deg" width="1600" height="1066"><img src="img/treqz/tq-team-1.webp" alt="" loading="lazy" data-t="22.5deg" width="720" height="720"><img src="img/treqz/tq-team-2-sm.webp" alt="" loading="lazy" data-t="45deg" width="720" height="720"><img src="img/treqz/tq-team-3.webp" alt="" loading="lazy" data-t="67.5deg" width="720" height="720"><img src="img/treqz/tq-team-4.webp" alt="" loading="lazy" data-t="90deg" width="720" height="720"><img src="img/treqz/tq-team-5-sm.webp" alt="" loading="lazy" data-t="112.5deg" width="720" height="720"><img src="img/treqz/tq-team-6.webp" alt="" loading="lazy" data-t="135deg" width="720" height="720"><img src="img/treqz/tq-team-7.webp" alt="" loading="lazy" data-t="157.5deg" width="720" height="720"><img src="img/treqz/tq-team-8.webp" alt="" loading="lazy" data-t="180deg" width="720" height="720"><img src="img/treqz/tq-team-9.webp" alt="" loading="lazy" data-t="202.5deg" width="720" height="720"><img src="img/treqz/tq-team-10.webp" alt="" loading="lazy" data-t="225deg" width="720" height="720"><img src="img/treqz/tq-team-11-sm.webp" alt="" loading="lazy" data-t="247.5deg" width="720" height="720"><img src="img/treqz/tq-team-12.webp" alt="" loading="lazy" data-t="270deg" width="720" height="720"><img src="img/treqz/tq-team-13.webp" alt="" loading="lazy" data-t="292.5deg" width="720" height="720"><img src="img/treqz/tq-team-14-sm.webp" alt="" loading="lazy" data-t="315deg" width="720" height="720"><img src="img/treqz/tq-team-15-sm.webp" alt="" loading="lazy" data-t="337.5deg" width="720" height="720"></div>
   <div class="mid"><h2 class="H split">Bring Your Club,<br> Office or College.</h2><p class="fade">Join as a team, compete with other teams, and win together.</p><a class="btn c fade" href="#waitlist" data-team>See Treqz for teams</a></div>
 </section>
 
@@ -433,7 +434,7 @@
   <div aria-hidden="true" class="sc s2">
       <div class="ph th t1" style="--i:1"><img loading="lazy" src="img/treqz/tq-th-friends.webp" alt=""></div>
       <div class="ph th t2" style="--i:2"><img loading="lazy" src="img/treqz/tq-team-3.webp" alt=""></div>
-      <div class="ph th t3" style="--i:3"><img loading="lazy" src="img/envato/us-friends-forest-hike.webp" alt=""></div>
+      <div class="ph th t3" style="--i:3"><img loading="lazy" src="img/envato/us-friends-forest-hike-sm.webp" alt=""></div>
       <div class="ph big" style="--i:0"><img loading="lazy" src="img/treqz/tq-th-park-run.webp" alt="Two friends on a morning run"></div>
       <img loading="lazy" class="ill mark" style="--i:4" src="img/ill/lime-capped-indian-trail-marker.webp" alt="" width="700" height="640">
       <img loading="lazy" class="ill av" style="--i:5" src="img/ill/overlapping-green-orange-cream-avatars.webp" alt="" width="800" height="533">
@@ -445,10 +446,10 @@
     <p class="lead fade">Build a free itinerary page for every trip you run: plan, price, dates and a 3D trail map. Clients WhatsApp you directly. No commission.</p>
     <a class="btn fade" href="operators/">Build your itinerary</a></div>
   <div aria-hidden="true" class="sc s2">
-      <div class="ph th t1" style="--i:1"><img loading="lazy" src="img/envato/us-mountain-hiker.webp" alt=""></div>
-      <div class="ph th t2" style="--i:2"><img loading="lazy" src="img/envato/us-four-hikers.webp" alt=""></div>
-      <div class="ph th t3" style="--i:3"><img loading="lazy" src="img/envato/us-forest-hiker.webp" alt=""></div>
-      <div class="ph big" style="--i:0"><img loading="lazy" src="img/envato/us-group-hike-peak.webp" alt="A trekking group on a mountain ridge"></div>
+      <div class="ph th t1" style="--i:1"><img loading="lazy" src="img/envato/us-mountain-hiker-sm.webp" alt=""></div>
+      <div class="ph th t2" style="--i:2"><img loading="lazy" src="img/envato/us-four-hikers-sm.webp" alt=""></div>
+      <div class="ph th t3" style="--i:3"><img loading="lazy" src="img/envato/us-forest-hiker-sm.webp" alt=""></div>
+      <div class="ph big" style="--i:0"><img loading="lazy" src="img/envato/us-group-hike-peak-sm.webp" alt="A trekking group on a mountain ridge"></div>
     </div>
 </section>
 
@@ -474,13 +475,13 @@
     <div class="proof" id="proof"><span class="av" aria-hidden="true"><i title="Trek">▲</i><i title="Run">➜</i><i title="Crew">✦</i><i class="me" id="me"></i></span><span class="roll" role="status"><b>Be one of the first to join</b><b>You're in. See you outside.</b></span></div>
     <div id="wlMsg" role="status"></div>
   </form>
-  <div class="alt fade">Planning a trek now? <a href="treks/">Explore 59 treks in 3D</a></div>
+  <div class="alt fade">Planning a trek now? <a href="treks/">Explore treks in 3D</a></div>
 </section>
 
 <!-- seo:start -->
 <section id="atlas" class="pad"><div class="wrap">
-  <h2>Every Trek in India, by Region</h2>
-  <p class="lead">Treqz is a free atlas of trekking in India. Each of these 59 treks is rebuilt in 3D from satellite elevation data and imagery, so you can fly the route camp by camp before you go: Himalayan winter summits, high passes and glacier walks, monsoon ridges in the Western Ghats and the root bridges of Meghalaya. Trek pages give the day-by-day itinerary, best months, cost, permits, gear and operators, each linked to its source. We don't run treks or take commissions.</p>
+  <h2>Treks in India, by Region</h2>
+  <p class="lead">Treqz is a free trekking atlas, starting with India. Each of these 59 treks is rebuilt in 3D from satellite elevation data and imagery, so you can fly the route camp by camp before you go: Himalayan winter summits, high passes and glacier walks, monsoon ridges in the Western Ghats and the root bridges of Meghalaya. Trek pages give the day-by-day itinerary, best months, cost, permits, gear and operators, each linked to its source. We don't run treks or take commissions.</p>
   <p class="guides"><b>Most searched treks</b>: <a href="triund/">Triund</a> · <a href="kedarkantha/">Kedarkantha</a> · <a href="hamptapass/">Hampta Pass</a> · <a href="valleyofflowers/">Valley of Flowers</a> · <a href="brahmatal/">Brahmatal</a> · <a href="harkidun/">Har Ki Dun</a> · <a href="sandakphu/">Sandakphu</a> · <a href="chadar/">Chadar</a> · <a href="roopkund/">Roopkund</a></p>
   <p class="guides"><b>Uttarakhand</b>: <a href="kedarkantha/">Kedarkantha</a> · <a href="brahmatal/">Brahmatal</a> · <a href="dayara/">Dayara Bugyal</a> · <a href="harkidun/">Har Ki Dun</a> · <a href="nagtibba/">Nag Tibba</a> · <a href="chopta/">Chopta Chandrashila</a> · <a href="kuaripass/">Kuari Pass</a> · <a href="valleyofflowers/">Valley of Flowers</a> · <a href="roopkund/">Roopkund</a> · <a href="pangarchulla/">Pangarchulla</a> · <a href="alibedni/">Ali–Bedni Bugyal</a> · <a href="balipass/">Bali Pass</a> · <a href="phulara/">Phulara Ridge</a> · <a href="kedartal/">Kedartal</a> · <a href="gaumukh/">Gaumukh Tapovan</a> · <a href="pindari/">Pindari Glacier</a> · <a href="kafni/">Kafni Glacier</a> · <a href="panchachuli/">Panchachuli Base</a> · <a href="madmaheshwar/">Madmaheshwar</a> · <a href="dodital/">Dodital</a> · <a href="satopanth/">Satopanth Tal</a></p>
   <p class="guides"><b>Himachal</b>: <a href="triund/">Triund</a> · <a href="hamptapass/">Hampta Pass</a> · <a href="bhrigu/">Bhrigu Lake</a> · <a href="beaskund/">Beas Kund</a> · <a href="pinparvati/">Pin Parvati Pass</a> · <a href="rupin/">Rupin Pass</a> · <a href="buranghati/">Buran Ghati</a> · <a href="kareri/">Kareri Lake</a> · <a href="prashar/">Prashar Lake</a> · <a href="sarpass/">Sar Pass</a> · <a href="kheerganga/">Kheerganga</a> · <a href="indrahar/">Indrahar Pass</a></p>
@@ -497,7 +498,7 @@
 </main>
 <footer class="wrap pad" id="contact">
   <div class="fr">
-    <div><p style="margin:0 0 6px;font-weight:600;font-size:20px">The outdoor app for India.</p><p class="fine" style="margin:0">Free. Works with no network. Made in India.</p></div>
+    <div><p style="margin:0 0 6px;font-weight:600;font-size:20px">The outdoor app for the world.</p><p class="fine" style="margin:0">Free. Works with no network. Made in India.</p></div>
     <nav class="lk" aria-label="Footer"><a href="treks/">Trek</a><a href="#run">Run</a><a href="#teams">For teams</a><a href="guides/">Guides</a><a href="blog/">Blog</a><a href="free-tools/">Free tools</a><a href="operators/">For operators</a><a href="treks-in-october/" id="fMonth">This month</a><a href="https://www.instagram.com/treqz_india/" target="_blank" rel="noopener">Instagram</a></nav>
   </div>
   <canvas class="big" id="ht" aria-hidden="true"></canvas>

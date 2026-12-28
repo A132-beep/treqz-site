@@ -17,7 +17,7 @@
 .week button b{font-size:15px;color:var(--mute);font-weight:600}.week button strong{font-size:34px;line-height:1;color:var(--c);letter-spacing:-.03em}
 .week button small{font-size:12.5px;line-height:1.35;color:var(--mute)}
 .week button[aria-pressed=true]{background:var(--c);color:var(--g)}.week button[aria-pressed=true] *{color:var(--g)}
-.week button.z{opacity:.45}
+.week button.z{opacity:.9}
 .fbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:20px}
 .fbar button{height:40px;padding:0 16px;border-radius:99px;border:1px solid rgba(229,252,201,.45);background:none;color:var(--c);font:500 14px var(--f);cursor:pointer}
 .fbar button[aria-pressed=true]{background:var(--c);color:var(--g)}
@@ -32,14 +32,14 @@
 .mono{display:grid;place-items:center;width:52px;height:52px;flex:none;border-radius:16px;background:hsl(var(--h) 45% 78%);color:var(--gd);font-weight:700;font-size:18px;letter-spacing:-.02em}
 .club h3{font-size:22px;line-height:1.1}
 .pin{display:flex;gap:6px;align-items:flex-start;margin:6px 0 0;font-size:14px;color:var(--mute);line-height:1.35}.pin .ic{margin-top:2px}
-.wk{display:flex;gap:5px}.wk i{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.06);font:600 12px var(--f);font-style:normal;color:rgba(255,255,255,.4)}
+.wk{display:flex;gap:5px}.wk i{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.06);font:600 12px var(--f);font-style:normal;color:rgba(255,255,255,.75)}
 .wk i.on{background:var(--c);color:var(--g)}
 .when{margin:0;font-size:15px;line-height:1.45}.when b{color:var(--c);font-weight:600}
 .tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{padding:5px 11px;border-radius:99px;background:rgba(229,252,201,.12);color:var(--c);font-size:12.5px;font-weight:600}
 .note{margin:0;font-size:14.5px;color:var(--mute);line-height:1.5}
 .join{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
 .join .btn{height:42px;padding:0 18px;font-size:14.5px}
-.src{margin:0;font-size:12.5px;color:rgba(255,255,255,.5)}.src a{text-decoration:underline}
+.src{margin:0;font-size:13px;color:rgba(255,255,255,.75)}.src a{text-decoration:underline}
 .empty{display:none;margin-top:28px;padding:28px;border-radius:24px;border:1px dashed var(--line);color:var(--mute);text-align:center}
 
 /* tiles: spots, treks, cities, guide */

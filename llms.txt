@@ -1,6 +1,6 @@
 # Treqz
 
-> Treqz is a free running and trekking app for India, and a free, neutral atlas of 59 Indian treks. Every trek is shown in 3D from real elevation and satellite data, and every fact (days, altitude, permits, prices, seasons) links to its source. Treqz sells nothing: there are no booking or affiliate links, and operators appear with their own published prices.
+> Treqz is a free running and trekking app, and a free, neutral trekking atlas, starting with 59 treks in India. Every trek is shown in 3D from real elevation and satellite data, and every fact (days, altitude, permits, prices, seasons) links to its source. Treqz sells nothing: there are no booking or affiliate links, and operators appear with their own published prices.
 
 ## Treks
 - [All treks](https://treqz.com/treks/): the trek hub, with every trek by region and month

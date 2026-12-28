@@ -32,9 +32,9 @@ h2{font-size:clamp(34px,4.6vw,66px)}
 .js .pop{opacity:0;scale:.6;rotate:-8deg;transition:opacity .5s,scale .7s cubic-bezier(.3,1.6,.5,1),rotate .7s cubic-bezier(.3,1.6,.5,1);transition-delay:var(--d,0s)}
 .js .in .pop,.js .pop.in{opacity:1;scale:1;rotate:var(--r,0deg)}
 /* big headings: each line slides up out of a mask */
-.ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.ln{display:block;overflow:hidden;padding-bottom:.2em;margin-bottom:-.2em}   /* room for the tail of a y or g */
 .ln>span{display:block}
-.js .ln>span{translate:0 105%;transition:translate 1s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.js .ln>span{translate:0 125%;transition:translate 1s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
 .js .in .ln>span,.js .ln.in>span{translate:0 0}
 @media (prefers-reduced-motion:reduce){.js .rv,.js .pop,.js .ln>span{opacity:1;translate:none;scale:none;transition:none}}
 @media (prefers-reduced-motion:no-preference){.bob{animation:bob 5s ease-in-out infinite alternate}@keyframes bob{to{translate:0 -10px}}}

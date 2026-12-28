@@ -23,6 +23,8 @@
   const burger = S.map(([n, h], i) => `<a href="${h}" style="--i:${i}">${n}</a>`).join('');
   if (home) {
     d.querySelector('.tnav').innerHTML = bar; d.querySelector('#menu nav').innerHTML = burger;
+    const sync = () => home.classList.toggle('s', scrollY > 40);   // text must not run through the bar
+    addEventListener('scroll', sync, { passive: true }); sync();
   } else {
     const join = d.getElementById('join'), cta = join ? [d.body.dataset.cta || 'Get early access', '#join'] : ['Join waitlist', '/#waitlist'];
     const link = d.createElement('link'); link.rel = 'stylesheet'; link.href = '/header.css'; d.head.append(link);
@@ -30,7 +32,7 @@
 <nav class="tnav" aria-label="Main">${bar}</nav>
 <div class="acts"><a class="btn" href="${cta[1]}">${cta[0]}</a><button class="burger" type="button" popovertarget="hmenu" aria-label="Open menu"><i></i></button></div></header>
 <div class="hmenu" id="hmenu" popover data-lenis-prevent><button class="x" type="button" popovertarget="hmenu" popovertargetaction="hide" aria-label="Close menu">×</button>
-<nav aria-label="Menu">${burger}</nav><p>The outdoor app for India. Free, works with no network.</p></div>`);
+<nav aria-label="Menu">${burger}</nav><p>The outdoor app for the world. Free, works with no network.</p></div>`);
     const mn = d.querySelector('main'); if (mn && !mn.id) mn.id = 'main';   // the skip link's target
     const hd = d.querySelector('.hd'), m = d.getElementById('hmenu');
     hd.style.visibility = 'hidden'; m.style.visibility = 'hidden';   // until header.css lands, so the dropdown lists never flash unstyled

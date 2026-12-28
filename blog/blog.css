@@ -121,3 +121,4 @@
 .blogmain:has(#f-trek:checked) .all .pc:not([data-type=trek]){display:none}
 
 .bhero .cap a{text-decoration:underline}
+.morep{border:0;cursor:pointer;margin-top:28px}body:has(#f-all:checked) .pcs.all.short .pc:nth-child(n+13){display:none}.pcs:not(.short)+.morep,body:not(:has(#f-all:checked)) .morep{display:none}   /* the index opens with 12 posts */
