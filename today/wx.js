@@ -7,9 +7,9 @@
   const BANDS = ['Good', 'Satisfactory', 'Moderately polluted', 'Poor', 'Very poor', 'Severe'];
   // Our reading of the bands for runners, the same as in /blog/running-and-air-quality-india/: not an official rule.
   const CALL = ['Good to run', 'Good to run', 'Go easy', 'Better indoors', 'Better indoors', 'Better indoors'];
-  const ADVICE = ['Run as planned, unless your doctor has advised otherwise.', 'Run as planned, unless your doctor has advised otherwise.',
-    'Consider an easier session. Skip it if you have lung or heart disease, or are running with children or older adults.',
-    'Consider a treadmill, a gym, a rest day or cross-training instead.', 'Consider a treadmill, a gym, a rest day or cross-training instead.', 'Consider a treadmill, a gym, a rest day or cross-training instead.'];
+  const PLAIN = ['Clean', 'Okay', 'Polluted', 'Bad', 'Very bad', 'Severe'];
+  const IN = 'The air is bad today. Use a treadmill, or rest.';
+  const ADVICE = ['Run as planned.', 'Run as planned.', 'The air is a bit polluted. Go shorter and slower. Skip it with children or older adults, or with a lung or heart problem.', IN, IN, IN];
   // Sub-index for one pollutant: linear inside its band; above the last band the scale only says "over 400".
   function sub(kind, c) {
     c = Math.round(c);
@@ -19,20 +19,28 @@
   // The air index from the two particle sizes: the worse sub-index wins, as in the national method.
   function aqi(pm25, pm10) {
     const n = Math.max(sub('pm25', pm25), sub('pm10', pm10)), k = n > 400 ? 5 : n > 300 ? 4 : n > 200 ? 3 : n > 100 ? 2 : n > 50 ? 1 : 0;
-    return { n, k, over: n > 400, band: BANDS[k], call: CALL[k], advice: ADVICE[k], lead: sub('pm25', pm25) >= sub('pm10', pm10) ? 'PM2.5' : 'PM10' };
+    return { n, k, over: n > 400, band: BANDS[k], plain: PLAIN[k], call: CALL[k], advice: ADVICE[k], lead: sub('pm25', pm25) >= sub('pm10', pm10) ? 'PM2.5' : 'PM10' };
   }
   console.assert(sub('pm25', 45) === 75 && sub('pm25', 30) === 50 && sub('pm10', 100) === 100 && aqi(300, 10).over && aqi(20, 20).band === 'Good', 'aqi self-check');
 
   // The run call for now. Lightning first (NDMA: put off outdoor activity before a thunderstorm), then heat (40 degrees is IMD's heat wave level in the plains), then the air.
   function verdict(d) {
-    const air = d.air ? 'Air: ' + d.air.band + '. ' : '';
-    if (d.hours.slice(0, 3).some((h) => h.code >= 95)) return { k: 5, call: 'Wait it out', advice: 'A thunderstorm is forecast in the next 3 hours. Stay indoors until 30 minutes after the last thunder. ' + air };
-    if (d.air && d.air.k >= 3) return { k: d.air.k, call: d.air.call, advice: air + d.air.advice };
-    if (Math.max(d.now.temp, d.now.feels) >= 40) return { k: 3, call: 'Too hot now', advice: 'It feels like ' + Math.round(d.now.feels) + '\u00b0. Run at the coolest hour below, or indoors. ' + air };
-    return d.air ? { k: d.air.k, call: d.air.call, advice: air + d.air.advice } : { k: '', call: 'Check the air', advice: 'Not enough air data for the last 24 hours. Check the CPCB Sameer app before you run.' };
+    if (d.hours.slice(0, 3).some((h) => h.code >= 95)) return { k: 5, call: 'Wait it out', advice: 'A storm may come in the next 3 hours. Wait until 30 minutes after the last thunder.' };
+    if (d.air && d.air.k >= 3) return { k: d.air.k, call: d.air.call, advice: d.air.advice };
+    if (Math.max(d.now.temp, d.now.feels) >= 40) return { k: 3, call: 'Too hot now', advice: 'It feels like ' + Math.round(d.now.feels) + '\u00b0. Wait for a cooler hour, or run indoors.' };
+    return d.air ? { k: d.air.k, call: d.air.call, advice: d.air.advice } : { k: '', call: 'Not sure', advice: 'We have no air data right now. Check the CPCB Sameer app before you run.' };
   }
   const T0 = (temp, code, pm) => verdict({ now: { temp, feels: temp }, hours: [{ code }], air: aqi(pm, pm) }).call;
   console.assert(T0(25, 0, 20) === 'Good to run' && T0(42, 0, 20) === 'Too hot now' && T0(25, 95, 20) === 'Wait it out' && T0(42, 0, 100) === 'Better indoors', 'verdict self-check');
+
+  // The best hour to run: the cleanest one between 5 am and 9 pm that is dry, has no storm and feels under 40 degrees: today if any is left, else tomorrow. null when there is none.
+  function best(hours) {
+    const ok = hours.filter((h) => { const n = +h.t.slice(11, 13); return n >= 5 && n <= 21 && h.pm25 != null && h.code < 95 && (h.rain ?? 0) < 50 && h.feels < 40; });
+    const day = ok.filter((h) => h.t.slice(0, 10) === hours[0].t.slice(0, 10)), l = day.length ? day : ok;
+    return l.length ? l.reduce((x, y) => (y.pm25 < x.pm25 ? y : x)) : null;
+  }
+  const BH = (n, pm25, o) => ({ t: '2026-01-01T' + n + ':00', pm25, code: 0, rain: 0, feels: 20, ...o });
+  console.assert(best([BH('03', 1), BH('07', 9), BH('08', 2, { rain: 90 }), BH('17', 5), BH('09', 1, { t: '2026-01-02T09:00' })]).pm25 === 5 && best([BH('23', 1), BH('07', 6, { t: '2026-01-02T07:00' })]).pm25 === 6 && best([BH('12', 5, { feels: 41 })]) === null, 'best hour self-check');
 
   // WMO weather codes, in plain words
   const SKY = (c) => c === 0 ? 'Clear' : c <= 2 ? 'Partly cloudy' : c === 3 ? 'Cloudy' : c <= 48 ? 'Fog' : c <= 57 ? 'Drizzle' : c <= 67 ? 'Rain' : c <= 77 ? 'Snow' : c <= 82 ? 'Showers' : c <= 86 ? 'Snow showers' : 'Thunderstorm';
@@ -88,6 +96,6 @@
       box.textContent = ''; box.append(row);
     } catch { box.textContent = 'The forecast did not load. Check your connection and reload.'; }
   }
-  root.TQW = { aqi, sub, verdict, city, trek, week, el, deg };
+  root.TQW = { aqi, sub, verdict, best, city, trek, week, el, deg };
   if (root.document) document.querySelectorAll('[data-wx]').forEach(week);
 })(typeof window === 'undefined' ? globalThis : window);
