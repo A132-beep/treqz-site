@@ -73,7 +73,8 @@
   .trows div{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:20px 0 16px;border-bottom:1px solid rgba(3,52,42,.14)}
   .trows dt{font-weight:300;font-size:clamp(40px,4.4vw,76px);letter-spacing:-.04em;line-height:.9;white-space:nowrap;color:#0b5c45}
   .trows dd{margin:0;max-width:15em;text-align:right;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;line-height:1.4}
-  .credit{position:absolute;left:12px;top:12px;padding:3px 10px;border-radius:99px;background:rgba(0,0,0,.45);color:#fff;font-size:11px}
+  .credit{position:absolute;left:14px;bottom:6px;color:rgba(3,52,42,.75);font-size:12px}
+  .trust:has(.credit){padding-bottom:32px}
   .credit a{text-decoration:underline}
 
   /* 4 how it works: steps beside the real page */
@@ -98,8 +99,9 @@
 
   /* 6 close: full photo, like the home page's waitlist */
   .cta{position:relative;isolation:isolate;padding-block:clamp(110px,12vw,190px);overflow:hidden}
-  .cta>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:12% center;z-index:-1}
-  .cta::before{content:'';position:absolute;inset:0;z-index:-1;background:rgba(3,52,42,.66)}
+  .cta>img{position:absolute;inset:0 0 0 auto;width:48%;height:100%;object-fit:cover;object-position:62% center}
+  .cta>:not(img){max-width:min(520px,42vw)}
+  @media (max-width:900px){.cta{padding-top:0}.cta>img{position:static;width:calc(100% + var(--pad) * 2);max-width:none;height:64vw;margin:0 calc(var(--pad) * -1) 32px}.cta>:not(img){max-width:none}}
   .cta h2{font-size:clamp(44px,6.6vw,96px);line-height:.98;color:var(--c)}
   .cta p{margin:20px 0 34px;max-width:30em;font-size:19px}
   .cta .alt{margin:22px 0 0;font-size:15px}.cta .alt a{text-decoration:underline;text-underline-offset:4px}

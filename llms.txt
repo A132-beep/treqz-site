@@ -76,6 +76,7 @@ Distance, days on the trail, highest point, difficulty, best months and the pric
 
 ## Running
 - [Treqz Run](https://treqz.com/run/): territory running; close a loop on foot to claim the hexagon tiles of your city
+- [Should you run today?](https://treqz.com/today/): live PM2.5, PM10 and weather for 12 Indian cities on the National AQI bands, the run clubs out today and tomorrow, and a 7-day forecast at the top of any trek in the atlas
 - [Run clubs in India](https://treqz.com/run-clubs/): 92 run clubs in 12 cities, each linked to its source
 <!-- runclubs:start -->
 - [Run clubs in Delhi](https://treqz.com/run-clubs/delhi/): 9 clubs in Delhi NCR, including Daud-E-Dilli, Delhi Run Collective, New Delhi Road Runners. Busiest day: Sunday (4 of 9 clubs). Meeting spots include Nehru Park, Jahanpanah Forest, Connaught Place. Checked 24 Oct 2026.

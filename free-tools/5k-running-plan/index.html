@@ -9,21 +9,21 @@
 <link rel="stylesheet" href="../../hub.css">
 <script src="/header.js" defer></script><style>
 /* 5K plan page: own layout on top of hub.css. The plan is a cream "training sheet" so it prints cleanly. */
-.k-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,4vw,72px);align-items:center;padding-block:clamp(110px,12vw,170px) clamp(48px,6vw,90px)}
-.k-hero .crumb{font-size:14px;color:var(--dim);margin-bottom:28px}.k-hero .crumb a:hover{color:#fff}
-.k-hero h1{font-size:clamp(52px,8vw,128px);line-height:.92;letter-spacing:-.05em}
-.k-hero h1 small{display:block;font-size:clamp(14px,1.1vw,16px);letter-spacing:.14em;text-transform:uppercase;color:var(--c);font-weight:600;margin-bottom:22px}
-.k-hero h1 em{font-style:normal;color:var(--c)}
-.say{margin-top:36px;font-size:clamp(22px,2.3vw,32px);line-height:1.6;letter-spacing:-.02em;font-weight:500;max-width:22em}
-.say select{appearance:none;font:inherit;color:var(--c);background:none;border:0;border-bottom:2px dashed rgba(229,252,201,.55);padding:0 26px 0 2px;cursor:pointer;
-  background-image:linear-gradient(45deg,transparent 50%,var(--c) 50%),linear-gradient(135deg,var(--c) 50%,transparent 50%);background-position:calc(100% - 12px) 55%,calc(100% - 6px) 55%;background-size:6px 6px;background-repeat:no-repeat}
-.say select:hover,.say select:focus-visible{border-bottom-style:solid;outline:none}.say select option{color:#000}
-.k-hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
-.k-ph{position:relative;border-radius:36px;overflow:hidden;aspect-ratio:4/5}
-.k-ph img{width:100%;height:100%;object-fit:cover;animation:kb 18s ease-out both}@keyframes kb{from{scale:1.12}to{scale:1}}
-.k-ph .float{position:absolute;left:18px;right:18px;bottom:44px;padding:18px 20px;border-radius:22px;background:rgba(2,45,33,.72);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line)}
-.k-ph .float b{display:flex;justify-content:space-between;font-size:15px}.k-ph .float b span{color:var(--c)}
-.k-ph .float .bar{margin-top:12px;height:14px}
+.k-hero{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,4vw,72px);align-items:end;min-height:min(100vh,860px);padding-block:120px 0}
+.k-hero>div:first-of-type{padding-bottom:clamp(40px,5vw,72px)}
+.k-hero .crumb{font-size:14px;color:var(--dim);margin-bottom:20px}.k-hero .crumb a:hover{color:#fff}
+.k-hero h1{font-size:clamp(46px,5.8vw,92px);line-height:.96;letter-spacing:-.045em;color:var(--c);text-wrap:balance}
+.k-hero h1 small{display:block;margin-top:16px;font-size:clamp(18px,1.5vw,22px);line-height:1.3;letter-spacing:-.01em;font-weight:500;color:#fff}
+.pick{display:grid;gap:18px;margin-top:32px}.pick fieldset{margin:0;padding:0;border:0}.pick legend{padding:0 0 8px;font-size:16px;font-weight:600}
+.pick div{display:flex;flex-wrap:wrap;gap:8px}.pick label{position:relative;cursor:pointer}.pick input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.pick span{display:grid;place-items:center;min-height:48px;padding:0 20px;border-radius:14px;background:var(--g);font-size:16px;font-weight:600;transition:background .2s,color .2s}.pick label:hover span{background:#0a5a43}
+.pick :checked+span{background:var(--c);color:var(--g)}.pick :focus-visible+span{outline:3px solid #fff;outline-offset:3px}
+.k-hero .btn{margin-top:28px}
+.climb{position:relative;display:flex;align-items:flex-end;gap:6px;height:min(74vh,620px)}
+.climb i{flex:1;display:flex;flex-direction:column;justify-content:space-between;align-items:center;height:calc(var(--h)*.5%);min-height:58px;padding:10px 0 12px;border-radius:14px 14px 0 0;background:var(--g);font-style:normal;font-size:14px;color:#fff;transition:height .5s cubic-bezier(.2,.7,.2,1)}
+.climb i b{text-align:center;font-size:clamp(16px,1.6vw,24px);line-height:1;color:var(--c)}.climb i:last-of-type{background:var(--c);color:var(--g)}.climb i:last-of-type b{color:var(--g)}
+.climb img{position:absolute;right:-1%;bottom:calc(50% - 6px);height:49%;width:auto}
+.under{margin:0;padding:14px 0 0;font-size:15px;color:var(--mute)}
 .sheet{position:relative;border-radius:36px;background:var(--c);color:var(--g);padding:clamp(24px,4vw,64px)}
 .sheet .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px 40px;padding-bottom:28px;border-bottom:1.5px solid rgba(5,70,52,.18)}
 .sheet h2{color:var(--g)}.sheet .eyebrow{color:var(--g)}
@@ -62,29 +62,28 @@
 .rule .bd{padding:24px 26px 30px}.rule .no{font-size:56px;line-height:1;font-weight:700;letter-spacing:-.05em;color:var(--c)}
 .rule h3{font-size:24px;margin-top:10px}.rule p{color:var(--mute);margin-top:8px}
 .qa{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,80px);align-items:start}.qa .head{position:sticky;top:110px}
-@media (max-width:980px){.k-hero,.anat,.qa{grid-template-columns:1fr}.k-ph{aspect-ratio:16/11}.qa .head{position:static}.rules{grid-template-columns:1fr 1fr}}
+@media (max-width:980px){.k-hero,.anat,.qa{grid-template-columns:1fr}.k-hero{min-height:0;gap:8px;padding-top:96px}.k-hero>div:first-of-type{padding-bottom:0}.climb{height:420px}.qa .head{position:static}.rules{grid-template-columns:1fr 1fr}}
 @media (max-width:620px){
+  .pick{grid-template-columns:auto 1fr;gap:16px 28px;margin-top:22px}.pick fieldset:first-child{grid-column:1/-1}.k-hero .btn{margin-top:20px}.climb{height:340px;gap:4px}.climb i{font-size:12px;min-height:50px;border-radius:10px 10px 0 0}.pick span{padding:0 15px;font-size:15.5px}
   .wkd summary{grid-template-columns:1fr 24px;gap:10px 14px}.wkd .bar{grid-column:1/-1;order:3}.wkd .t{grid-column:1/-1;order:4}.wkd summary:after{grid-row:1;grid-column:2}
   .wkd ol{padding:0 18px 18px 36px}.rules{grid-template-columns:1fr}.ladder{height:160px}.parts div{height:96px;font-size:13px;padding:10px}}
+@media (prefers-reduced-motion:reduce){.climb i{transition:none}}
 @media print{header:not(.k-hero),.k-hero,footer,.noprint,section:not(#plan),.veil{display:none!important}body{background:#fff}.sheet{padding:0;background:#fff}.wkd{box-shadow:inset 0 0 0 1px #ccc}.wkd[open] ol,.wkd ol{display:grid}}
 </style>
 <link rel="icon" href="/favicon.ico?v=d7a48e7d" sizes="32x32"><link rel="icon" href="/favicon.svg?v=d7a48e7d" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=d7a48e7d"><meta property="og:type" content="website"><meta property="og:site_name" content="Treqz"><meta property="og:url" content="https://treqz.com/free-tools/5k-running-plan/"><meta property="og:title" content="5K Running Plan for Beginners: Free Plan Maker | Treqz"><meta property="og:description" content="Make a free 5K (5 km) running plan: 6, 8 or 10 weeks, 3 or 4 days a week, from first run to 5 km. Print it or save it as a PDF."><meta property="og:image" content="https://treqz.com/img/treqz/tq-team-9.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@Treqzapp"><meta name="twitter:title" content="5K Running Plan for Beginners: Free Plan Maker | Treqz"><meta name="twitter:description" content="Make a free 5K (5 km) running plan: 6, 8 or 10 weeks, 3 or 4 days a week, from first run to 5 km. Print it or save it as a PDF."><meta name="twitter:image" content="https://treqz.com/img/treqz/tq-team-9.webp">
 <meta name="robots" content="max-image-preview:large">
-<script type="application/ld+json" id="ld">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Treqz", "item": "https://treqz.com/"}, {"@type": "ListItem", "position": 2, "name": "Free tools", "item": "https://treqz.com/free-tools/"}, {"@type": "ListItem", "position": 3, "name": "5K Running Plan for Beginners", "item": "https://treqz.com/free-tools/5k-running-plan/"}]}, {"@type": "WebPage", "name": "5K Running Plan for Beginners: Free Plan Maker | Treqz", "url": "https://treqz.com/free-tools/5k-running-plan/", "description": "Make a free 5K (5 km) running plan: 6, 8 or 10 weeks, 3 or 4 days a week, from first run to 5 km. Print it or save it as a PDF.", "isPartOf": {"@type": "WebSite", "name": "Treqz", "url": "https://treqz.com/"}, "about": {"@type": "Thing", "name": "Running and trekking in India"}}]}</script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}addEventListener('load',()=>setTimeout(()=>document.head.append(Object.assign(document.createElement('script'),{src:'https://www.googletagmanager.com/gtag/js?id=G-GDJGTQJ4XM'}))));gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('config','G-GDJGTQJ4XM');</script>
+<script type="application/ld+json" id="ld">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Treqz", "item": "https://treqz.com/"}, {"@type": "ListItem", "position": 2, "name": "Free tools", "item": "https://treqz.com/free-tools/"}, {"@type": "ListItem", "position": 3, "name": "5K Running Plan for Beginners", "item": "https://treqz.com/free-tools/5k-running-plan/"}]}, {"@type": "WebPage", "name": "5K Running Plan for Beginners: Free Plan Maker | Treqz", "url": "https://treqz.com/free-tools/5k-running-plan/", "description": "Make a free 5K (5 km) running plan: 6, 8 or 10 weeks, 3 or 4 days a week, from first run to 5 km. Print it or save it as a PDF.", "isPartOf": {"@type": "WebSite", "name": "Treqz", "url": "https://treqz.com/"}, "about": {"@type": "Thing", "name": "Running and trekking"}}]}</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}addEventListener('load',()=>setTimeout(()=>document.head.append(Object.assign(document.createElement('script'),{src:'https://www.googletagmanager.com/gtag/js?id=G-GDJGTQJ4XM'}))));gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('config','G-GDJGTQJ4XM');addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href*="wa.me"],.share');a&&gtag('event','share',{method:a.href?'whatsapp':'sheet'})});</script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "046eb4d3531d4d408edc25291cf3fca8"}'></script>
 <script>addEventListener('load',()=>setTimeout(()=>{if(location.hostname!='treqz.com')return;!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);posthog.init('phc_mT4g42xF9JsvJqmKaqswd5xcAPQddPopuPCyQmYR4XHE',{api_host:'https://us.i.posthog.com',persistence:/^(Europe|Atlantic|Arctic)\/|Nicosia|Famagusta|Ceuta|^$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||'')?'memory':'localStorage',disable_session_recording:true,person_profiles:'identified_only'})}))</script>
 <script>(()=>{const ev=(n,p)=>window.posthog&&posthog.capture(n,Object.assign({page:location.pathname},p));addEventListener('click',(e)=>{const a=e.target.closest('a,button');if(!a)return;const h=a.getAttribute('href')||'';const n=a.dataset.ev||(/instagram\.com/.test(h)?'instagram_click':/wa\.me|whatsapp/.test(h)?'whatsapp_click':a.classList.contains('me')?'signin_open':/\/operators\/edit\//.test(h)?'operator_build_click':/#waitlist|#join/.test(h)?'waitlist_open':/\/3d\//.test(h)?'fly_3d':'');if(n)ev(n,{label:a.textContent.trim().slice(0,60),href:h});},true);addEventListener('submit',(e)=>{if(e.target.querySelector('input[type=email]'))ev('signup_submit',{form:e.target.getAttribute('aria-label')||e.target.id||''});},true);window.tqEv=ev;})()</script>
 </head><body>
 <header class="k-hero pad"><div>
 <nav class="crumb" aria-label="Breadcrumb"><a href="/">Treqz</a> / <a href="/free-tools/">Free tools</a> / <span aria-current="page">5 km plan</span></nav>
-<h1><small>5 km running plan for beginners</small>From the sofa <em>to 5 km.</em></h1>
-<form class="say" id="f">Right now I <label class="sr" for="level">Your level</label><select id="level"><option value="new">have never run</option><option value="some">can jog for 5 minutes</option><option value="jog">can jog for 10 minutes</option></select>.
-I can run <label class="sr" for="days">Days a week</label><select id="days"><option value="3" selected>3 days</option><option value="4">4 days</option></select> a week, for <label class="sr" for="weeks">Weeks</label><select id="weeks"><option value="6">6 weeks</option><option value="8" selected>8 weeks</option><option value="10">10 weeks</option></select>.</form>
-<div class="acts"><a class="btn" href="#plan">See my plan</a><a class="btn o" href="#how">How it works</a></div>
-<p class="fine">Free. No sign-up. Runs in your browser, nothing is saved.</p></div>
-<div class="k-ph"><img src="/img/envato/us-golden-hour-run.webp" alt="A woman running in golden-hour light" fetchpriority="high"><span class="cr">McCarthy Beckan / Unsplash</span>
-<div class="float" aria-hidden="true"><b>Week 1 <span id="w1"></span></b><div class="bar" id="b1"></div><b style="margin-top:14px">Last week <span>Run 5 km</span></b></div></div></header>
+<h1>From the sofa<br>to 5 km.<small>A free 5 km running plan for beginners</small></h1>
+<form class="pick" id="f"><fieldset><legend>Where are you now?</legend><div><label><input type="radio" name="level" value="new" checked><span>I have never run</span></label><label><input type="radio" name="level" value="some"><span>I can jog 5 min</span></label><label><input type="radio" name="level" value="jog"><span>I can jog 10 min</span></label></div></fieldset><fieldset><legend>Runs a week</legend><div><label><input type="radio" name="days" value="3" checked><span>3</span></label><label><input type="radio" name="days" value="4"><span>4</span></label></div></fieldset><fieldset><legend>Weeks</legend><div><label><input type="radio" name="weeks" value="6"><span>6</span></label><label><input type="radio" name="weeks" value="8" checked><span>8</span></label><label><input type="radio" name="weeks" value="10"><span>10</span></label></div></fieldset></form>
+<a class="btn" href="#plan">See my plan</a></div>
+<div><div class="climb" id="climb" role="img" aria-label="Minutes you run in one go, week by week, up to 5 km"><img src="/img/treqz/tq-quest-run.webp" alt="" width="914" height="1100" fetchpriority="high"></div><p class="under">Minutes you run in one go. W1 is week 1.</p></div></header>
 
 <section class="pad" id="plan"><div class="sheet">
 <div class="top"><div><span class="eyebrow">Your plan</span><h2>Week by week.</h2></div><div class="psum" id="sum" aria-live="polite"></div></div>
@@ -124,9 +123,10 @@ const el = (t, c, x) => { const e = document.createElement(t); if (c) e.classNam
 const seg = (c, n) => { const i = el('i', c); i.style.flex = n; return i; };
 const bar = (s) => { const b = el('div', 'bar'); b.append(seg('wu', 5)); if (s.goal) b.append(seg('r', s.run)); else for (let k = 0; k < s.reps; k++) { b.append(seg('r', s.run)); if (s.walk) b.append(seg('w', s.walk)); } b.append(seg('wu', 5)); return b; };
 TQ.LADDER.forEach((m) => { const i = el('i'); i.dataset.m = m; i.style.height = (m / 30 * 100) + '%'; i.append(el('b', '', m)); $('#ladder').append(i); });
+const val = (n) => $(`[name=${n}]:checked`).value;
 let current = [];
 function render() {
-  current = TQ.plan5k({ weeks: +$('#weeks').value, days: +$('#days').value, level: $('#level').value });
+  current = TQ.plan5k({ weeks: +val('weeks'), days: +val('days'), level: val('level') });
   const last = current.length;
   out.textContent = '';
   current.forEach((w) => {
@@ -141,12 +141,13 @@ function render() {
   const all = current.flatMap((w) => w.sessions), runMin = all.reduce((a, x) => a + (x.goal ? x.run : x.reps * x.run), 0);
   $('#sum').textContent = '';
   [[last, 'weeks'], [all.length, 'sessions'], [Math.round(runMin / 60) + ' h', 'of running in all'], ['5 km', 'in week ' + last]].forEach(([v, k]) => { const c = el('div'); c.append(el('b', '', v), el('span', '', k)); $('#sum').append(c); });
-  const s1 = current[0].sessions[0]; $('#w1').textContent = compact(s1); $('#b1').replaceWith(Object.assign(bar(s1), { id: 'b1' }));
-  const start = TQ.LADDER[{ new: 0, some: 3, jog: 5 }[$('#level').value]];
+  document.querySelectorAll('#climb i').forEach((x) => x.remove());
+  current.forEach((w) => { const g = w.week === last, run = Math.max(...w.sessions.map((x) => x.run)), i = el('i'); i.style.setProperty('--h', g ? 100 : 16 + run / 30 * 74); i.append(el('b', '', g ? '5 km' : run), el('span', '', 'W' + w.week)); $('#climb').append(i); });
+  const start = TQ.LADDER[{ new: 0, some: 3, jog: 5 }[val('level')]];
   document.querySelectorAll('#ladder i').forEach((i) => i.classList.toggle('from', +i.dataset.m >= start));
   $('#note').textContent = 'Every session starts and ends with a 5 minute walk. Rest at least one day between sessions, for example Monday, Wednesday and Saturday. Run at a pace where you can still talk in short sentences. If a week feels too hard, repeat it. Check with a doctor first if you have a health condition or have not exercised in a long time.';
 }
-['#level', '#days', '#weeks'].forEach((x) => $(x).addEventListener('change', render));
+$('#f').addEventListener('change', render);
 $('#f').addEventListener('submit', (e) => { e.preventDefault(); render(); });
 $('#print').addEventListener('click', () => { document.querySelectorAll('.wkd').forEach((d) => d.open = true); print(); });
 $('#copy').addEventListener('click', async () => {

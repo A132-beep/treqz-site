@@ -1,46 +1,29 @@
 /* Run club pages only (tools/run_pages.py): photo hero, stat row, week board, club cards, spot and city tiles. Tokens come from pages.css. */
-.rh{position:relative;isolation:isolate;min-height:min(88vh,860px);display:flex;align-items:flex-end;padding-block:clamp(120px,14vw,180px) clamp(40px,6vw,72px);overflow:hidden}
-.rh>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
-.rh::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(2,45,33,.35) 0%,rgba(2,45,33,.55) 45%,var(--gd) 100%)}
-.rh h1{font-size:clamp(48px,8vw,120px);line-height:.95;color:var(--c);max-width:10em}
+.rh{position:relative;min-height:min(76vh,680px);display:flex;align-items:center;padding-block:120px 48px;padding-right:calc(48% + clamp(28px,4vw,64px))}   /* no words on photos: the photo sits beside the title */
+.rh>img{position:absolute;top:96px;right:0;width:48%;height:calc(100% - 120px);object-fit:cover;border-radius:32px 0 0 32px}
+.rh h1{font-size:clamp(44px,5.6vw,88px);line-height:.98;color:var(--c);text-wrap:balance}
 .rh .lead{color:rgba(255,255,255,.86);max-width:38em}
 .crumb{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;font-size:14px;color:rgba(255,255,255,.75)}.crumb a{text-decoration:underline;text-underline-offset:3px}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:32px;max-width:900px}
-.stat{padding:16px 18px;border-radius:18px;background:rgba(2,45,33,.62);backdrop-filter:blur(10px);border:1px solid var(--line)}
+.stat{padding:16px 18px;border-radius:18px;background:var(--g)}
 .stat b{display:block;font-size:clamp(26px,2.6vw,36px);line-height:1;color:var(--c);letter-spacing:-.03em}.stat span{display:block;margin-top:6px;font-size:13px;color:var(--mute)}
 .ic{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-/* week board: doubles as the day filter */
-.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:36px}
-.week button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:118px;padding:14px;border-radius:18px;background:var(--g);border:1px solid transparent;color:#fff;font:inherit;text-align:left;cursor:pointer;transition:background .25s,border-color .25s,transform .25s}
-.week button:hover{transform:translateY(-2px);border-color:var(--line)}
-.week button b{font-size:15px;color:var(--mute);font-weight:600}.week button strong{font-size:34px;line-height:1;color:var(--c);letter-spacing:-.03em}
-.week button small{font-size:12.5px;line-height:1.35;color:var(--mute)}
-.week button[aria-pressed=true]{background:var(--c);color:var(--g)}.week button[aria-pressed=true] *{color:var(--g)}
-.week button.z{opacity:.9}
-.fbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:20px}
-.fbar button{height:40px;padding:0 16px;border-radius:99px;border:1px solid rgba(229,252,201,.45);background:none;color:var(--c);font:500 14px var(--f);cursor:pointer}
-.fbar button[aria-pressed=true]{background:var(--c);color:var(--g)}
-.fbar output{margin-left:auto;font-size:14px;color:var(--mute)}
-
-/* club cards */
-.clubs{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;margin-top:28px}
-.club{display:flex;flex-direction:column;gap:14px;padding:24px;border-radius:24px;background:var(--g);border:1px solid rgba(229,252,201,.08);scroll-margin-top:96px;transition:border-color .3s,transform .3s}
-.club:hover{border-color:var(--line);transform:translateY(-3px)}
-.club[hidden]{display:none}
-.club header{display:flex;gap:14px;align-items:center}
-.mono{display:grid;place-items:center;width:52px;height:52px;flex:none;border-radius:16px;background:hsl(var(--h) 45% 78%);color:var(--gd);font-weight:700;font-size:18px;letter-spacing:-.02em}
-.club h3{font-size:22px;line-height:1.1}
-.pin{display:flex;gap:6px;align-items:flex-start;margin:6px 0 0;font-size:14px;color:var(--mute);line-height:1.35}.pin .ic{margin-top:2px}
-.wk{display:flex;gap:5px}.wk i{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.06);font:600 12px var(--f);font-style:normal;color:rgba(255,255,255,.75)}
-.wk i.on{background:var(--c);color:var(--g)}
-.when{margin:0;font-size:15px;line-height:1.45}.when b{color:var(--c);font-weight:600}
-.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{padding:5px 11px;border-radius:99px;background:rgba(229,252,201,.12);color:var(--c);font-size:12.5px;font-weight:600}
-.note{margin:0;font-size:14.5px;color:var(--mute);line-height:1.5}
-.join{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
-.join .btn{height:42px;padding:0 18px;font-size:14.5px}
-.src{margin:0;font-size:13px;color:rgba(255,255,255,.75)}.src a{text-decoration:underline}
-.empty{display:none;margin-top:28px;padding:28px;border-radius:24px;border:1px dashed var(--line);color:var(--mute);text-align:center}
+/* the club board: days on the left, that day's clubs on the right */
+.board{display:grid;grid-template-columns:minmax(240px,.8fr) 2fr;gap:clamp(28px,5vw,88px);padding:clamp(24px,4vw,64px);border-radius:32px;background:var(--c);color:var(--g)}
+.board h2{font-size:clamp(34px,3.6vw,56px);color:var(--g);text-wrap:balance}.side>p{margin:12px 0 0;font-size:18px}
+.days{position:sticky;top:96px;display:grid;margin-top:24px}
+.days button{display:flex;justify-content:space-between;align-items:center;min-height:50px;padding:0 18px;border:0;border-radius:14px;background:none;color:var(--g);font:600 20px var(--f);letter-spacing:-.02em;text-align:left;cursor:pointer;transition:background .2s}
+.days button b{font-weight:inherit}.days button i{font-style:normal;font-variant-numeric:tabular-nums}
+.days button:hover{background:rgba(5,70,52,.1)}.days button[aria-pressed=true]{background:var(--g);color:var(--c)}
+.days button:focus-visible,.club :is(a,summary):focus-visible{outline:3px solid var(--g);outline-offset:3px}
+.cnt{margin:0;padding-bottom:16px;font-size:18px;font-weight:600;border-bottom:2px solid var(--g)}
+.club{display:grid;grid-template-columns:1.3fr 1fr 200px;gap:4px 24px;align-items:center;padding:20px 0 10px;border-bottom:1px solid rgba(5,70,52,.2);scroll-margin-top:110px}.club[hidden]{display:none}
+.club h3{font-size:clamp(20px,1.7vw,25px);line-height:1.15}.club .nm p,.club .wn{margin:4px 0 0;font-size:15.5px;line-height:1.4}.club .wn{margin:0;font-weight:600}
+.club .btn{padding:0 12px;justify-content:center;background:var(--g);color:var(--c)}.club .btn:hover{transform:none;background:var(--gd)}
+.club details{grid-column:1/-1;border:0}.club summary{display:inline-flex;gap:8px;padding:10px 0;font-size:15px;font-weight:500}.club summary::after{color:inherit;font-size:20px}
+.club details p{margin:0 0 10px;max-width:60ch;font-size:15.5px;color:inherit}.board details a,.tiny a{text-decoration:underline;text-underline-offset:3px}
+.tiny{margin:20px 0 0;font-size:14px}
 
 /* tiles: spots, treks, cities, guide */
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:32px}
@@ -62,11 +45,11 @@
 .near output{font-size:14px;color:var(--mute)}
 
 @media(max-width:820px){
-  .rh{min-height:auto}.stats{grid-template-columns:1fr 1fr}
-  .week{gap:5px}.week button{min-height:0;padding:10px 4px;align-items:center;text-align:center;border-radius:14px}
-  .week button strong{font-size:22px}.week button small{display:none}.week button b{font-size:12px}
-  .clubs{grid-template-columns:1fr}.gd{grid-template-columns:1fr}.pcs{grid-template-columns:1fr 1fr}.pc{aspect-ratio:3/4}
-  .fbar output{margin-left:0;width:100%}
+  .rh{flex-direction:column;align-items:stretch;min-height:0;padding:104px var(--pad) 0}.rh>img{order:1;position:static;width:calc(100% + var(--pad));max-width:none;height:min(64vw,320px);margin-top:28px;border-radius:24px 0 0 24px}.stats{grid-template-columns:1fr 1fr}
+  .board{grid-template-columns:minmax(0,1fr);margin-inline:calc(var(--pad)*-1);padding:40px var(--pad);border-radius:28px}
+  .days{position:static;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:8px}.days button{flex-direction:column;justify-content:center;gap:0;min-height:62px;padding:6px 2px;background:rgba(5,70,52,.08);font-size:17px}.days span{display:none}.days button i{font-size:14px;font-weight:500}
+  .club{grid-template-columns:minmax(0,1fr)}.club .btn{margin-top:12px;width:100%}
+  .gd{grid-template-columns:1fr}.pcs{grid-template-columns:1fr 1fr}.pc{aspect-ratio:3/4}
 }
 .pcs.t4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .pcs.cities{grid-template-columns:repeat(4,minmax(0,1fr))}.pcs.cities .pc{aspect-ratio:4/3}
@@ -76,3 +59,4 @@
 img.mx{transform:scaleX(-1);object-position:35% 50%}.pc:hover img.mx{transform:scaleX(-1) scale(1.05)}
 @media(max-width:600px){.pcs.cities .pc,.pcs.t4 .pc{aspect-ratio:4/5}.pc .sp{display:none}.pc div{padding:14px 16px}.pc h3{font-size:20px}.pc p{font-size:13px}}
 .pc h3{overflow-wrap:anywhere}
+.more{align-self:center;padding:12px 6px;font-weight:600;color:var(--c);text-decoration:underline;text-underline-offset:4px}

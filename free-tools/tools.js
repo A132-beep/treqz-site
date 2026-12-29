@@ -63,13 +63,15 @@
   // Trek finder over treks.json: best month beats possible month, then easier and shorter first.
   const DIFF = { 1: 'Easy', 2: 'Easy to moderate', 3: 'Moderate', 4: 'Moderate to hard', 5: 'Hard' };
   const MAXDIFF = { beginner: 2, moderate: 3, hard: 5 };
-  function findTreks(treks, { month, maxDays = 99, level = 'beginner', region = '' }, n = 6) {
+  // extra: {trekId: {price, km: {city: km}}} (free-tools/trek-finder/road.json). With a budget, a trek with no operator price is left out; with a city, the nearest come first.
+  function findTreks(treks, { month, maxDays = 99, level = 'beginner', region = '', city = '', budget = 0, extra = {} }, n = 6) {
+    const price = (t) => extra[t.id]?.price ?? null, km = (t) => (city ? extra[t.id]?.km[city] : null) ?? null;
     return treks
-      .filter((t) => t.days && t.days <= maxDays && t.diff && t.diff <= MAXDIFF[level] && (!region || t.region === region))
+      .filter((t) => t.days && t.days <= maxDays && t.diff && t.diff <= MAXDIFF[level] && (!region || t.region === region) && (!budget || (price(t) !== null && price(t) <= budget)))
       .map((t) => ({ t, score: (t.best || []).includes(month) ? 2 : (t.ok || []).includes(month) ? 1 : 0 }))
       .filter((x) => x.score > 0)
-      .sort((a, b) => b.score - a.score || a.t.diff - b.t.diff || a.t.days - b.t.days)
-      .slice(0, n).map((x) => ({ ...x.t, fit: x.score === 2 ? 'best month' : 'possible month' }));
+      .sort((a, b) => b.score - a.score || (city ? (km(a.t) ?? 1e9) - (km(b.t) ?? 1e9) : 0) || a.t.diff - b.t.diff || a.t.days - b.t.days)
+      .slice(0, n).map((x) => ({ ...x.t, fit: x.score === 2 ? 'best month' : 'possible month', price: price(x.t), km: km(x.t) }));
   }
 
   const TQ = { LADDER, mmss, hmmss, session, plan5k, describe, pace, timeFor, riegel, clubNames, findTreks, DIFF };

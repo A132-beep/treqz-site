@@ -95,15 +95,14 @@
 @supports (animation-timeline:view()){.pc{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 45%}}
 
 /* index hero: full-bleed video, headline words rise one after another */
-.bhero{position:relative;min-height:min(86svh,820px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;padding:120px 0 clamp(48px,9vh,96px)}
-.bhero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:push 24s ease-out both}
-.bhero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(3,52,42,.6),rgba(3,52,42,.1) 35%,rgba(3,52,42,.55) 70%,var(--bg))}
+.bhero{position:relative;min-height:min(76svh,680px);display:flex;align-items:center;padding:128px 0 48px}   /* no words on photos: the photo sits beside the title */
+.bhero>img{position:absolute;top:96px;right:0;width:48%;height:calc(100% - 136px);object-fit:cover;border-radius:32px 0 0 32px;animation:push 1.1s cubic-bezier(.2,.7,.2,1) both}
 .bhero .crumb{position:absolute;top:24px;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:rgba(255,255,255,.85)}
 .bhero .crumb .logo img{height:26px;width:auto;display:block}
-.bhero h1{font-size:clamp(44px,6.6vw,96px);font-weight:700;letter-spacing:-.035em;line-height:.98;margin:0 0 20px;max-width:12ch}
+.bhero h1{font-size:clamp(42px,5.4vw,84px);font-weight:700;letter-spacing:-.035em;line-height:.98;margin:0 0 20px;max-width:min(10ch,46vw)}
 .bhero h1 span{display:inline-block;animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
 .bhero h1 span:nth-child(2){animation-delay:.08s}.bhero h1 span:nth-child(3){animation-delay:.16s}.bhero h1 span:nth-child(4){animation-delay:.24s}.bhero h1 span:nth-child(5){animation-delay:.32s}.bhero h1 span:nth-child(6){animation-delay:.4s}
-.bhero p{max-width:56ch;font-size:clamp(16px,1.4vw,19px);color:rgba(255,255,255,.86);margin:0;animation:rise 1s cubic-bezier(.2,.7,.2,1) .55s both}
+.bhero p{max-width:min(34ch,42vw);font-size:clamp(16px,1.4vw,19px);color:rgba(255,255,255,.86);margin:0;animation:rise 1s cubic-bezier(.2,.7,.2,1) .55s both}
 .bhero .cap{position:absolute;right:var(--pad);bottom:16px;font-size:12px;color:rgba(255,255,255,.6)}
 .blogmain .feat{padding-top:var(--sy)}
 
@@ -122,3 +121,4 @@
 
 .bhero .cap a{text-decoration:underline}
 .morep{border:0;cursor:pointer;margin-top:28px}body:has(#f-all:checked) .pcs.all.short .pc:nth-child(n+13){display:none}.pcs:not(.short)+.morep,body:not(:has(#f-all:checked)) .morep{display:none}   /* the index opens with 12 posts */
+@media(max-width:900px){.bhero{flex-direction:column;align-items:stretch;min-height:0;padding:128px 0 0}.bhero h1,.bhero p{max-width:none}.bhero>img{order:1;position:static;width:calc(100% - var(--pad));height:min(64vw,320px);margin:28px 0 0 var(--pad);border-radius:24px 0 0 24px}.bhero .cap{order:2;position:static;margin:8px var(--pad) 0 auto}}
