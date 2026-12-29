@@ -44,7 +44,8 @@
 
   // WMO weather codes, in plain words
   const SKY = (c) => c === 0 ? 'Clear' : c <= 2 ? 'Partly cloudy' : c === 3 ? 'Cloudy' : c <= 48 ? 'Fog' : c <= 57 ? 'Drizzle' : c <= 67 ? 'Rain' : c <= 77 ? 'Snow' : c <= 82 ? 'Showers' : c <= 86 ? 'Snow showers' : 'Thunderstorm';
-  const get = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error('weather ' + r.status); return r.json(); };
+  const get = async (u) => { let r = await fetch(u); if (r.status >= 500) { await new Promise((ok) => setTimeout(ok, 1000)); r = await fetch(u); }   // the free service sometimes answers 503 for a moment
+    if (!r.ok) throw new Error('weather ' + r.status); return r.json(); };
   const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
 
   // One city: now, the next 24 hours, and the air index from the last 24 hours of PM2.5 and PM10.
