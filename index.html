@@ -218,7 +218,7 @@
   footer .fine{font-size:13px;color:var(--mute);line-height:1.6}
 
   @media (max-width:900px){
-    .three h2{top:90px;transform:none}.steps3{top:184px}.qc{top:240px}.ph3 img{width:min(56vw,260px);right:50%;margin-right:calc(min(56vw,260px) / -2)}.tw::after{background:linear-gradient(rgba(2,45,33,.9),rgba(2,45,33,.8) 55%,rgba(2,45,33,.3) 80%,rgba(2,45,33,.5))}   /* phones: title, pills, text, then the app screen rising from the bottom */
+    .tw{display:grid;grid-template:auto auto auto 1fr/minmax(0,1fr);padding:90px var(--pad) 0}.three h2,.steps3,.qc,.ph3{position:relative;left:auto;top:auto}.three h2{grid-area:1/1;transform:none}.steps3{grid-area:2/1;margin-top:18px}.qc{grid-area:3/1;width:auto;max-width:460px;margin-top:18px}.ph3{grid-area:4/1}.ph3 img{top:34px;bottom:auto;width:min(56vw,260px);right:50%;margin-right:calc(min(56vw,260px) / -2)}.ph3 img.on{transform:rotate(-4deg)}.tw::after{background:linear-gradient(rgba(2,45,33,.9),rgba(2,45,33,.8) 55%,rgba(2,45,33,.3) 80%,rgba(2,45,33,.5))}   /* phones: title, pills, text, then the app screen, stacked in rows so the screen starts below the longest card at any height */
     .hero-t h1,.cta h2{font-size:44px;line-height:.98}.hero-t p{max-width:none}
     .faq{grid-template-columns:1fr}
     .deck{--w:84px;--sp:.62}.pc b{font-size:11px}
