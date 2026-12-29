@@ -29,7 +29,9 @@ window.CLUBS_API = /* CLUBS */ 'https://script.google.com/macros/s/AKfycby4xfi7N
     return { error: 'unknown action' };
   }
   // Apps Script: a GET for the public page, a POST with a text body (no CORS preflight) for everything else
-  window.clubsApi = async (m) => {
+  const EV = { club: 'club_page_saved', save: 'club_run_saved', rsvp: 'club_rsvp' };   // GA4: the steps that show a club page is in use
+  window.clubsApi = async (m) => { const d = await api(m); if (d && !d.error && EV[m.a]) window.gtag?.('event', EV[m.a]); return d; };
+  const api = async (m) => {
     if (MOCK) return mock(m);
     if (!window.CLUBS_API) return { error: 'Run club pages are not switched on yet.' };
     const r = m.get ? await fetch(CLUBS_API + '?club=' + encodeURIComponent(m.get)) : await fetch(CLUBS_API, { method: 'POST', body: JSON.stringify(m) });

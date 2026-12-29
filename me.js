@@ -26,7 +26,7 @@
   // every form on the site posts to the waitlist sheet through here; true when the request left (no-cors can't see the reply).
   // A filled honeypot (the hidden "website" field people never see) is a bot: report success and send nothing.
   const post = (email, details, form) => form?.elements.website?.value ? Promise.resolve(true)
-    : fetch(GF, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ 'entry.257845312': String(email).trim(), 'entry.1319691017': details.slice(0, 1500) }) }).then(() => true, () => false);
+    : fetch(GF, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ 'entry.257845312': String(email).trim(), 'entry.1319691017': details.slice(0, 1500) }) }).then(() => (window.gtag?.('event', 'generate_lead'), true), () => false);   // GA4: one lead per form sent (gtag exists only in the built site)
   const send = (p, form) => post(p.email, `${location.pathname} | passport ${number(p.email)} | name: ${p.name} | city: ${p.city || ''} | born for: ${p.born || 'Trekker'}${p.google ? ' | google' : ''}`, form);
   // WebGL can't draw another site's image, so a Google photo is copied into the page first ('' if Google refuses)
   const toData = async (url) => { try { const b = await (await fetch(url, { mode: 'cors' })).blob(); return await new Promise((r) => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(b); }); } catch { return ''; } };
