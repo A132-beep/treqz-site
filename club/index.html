@@ -7,44 +7,54 @@
 <script src="/veil.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..700&display=optional" rel="stylesheet">
-<link rel="stylesheet" href="../site.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <style>
-  .mhead .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-  .mhead .chips a,.mhead .chips span{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:99px;background:rgba(0,0,0,.35);border:1px solid rgba(229,252,201,.3);color:#fff;font-size:14px;font-weight:600}
-  .runs{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:14px}
-  .run{border:1px solid var(--line);border-radius:20px;background:var(--panel);overflow:hidden}
-  .run>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;width:100%;padding:18px 22px;cursor:pointer}
-  .run>button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-  .cal{display:grid;place-items:center;width:62px;height:66px;border-radius:14px;background:var(--accent);color:#03342a;line-height:1.05;text-align:center}
-  .cal b{font-size:24px}.cal small{font-size:12px;font-weight:700;text-transform:uppercase}
-  .run h2{margin:0;font-size:clamp(19px,1.8vw,24px)}.run .sub{margin:4px 0 0;color:var(--mute);font-size:15px}
-  .run .n{font-size:14px;color:var(--accent);font-weight:600;white-space:nowrap}
-  .run.off{opacity:.6}.tag{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:99px;background:#ffb4a8;color:#3b0d06;font-size:12px;font-weight:700;vertical-align:3px}
-  .tag.ch{background:var(--accent);color:#03342a}
-  .det{display:grid;grid-template-columns:1fr 1.2fr;gap:22px;padding:0 22px 22px}
-  .det dl{margin:0;display:grid;gap:10px}.det dt{font-size:13px;color:var(--mute)}.det dd{margin:0;font-size:16px}
-  .rmap{height:320px;border-radius:16px;z-index:0}
-  .join{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.join input{flex:1 1 160px;height:52px;padding:0 18px;border:1px solid rgba(255,255,255,.18);border-radius:99px;background:rgba(255,255,255,.05);color:#fff;font:500 16px 'Google Sans Flex',system-ui}
-  .more{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.more a,.more button{height:40px;padding:0 16px;font-size:14px}
-  .msg{margin:10px 0 0;font-size:15px;color:var(--accent)}.msg.bad{color:#ffb4a8}.msg:empty{display:none}
-  .empty{margin:40px 0;padding:28px;border:1px dashed var(--line);border-radius:20px;color:var(--mute)}
-  @media (max-width:760px){.det{grid-template-columns:1fr}.run>button{grid-template-columns:auto 1fr}.run .n{grid-column:2}}
+  /* looks like the Treqz app: pale page, white cards, small calendar, dark green buttons, the map with a sheet over it */
+  :root{--g:#054634;--lime:#e5fcc9;--ink:#16201c;--mute:#5f6b66;--line:#e6eae6;--bg:#f3f6f2}
+  *{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 'Google Sans Flex',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,p{margin:0}a{color:inherit}:focus-visible{outline:2px solid var(--g);outline-offset:3px}::selection{background:var(--lime)}
+  .pic{height:clamp(230px,34vw,380px);background:url(/img/envato/us-shore-run.webp) 52% 66%/auto 138% no-repeat}@media(min-width:700px){.pic{background-size:cover;background-position:50% 48%}}
+  .col{position:relative;width:min(680px,100%);margin:-30px auto 0;padding:0 16px 48px;border-radius:30px 30px 0 0;background:var(--bg)}
+  .av{display:grid;place-items:center;width:68px;height:68px;margin:0 0 12px 4px;translate:0 -26px;margin-bottom:-14px;border-radius:50%;background:var(--g);color:var(--lime);font-size:28px;font-weight:600;box-shadow:0 0 0 5px var(--bg)}
+  h1{padding:0 4px;font-size:clamp(28px,5vw,38px);font-weight:650;letter-spacing:-.03em;line-height:1.08;text-wrap:balance}#about{padding:0 4px;margin-top:6px;color:var(--mute);max-width:46ch}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chips a,.chips span{display:inline-flex;align-items:center;height:38px;padding:0 15px;border-radius:99px;background:#fff;font-size:14px;font-weight:550;text-decoration:none;box-shadow:0 1px 3px rgba(22,32,28,.07)}
+  .runs{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}
+  .run{border-radius:24px;background:#fff;overflow:hidden;box-shadow:0 2px 14px rgba(22,32,28,.06)}
+  .run>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;width:100%;padding:14px 16px;cursor:pointer}.run>button:focus-visible{outline:2px solid var(--g);outline-offset:-3px;border-radius:24px}
+  .cal{display:block;width:54px;padding-bottom:6px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);overflow:hidden;text-align:center;line-height:1.1}.cal::before{content:'';display:block;height:13px;margin-bottom:5px;background:radial-gradient(circle at 15px 50%,#fff 0 2px,transparent 2.5px),radial-gradient(circle at 39px 50%,#fff 0 2px,transparent 2.5px),var(--g)}
+  .cal small{display:block;font-size:11px;font-weight:600;color:var(--mute);text-transform:uppercase}.cal b{font-size:20px;font-weight:650;letter-spacing:-.02em}
+  .run h2{font-size:18px;font-weight:600;letter-spacing:-.015em;line-height:1.2}.run .sub{margin-top:3px;color:var(--mute);font-size:14.5px;line-height:1.35}
+  .run .n{padding:7px 12px;border-radius:99px;background:var(--lime);color:var(--g);font-size:14px;font-weight:600;white-space:nowrap}
+  .run.off{opacity:.6}.tag{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:99px;background:#fde2dd;color:#8f1d12;font-size:12px;font-weight:600;vertical-align:2px}.tag.ch{background:#ffedd0;color:#7a4300}
+  .rmap{height:clamp(250px,40vw,320px);z-index:0;background:#eef0ea}.rmap .leaflet-tile-pane{filter:saturate(.55) brightness(1.06) contrast(.88)}.rmap .leaflet-bottom{bottom:22px}
+  .rmap~button{position:relative;margin-top:-24px;border-radius:24px 24px 0 0!important;background:#fff}
+  .st{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--g);color:#fff;font:600 14px 'Google Sans Flex',system-ui;box-shadow:0 0 0 3px #fff,0 3px 8px rgba(0,0,0,.25)}
+  .det{padding:2px 16px 16px}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:0 0 14px}.facts div{padding:11px 14px;border-radius:16px;background:var(--bg)}.facts dt{font-size:13px;color:var(--mute)}.facts dd{margin:1px 0 0;font-weight:600}
+  .note{margin:0 2px 16px;color:var(--mute);font-size:15px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;height:54px;padding:0 24px;border:0;border-radius:99px;background:var(--g);color:#fff;font:600 16px 'Google Sans Flex',system-ui;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .2s}.btn:hover{background:#033426}
+  .btn.o{background:var(--bg);color:var(--ink)}.btn.o:hover{background:#e7ece6}
+  .join{display:flex;gap:8px}.join input{flex:1 1 0;min-width:0;height:54px;padding:0 20px;border:1.5px solid #89938e;border-radius:99px;background:#fff;color:var(--ink);font:500 16px 'Google Sans Flex',system-ui}
+  .yes{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;border-radius:20px;background:var(--lime);color:var(--g)}.yes b{display:block;font-size:19px;font-weight:650;letter-spacing:-.02em}.yes p{font-size:14.5px}
+  .yes button{all:unset;flex:none;padding:8px 0;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.yes button:focus-visible{outline:2px solid var(--g);outline-offset:3px}
+  .more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.more .btn{height:46px;padding:0 8px;font-size:14.5px}
+  .msg{margin-top:10px;font-size:15px}.msg.bad{color:#a3231a}.msg:empty{display:none}
+  .empty{padding:24px;border-radius:24px;background:#fff;color:var(--mute)}
+  .own{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:28px;padding:20px;border-radius:24px;background:var(--lime);color:var(--g)}.own h2{font-size:19px;font-weight:650;letter-spacing:-.02em}.own p{font-size:15px}
+  footer{margin-top:28px;padding:0 4px;color:var(--mute);font-size:13.5px}footer img{display:block;height:20px;width:auto;margin-bottom:12px}
 </style>
-<script src="/header.js" defer></script><link rel="icon" href="/favicon.ico?v=d7a48e7d" sizes="32x32"><link rel="icon" href="/favicon.svg?v=d7a48e7d" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=d7a48e7d"><meta property="og:type" content="website"><meta property="og:site_name" content="Treqz"><meta property="og:url" content="https://treqz.com/club/"><meta property="og:title" content="Run club | Treqz"><meta property="og:description" content="Upcoming runs, meeting points and routes for this run club. Tap I&#x27;m in to join a run."><meta property="og:image" content="https://treqz.com/img/photo/hero/goechala.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@Treqzapp"><meta name="twitter:title" content="Run club | Treqz"><meta name="twitter:description" content="Upcoming runs, meeting points and routes for this run club. Tap I&#x27;m in to join a run."><meta name="twitter:image" content="https://treqz.com/img/photo/hero/goechala.webp">
+<link rel="icon" href="/favicon.ico?v=d7a48e7d" sizes="32x32"><link rel="icon" href="/favicon.svg?v=d7a48e7d" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=d7a48e7d"><meta property="og:type" content="website"><meta property="og:site_name" content="Treqz"><meta property="og:url" content="https://treqz.com/club/"><meta property="og:title" content="Run club | Treqz"><meta property="og:description" content="Upcoming runs, meeting points and routes for this run club. Tap I&#x27;m in to join a run."><meta property="og:image" content="https://treqz.com/img/photo/hero/goechala.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@Treqzapp"><meta name="twitter:title" content="Run club | Treqz"><meta name="twitter:description" content="Upcoming runs, meeting points and routes for this run club. Tap I&#x27;m in to join a run."><meta name="twitter:image" content="https://treqz.com/img/photo/hero/goechala.webp">
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}addEventListener('load',()=>setTimeout(()=>document.head.append(Object.assign(document.createElement('script'),{src:'https://www.googletagmanager.com/gtag/js?id=G-GDJGTQJ4XM'}))));gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('config','G-GDJGTQJ4XM');addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href*="wa.me"],.share');a&&gtag('event','share',{method:a.href?'whatsapp':'sheet'})});</script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "046eb4d3531d4d408edc25291cf3fca8"}'></script>
 <script>addEventListener('load',()=>setTimeout(()=>{if(location.hostname!='treqz.com')return;!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);posthog.init('phc_mT4g42xF9JsvJqmKaqswd5xcAPQddPopuPCyQmYR4XHE',{api_host:'https://us.i.posthog.com',persistence:/^(Europe|Atlantic|Arctic)\/|Nicosia|Famagusta|Ceuta|^$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||'')?'memory':'localStorage',disable_session_recording:true,person_profiles:'identified_only'})}))</script>
 <script>(()=>{const ev=(n,p)=>window.posthog&&posthog.capture(n,Object.assign({page:location.pathname},p));addEventListener('click',(e)=>{const a=e.target.closest('a,button');if(!a)return;const h=a.getAttribute('href')||'';const n=a.dataset.ev||(/instagram\.com/.test(h)?'instagram_click':/wa\.me|whatsapp/.test(h)?'whatsapp_click':a.classList.contains('me')?'signin_open':/\/operators\/edit\//.test(h)?'operator_build_click':/#waitlist|#join/.test(h)?'waitlist_open':/\/3d\//.test(h)?'fly_3d':'');if(n)ev(n,{label:a.textContent.trim().slice(0,60),href:h});},true);addEventListener('submit',(e)=>{if(e.target.querySelector('input[type=email]'))ev('signup_submit',{form:e.target.getAttribute('aria-label')||e.target.id||''});},true);window.tqEv=ev;})()</script>
 </head><body>
-<header class="mhead sm" style="--m:url(/img/treqz/tq-team-8.webp);--d:url(/img/treqz/tq-team-8.webp)"><div class="wrap">
-  <div class="crumb"><a class="logo" href="/"><img src="/img/logo-cream.svg" alt="Treqz" width="82" height="22"></a><a href="/clubs/">Run club pages</a> · <span id="crumb">Club</span></div>
-  <h1 id="name">Loading the club…</h1>
-  <p id="about"></p><div class="chips" id="chips"></div>
-</div></header>
-<main class="wrap" id="main"><ul class="runs" id="runs" aria-live="polite"></ul>
-<section style="margin:60px 0 80px"><div class="toolcta"><div><h2>Run a club? Make its page.</h2><p>Free run club pages from Treqz: add runs with routes, share them on WhatsApp, and see who's coming.</p></div><a class="btn" href="/clubs/">Make your club's page</a></div></section></main>
-<footer class="wrap">Club pages are made by the clubs themselves. Treqz is free and sells nothing. Something wrong with this page? <a href="mailto:hello@treqz.com?subject=Club%20page%20report" style="text-decoration:underline">Report it</a> · <a href="/privacy/" style="text-decoration:underline">Privacy</a></footer>
+<div class="pic" role="img" aria-label="Friends running together on a beach"></div>
+<main class="col" id="main"><div class="av" id="av" aria-hidden="true">T</div>
+<h1 id="name">Loading the club…</h1><p id="about"></p><div class="chips" id="chips"></div>
+<ul class="runs" id="runs" aria-live="polite"></ul>
+<section class="own"><div><h2>Run a club?</h2><p>Make its page too. It is free.</p></div><a class="btn" href="/clubs/">Make your page</a></section>
+<footer><a href="/" aria-label="Treqz home"><img src="/img/logo-green.svg" alt="Treqz" width="82" height="22"></a>Club pages are made by the clubs themselves. Treqz is free and sells nothing. Photo: Unsplash. Something wrong with this page? <a href="mailto:hello@treqz.com?subject=Club%20page%20report">Report it</a> · <a href="/privacy/">Privacy</a></footer></main>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="/clubs/clubs.js"></script>
 <script>
@@ -58,8 +68,8 @@ async function load(d) {
   if (!d) try { d = await clubsApi({ get: C }); } catch { d = { error: 1 }; }
   if (!d.club && (!C || d.gone || d.error)) { $('#name').textContent = d.error && C ? 'Could not load this club.' : 'This club page is not here.'; $('#about').textContent = d.error && C ? 'Check your connection and refresh.' : 'The link may be wrong, or the club took the page down.'; return; }
   club = d.club; runs = d.runs || []; if (PV && d.open !== undefined) open = d.open;
-  document.title = `${club.name}: run club in ${club.city} | Treqz`; $('#crumb').textContent = club.name; $('#name').textContent = club.name; $('#about').textContent = club.about || (club.city ? `A run club in ${club.city}.` : '');
-  $('#chips').innerHTML = [club.city && `<span>${E(club.city)}</span>`, club.women && '<span>Women only</span>', club.insta && `<a href="https://instagram.com/${E(club.insta)}" rel="noopener">Instagram @${E(club.insta)}</a>`,
+  document.title = `${club.name}: run club in ${club.city} | Treqz`; $('#av').textContent = [...(club.name || 'T')][0].toUpperCase(); $('#name').textContent = club.name; $('#about').textContent = club.about || (club.city ? `A run club in ${club.city}.` : '');
+  $('#chips').innerHTML = [club.city && `<span>${E(club.city)}</span>`, club.women && '<span>Women only</span>', club.insta && `<a href="https://instagram.com/${E(club.insta)}" rel="noopener">@${E(club.insta)}</a>`,
     club.wa && `<a href="https://wa.me/${E(club.wa)}" rel="noopener">WhatsApp the organiser</a>`].filter(Boolean).join('');
   if (!runs.some((r) => r.id === open)) open = (runs.find((r) => !r.cancelled) || runs[0])?.id;
   render();
@@ -67,30 +77,25 @@ async function load(d) {
 function render() {
   if (!runs.length) { $('#runs').innerHTML = '<li class="empty">No runs on the calendar right now. Follow the club on Instagram or WhatsApp the organiser to hear about the next one.</li>'; return; }
   $('#runs').innerHTML = runs.map((r) => { const d = new Date(r.date + 'T00:00'), on = r.id === open;
-    return `<li class="run${r.cancelled ? ' off' : ''}" data-id="${E(r.id)}"><button type="button" aria-expanded="${on}">
+    return `<li class="run${r.cancelled ? ' off' : ''}" data-id="${E(r.id)}">${on && r.route?.length ? '<div class="rmap" role="img" aria-label="Route map"></div>' : ''}<button type="button" aria-expanded="${on}">
       <span class="cal"><small>${d.toLocaleDateString('en-IN', { weekday: 'short' })}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString('en-IN', { month: 'short' })}</small></span>
-      <span><h2>${E(r.title)}${r.cancelled ? '<span class="tag">Cancelled</span>' : r.changed ? '<span class="tag ch">Changed</span>' : ''}</h2><p class="sub">${[TQC.time(r.time), r.meet, r.km ? r.km + ' km' : ''].filter(Boolean).map(E).join(' · ')}</p></span>
+      <span><h2>${E(r.title)}${r.cancelled ? '<span class="tag">Cancelled</span>' : r.changed ? '<span class="tag ch">Changed</span>' : ''}</h2><p class="sub">${[TQC.time(r.time), r.meet, r.id !== open && r.km ? r.km + ' km' : ''].filter(Boolean).map(E).join(' · ')}</p></span>
       <span class="n">${r.going} going</span></button>${on ? detail(r) : ''}</li>`; }).join('');
   const r = runs.find((x) => x.id === open); if (!r) return;
   map?.remove(); map = null;
-  if (r.route?.length) { map = TQC.map($('.rmap'), r.route); const l = L.polyline(r.route, { color: '#03342a', weight: 5 }).addTo(map);
-    L.circleMarker(r.route[0], { radius: 8, color: '#03342a', fillColor: '#e5fcc9', fillOpacity: 1 }).addTo(map).bindTooltip('Start'); map.fitBounds(l.getBounds(), { padding: [20, 20] }); }
+  if (r.route?.length) { map = TQC.map($('.rmap'), r.route, { zoomControl: false, zoomSnap: .25 }); const l = L.polyline(r.route, { color: '#1f5fe0', weight: 6, lineCap: 'round' }).addTo(map);
+    L.marker(r.route[0], { icon: L.divIcon({ className: '', html: '<span class="st">A</span>', iconSize: [30, 30] }), alt: 'Start' }).addTo(map).bindTooltip('Start'); map.fitBounds(l.getBounds(), { paddingTopLeft: [30, 34], paddingBottomRight: [30, 48] }); }
 }
 function detail(r) {
   const s = r.route?.[0], going = mine[r.id];
-  return `<div class="det"><div><dl>
-    <div><dt>When</dt><dd>${E(TQC.day(r.date))}, ${E(TQC.time(r.time))}</dd></div>
-    ${r.meet ? `<div><dt>Meeting point</dt><dd>${E(r.meet)}</dd></div>` : ''}
-    ${r.km ? `<div><dt>Distance</dt><dd>${E(r.km)} km</dd></div>` : ''}${r.paces ? `<div><dt>Pace groups</dt><dd>${E(r.paces)}</dd></div>` : ''}
-    ${r.notes ? `<div><dt>Notes</dt><dd>${E(r.notes)}</dd></div>` : ''}</dl>
+  return `<div class="det">${r.paces || r.km ? `<dl class="facts">${r.km ? `<div><dt>Distance</dt><dd>${E(r.km)} km</dd></div>` : ''}${r.paces ? `<div><dt>Pace, min/km</dt><dd>${E(r.paces)}</dd></div>` : ''}</dl>` : ''}
+    ${r.notes ? `<p class="note">${E(r.notes)}</p>` : ''}
     ${r.cancelled ? '<p class="msg bad">This run is cancelled.</p>' : going
-      ? `<p class="msg">You're in as ${E(going)}. See you there.</p><div class="join"><button class="btn o" data-do="out" type="button">I can't make it</button></div>`
-      : `<form class="join" data-do="in"><input name="name" maxlength="40" placeholder="Your first name" aria-label="Your first name" required autocomplete="given-name"><button class="btn c" type="submit">I'm in</button></form>`}
+      ? `<div class="yes"><div><b>You're in, ${E(going)}</b><p>See you ${E(new Date(r.date + 'T00:00').toLocaleDateString('en-IN', { weekday: 'long' }))}, ${E(TQC.time(r.time)).replace(' ', '&nbsp;')}</p></div><button data-do="out" type="button">Can't make it</button></div>`
+      : `<form class="join" data-do="in"><input name="name" maxlength="40" placeholder="Your first name" aria-label="Your first name" required autocomplete="given-name"><button class="btn" type="submit">I'm in</button></form>`}
     <p class="msg" id="jmsg"></p>
-    <div class="more"><button class="btn o" data-do="ics" type="button">Add to calendar</button>
-    ${s ? `<a class="btn o" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${s[0]},${s[1]}">Directions to the start</a><button class="btn o" data-do="gpx" type="button">Route for my watch (GPX)</button>` : ''}
-    <a class="btn o" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(TQC.wa(club, r, C))}">Share on WhatsApp</a></div></div>
-    ${r.route?.length ? '<div class="rmap" role="img" aria-label="Route map"></div>' : '<div class="empty" style="margin:0">The club has not added a route map for this run.</div>'}</div>`;
+    <div class="more">${s ? `<a class="btn o" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${s[0]},${s[1]}">Directions</a>` : ''}
+    <a class="btn o" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(TQC.wa(club, r, C))}">Share</a><button class="btn o" data-do="ics" type="button">Add to calendar</button>${s ? '<button class="btn o" data-do="gpx" type="button">Route for watch</button>' : ''}</div></div>`;
 }
 $('#runs').addEventListener('click', async (e) => {
   const li = e.target.closest('.run'); if (!li) return; const r = runs.find((x) => x.id === li.dataset.id);
